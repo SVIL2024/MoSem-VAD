@@ -1,0 +1,1 @@
+8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec  backbones/videomaev2/vit_b_k710_dl_from_giant.pth

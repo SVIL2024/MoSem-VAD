@@ -1,0 +1,9 @@
+{
+  "url": "https://huggingface.co/OpenGVLab/VideoMAE2/resolve/706cc172d65ebd4dedbee3f9c0183a93df9fa125/distill/vit_b_k710_dl_from_giant.pth",
+  "revision": "706cc172d65ebd4dedbee3f9c0183a93df9fa125",
+  "sha256": "8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec",
+  "bytes": 173574417,
+  "repository": "https://github.com/OpenGVLab/VideoMAEv2",
+  "code_revision": "29eab1e8a588d1b3ec0cdec7b03a86cca491b74b",
+  "public_file_metadata": "hf_weight_metadata.json"
+}

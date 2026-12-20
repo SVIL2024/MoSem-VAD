@@ -1,0 +1,9 @@
+{
+  "script_as_run_sha256": "8d83d9f91fa49e511292af4daa1c2b1b9cdee060e737d8998dd41d41efeaa35a",
+  "script_release_sha256": "acc5556eaee17041a2da397b24df9e7106ccb7ad84e115e6c8e678195029df9d",
+  "as_run_log_sha256": "7dc444aa8b392c8e5b4f4556aa4ba6fef90c8e53a53f540f811ae854c030644e",
+  "sanitized_log_sha256": "20b6b80db48b0394bed6d253b233b01fa6c665b27afe6e37d7d39a6cc1c4ad7c",
+  "sanitized_fields": [
+    "log.complete_path"
+  ]
+}

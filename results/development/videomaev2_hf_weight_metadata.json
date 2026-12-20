@@ -1,0 +1,12 @@
+{
+  "type": "file",
+  "oid": "d0e951e6fbb4c22e1749ef71c2806dcc068c4d11",
+  "size": 173574417,
+  "lfs": {
+    "oid": "8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec",
+    "size": 173574417,
+    "pointerSize": 134
+  },
+  "xetHash": "dd1a9dc391273b0516b486cb2e85a3e86100f0975087bf109382a7205da190b2",
+  "path": "distill/vit_b_k710_dl_from_giant.pth"
+}

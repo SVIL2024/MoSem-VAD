@@ -1,0 +1,347 @@
+{
+  "purpose": "Independent MoSem-VAD Bank D and 6-primitive Bank G prior re-extraction from frozen checkpoints.",
+  "environment": {
+    "utc": "2026-12-06T08:45:08.470660+00:00",
+    "python": "3.11.11",
+    "torch": "2.4.0+cu121",
+    "transformers": "4.57.3",
+    "numpy": "2.0.1",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "backbones": {
+    "qwen": {
+      "backbone": "qwen2.5-vl-7b",
+      "backbone_short": "qwen",
+      "layers": [
+        3,
+        10,
+        17,
+        24
+      ],
+      "source_model_config_sha256": "77d9ec7321cc572e3579e2c84799c9cadaded63c49ce93b101733349fc330c43",
+      "script_sha256": "9b81028bacdb5dcaf39f83a8bfd3ad42f5583e56e07c10f577ecad140d4e215c",
+      "sentences": {
+        "D": [
+          "An abnormal event happens suddenly.",
+          "An ordinary event proceeds normally."
+        ],
+        "G_abnormal": [
+          [
+            "people in physical confrontation",
+            "striking motions",
+            "people struggling",
+            "an aggressive brawl"
+          ],
+          [
+            "a weapon threat",
+            "a shooting event",
+            "a stabbing event",
+            "a dangerous physical attack"
+          ],
+          [
+            "visible flames",
+            "dense smoke",
+            "a sudden explosion",
+            "burning debris"
+          ],
+          [
+            "a vehicle collision",
+            "a crash impact",
+            "an overturned vehicle",
+            "a vehicle suddenly skidding"
+          ],
+          [
+            "a crowd in panic",
+            "people suddenly running away",
+            "a chaotic stampede",
+            "a crowd abruptly scattering"
+          ],
+          [
+            "a forced entry",
+            "deliberate property damage",
+            "unauthorized tampering",
+            "unusual removal of an object"
+          ]
+        ],
+        "G_normal": [
+          [
+            "people conversing calmly",
+            "relaxed gestures",
+            "people passing without confrontation",
+            "a calm gathering"
+          ],
+          [
+            "people standing at ease",
+            "people moving without threat",
+            "ordinary interaction",
+            "a peaceful activity"
+          ],
+          [
+            "a clear ordinary scene",
+            "calm surroundings",
+            "unchanged background",
+            "ordinary objects at rest"
+          ],
+          [
+            "vehicles moving steadily",
+            "traffic flowing normally",
+            "a parked vehicle",
+            "safe slow driving"
+          ],
+          [
+            "people strolling",
+            "a calm crowd",
+            "ordinary pedestrian movement",
+            "people waiting in place"
+          ],
+          [
+            "an open entry used normally",
+            "objects handled routinely",
+            "a quiet doorway",
+            "an undisturbed object"
+          ]
+        ]
+      },
+      "D_shape": [
+        4,
+        3584
+      ],
+      "G_shape": [
+        4,
+        6,
+        3584
+      ],
+      "D_tensor_sha256": "5181990c1eaa58b7589c303b63ef690f07747645074deccbb331e6e37848b6aa",
+      "G_tensor_sha256": "f9299b181beb6a992d436f45ceafc7b830ae169998148a038642cddd12db673b",
+      "pt_sha256": "c2840530988ddf9d2a07e1c6981a633780a5be87afd31c422ba0f2be9096e08d",
+      "shipped_pt_sha256": "c2840530988ddf9d2a07e1c6981a633780a5be87afd31c422ba0f2be9096e08d",
+      "max_abs_diff_D_vs_shipped": 0.0,
+      "max_abs_diff_G_vs_shipped": 0.0,
+      "seconds": 48.42
+    },
+    "internvl3": {
+      "backbone": "internvl3-8b",
+      "backbone_short": "internvl3",
+      "layers": [
+        3,
+        10,
+        17,
+        24
+      ],
+      "source_model_config_sha256": "cd0c54d0aa85fcd979cd2af524c0c08e26cdca278f05e96b635f298e34afae39",
+      "script_sha256": "9b81028bacdb5dcaf39f83a8bfd3ad42f5583e56e07c10f577ecad140d4e215c",
+      "sentences": {
+        "D": [
+          "An abnormal event happens suddenly.",
+          "An ordinary event proceeds normally."
+        ],
+        "G_abnormal": [
+          [
+            "people in physical confrontation",
+            "striking motions",
+            "people struggling",
+            "an aggressive brawl"
+          ],
+          [
+            "a weapon threat",
+            "a shooting event",
+            "a stabbing event",
+            "a dangerous physical attack"
+          ],
+          [
+            "visible flames",
+            "dense smoke",
+            "a sudden explosion",
+            "burning debris"
+          ],
+          [
+            "a vehicle collision",
+            "a crash impact",
+            "an overturned vehicle",
+            "a vehicle suddenly skidding"
+          ],
+          [
+            "a crowd in panic",
+            "people suddenly running away",
+            "a chaotic stampede",
+            "a crowd abruptly scattering"
+          ],
+          [
+            "a forced entry",
+            "deliberate property damage",
+            "unauthorized tampering",
+            "unusual removal of an object"
+          ]
+        ],
+        "G_normal": [
+          [
+            "people conversing calmly",
+            "relaxed gestures",
+            "people passing without confrontation",
+            "a calm gathering"
+          ],
+          [
+            "people standing at ease",
+            "people moving without threat",
+            "ordinary interaction",
+            "a peaceful activity"
+          ],
+          [
+            "a clear ordinary scene",
+            "calm surroundings",
+            "unchanged background",
+            "ordinary objects at rest"
+          ],
+          [
+            "vehicles moving steadily",
+            "traffic flowing normally",
+            "a parked vehicle",
+            "safe slow driving"
+          ],
+          [
+            "people strolling",
+            "a calm crowd",
+            "ordinary pedestrian movement",
+            "people waiting in place"
+          ],
+          [
+            "an open entry used normally",
+            "objects handled routinely",
+            "a quiet doorway",
+            "an undisturbed object"
+          ]
+        ]
+      },
+      "D_shape": [
+        4,
+        3584
+      ],
+      "G_shape": [
+        4,
+        6,
+        3584
+      ],
+      "D_tensor_sha256": "b92407e9909fdd522c17fc39fcb94a2fc96830bb1d9477b59eba59afa99004d8",
+      "G_tensor_sha256": "2e07690283c79e65d4963dcf760006e8803f995ac07bd27cbf4a015983e87309",
+      "pt_sha256": "061ae682830a4fc3a23fb54ecaf4461d98f4c36c17958cbbfec6f316079464dc",
+      "shipped_pt_sha256": "061ae682830a4fc3a23fb54ecaf4461d98f4c36c17958cbbfec6f316079464dc",
+      "max_abs_diff_D_vs_shipped": 0.0,
+      "max_abs_diff_G_vs_shipped": 0.0,
+      "seconds": 59.51
+    },
+    "internvl25": {
+      "backbone": "internvl2.5-8b",
+      "backbone_short": "internvl25",
+      "layers": [
+        3,
+        11,
+        16,
+        18,
+        20,
+        24,
+        27,
+        28
+      ],
+      "source_model_config_sha256": "923cb73535303a6c439c3c139dc12f1b7bddd6643dee8ddf63d0d56368d5e8d5",
+      "script_sha256": "9b81028bacdb5dcaf39f83a8bfd3ad42f5583e56e07c10f577ecad140d4e215c",
+      "sentences": {
+        "D": [
+          "An abnormal event happens suddenly.",
+          "An ordinary event proceeds normally."
+        ],
+        "G_abnormal": [
+          [
+            "people in physical confrontation",
+            "striking motions",
+            "people struggling",
+            "an aggressive brawl"
+          ],
+          [
+            "a weapon threat",
+            "a shooting event",
+            "a stabbing event",
+            "a dangerous physical attack"
+          ],
+          [
+            "visible flames",
+            "dense smoke",
+            "a sudden explosion",
+            "burning debris"
+          ],
+          [
+            "a vehicle collision",
+            "a crash impact",
+            "an overturned vehicle",
+            "a vehicle suddenly skidding"
+          ],
+          [
+            "a crowd in panic",
+            "people suddenly running away",
+            "a chaotic stampede",
+            "a crowd abruptly scattering"
+          ],
+          [
+            "a forced entry",
+            "deliberate property damage",
+            "unauthorized tampering",
+            "unusual removal of an object"
+          ]
+        ],
+        "G_normal": [
+          [
+            "people conversing calmly",
+            "relaxed gestures",
+            "people passing without confrontation",
+            "a calm gathering"
+          ],
+          [
+            "people standing at ease",
+            "people moving without threat",
+            "ordinary interaction",
+            "a peaceful activity"
+          ],
+          [
+            "a clear ordinary scene",
+            "calm surroundings",
+            "unchanged background",
+            "ordinary objects at rest"
+          ],
+          [
+            "vehicles moving steadily",
+            "traffic flowing normally",
+            "a parked vehicle",
+            "safe slow driving"
+          ],
+          [
+            "people strolling",
+            "a calm crowd",
+            "ordinary pedestrian movement",
+            "people waiting in place"
+          ],
+          [
+            "an open entry used normally",
+            "objects handled routinely",
+            "a quiet doorway",
+            "an undisturbed object"
+          ]
+        ]
+      },
+      "D_shape": [
+        8,
+        4096
+      ],
+      "G_shape": [
+        8,
+        6,
+        4096
+      ],
+      "D_tensor_sha256": "6f5903a071046562800b28fa13d788efc60cb2bb80808957b162fa3ecad3384e",
+      "G_tensor_sha256": "4e0113aea62b88e2cecc9b703809c3b8a534f522567791970ed9476689ae8cb5",
+      "pt_sha256": "aec717e88735931b8f000430e8419fb22e3deccf0d2295c851f4198c2a1565bb",
+      "shipped_pt_sha256": "aec717e88735931b8f000430e8419fb22e3deccf0d2295c851f4198c2a1565bb",
+      "max_abs_diff_D_vs_shipped": 0.0,
+      "max_abs_diff_G_vs_shipped": 0.0,
+      "seconds": 62.49
+    }
+  }
+}

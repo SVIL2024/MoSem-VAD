@@ -1,0 +1,103 @@
+
+==================== P1-3a: REPLICATE vs ZERO PADDING (9 CELLS) ====================
+  qwen__ucf                | Zero: AUC=87.20 AP=29.75 Wi=71.11 vFAR=5.3% eRec=83.3% t0Rec=0.0 | Rep: AUC=87.14(-0.06) AP=29.62(-0.13) Wi=70.43(-0.69) vFAR=5.3% eRec=82.1% t0Rec=100.0
+  qwen__xd                 | Zero: AUC=94.08 AP=78.95 Wi=82.21 vFAR=12.0% eRec=95.2% t0Rec=64.86486486486487 | Rep: AUC=94.07(-0.01) AP=78.93(-0.02) Wi=81.94(-0.27) vFAR=11.7% eRec=95.1% t0Rec=79.27927927927928
+  qwen__sh_reencoded       | Zero: AUC=96.05 AP=69.03 Wi=83.74 vFAR=1.9% eRec=79.7% t0Rec=0.0 | Rep: AUC=96.20(+0.16) AP=69.06(+0.03) Wi=83.74(-0.01) vFAR=1.9% eRec=79.7% t0Rec=0.0
+  internvl3__ucf           | Zero: AUC=88.05 AP=31.40 Wi=72.76 vFAR=7.3% eRec=89.7% t0Rec=0.0 | Rep: AUC=88.00(-0.05) AP=31.31(-0.09) Wi=71.96(-0.80) vFAR=7.3% eRec=89.7% t0Rec=100.0
+  internvl3__xd            | Zero: AUC=95.55 AP=85.19 Wi=83.34 vFAR=12.3% eRec=97.7% t0Rec=83.78378378378379 | Rep: AUC=95.56(+0.01) AP=85.25(+0.06) Wi=83.18(-0.17) vFAR=12.0% eRec=97.6% t0Rec=92.7927927927928
+  internvl3__sh_reencoded  | Zero: AUC=94.43 AP=63.39 Wi=85.11 vFAR=4.5% eRec=85.1% t0Rec=0.0 | Rep: AUC=94.53(+0.11) AP=63.45(+0.06) Wi=84.92(-0.19) vFAR=4.5% eRec=85.1% t0Rec=0.0
+  internvl25__ucf          | Zero: AUC=87.32 AP=31.48 Wi=70.91 vFAR=2.7% eRec=87.2% t0Rec=0.0 | Rep: AUC=87.26(-0.05) AP=31.34(-0.14) Wi=70.31(-0.60) vFAR=2.7% eRec=86.5% t0Rec=100.0
+  internvl25__xd           | Zero: AUC=95.01 AP=83.32 Wi=83.66 vFAR=9.0% eRec=95.0% t0Rec=72.07207207207207 | Rep: AUC=95.01(+0.00) AP=83.35(+0.02) Wi=83.52(-0.14) vFAR=9.0% eRec=94.7% t0Rec=82.88288288288288
+  internvl25__sh_reencoded | Zero: AUC=94.72 AP=62.42 Wi=81.88 vFAR=1.9% eRec=81.1% t0Rec=0.0 | Rep: AUC=94.85(+0.14) AP=62.44(+0.02) Wi=81.79(-0.09) vFAR=1.9% eRec=81.1% t0Rec=0.0
+SAVED P1-3a -> /root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/runs/p1_experiments_20261207/streaming_p1/replicate_padding_ablation.json
+
+==================== P1-3b: 8-VIDEO RAW H.264 STREAMING BENCHMARK ====================
+
+Selected 8 diverse H.264 SH-196 recordings for end-to-end raw streaming:
+  01_0015  | cam=01 | frames= 433 (19 clips) | abn=True  | cached_trig={'qwen': True, 'internvl3': False, 'internvl25': True}
+  02_0161  | cam=02 | frames= 337 (15 clips) | abn=True  | cached_trig={'qwen': True, 'internvl3': True, 'internvl25': True}
+  03_0059  | cam=03 | frames= 433 (19 clips) | abn=True  | cached_trig={'qwen': True, 'internvl3': True, 'internvl25': True}
+  04_0046  | cam=04 | frames= 529 (23 clips) | abn=True  | cached_trig={'qwen': True, 'internvl3': True, 'internvl25': True}
+  05_0017  | cam=05 | frames= 433 (19 clips) | abn=True  | cached_trig={'qwen': True, 'internvl3': True, 'internvl25': True}
+  06_0153  | cam=06 | frames= 217 (10 clips) | abn=True  | cached_trig={'qwen': True, 'internvl3': True, 'internvl25': True}
+  11_004   | cam=11 | frames= 250 (11 clips) | abn=False | cached_trig={'qwen': False, 'internvl3': False, 'internvl25': False}
+  08_025   | cam=08 | frames= 745 (32 clips) | abn=False | cached_trig={'qwen': False, 'internvl3': False, 'internvl25': False}
+/root/autodl-tmp/MLLM-Search-20261028/runtime/cog_py311_torch240/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/root/autodl-tmp/MLLM-Search-20261028/runtime/cog_py311_torch240/lib/python3.11/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:457: UserWarning: Overwriting vit_small_patch16_224 in registry with videomaev2_author_model.vit_small_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:472: UserWarning: Overwriting vit_base_patch16_224 in registry with videomaev2_author_model.vit_base_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:487: UserWarning: Overwriting vit_large_patch16_224 in registry with videomaev2_author_model.vit_large_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:517: UserWarning: Overwriting vit_giant_patch14_224 in registry with videomaev2_author_model.vit_giant_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.44it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:01,  2.54it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:00,  3.37it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:01<00:00,  3.91it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:01<00:00,  3.99it/s]
+
+[Streaming qwen] Loaded qwen2.5-vl-7b (L24) in 15.97s | batch modes=[1]
+  [qwen__b1       ] 01_0015  (19c) | warm P50= 377.0ms P95= 453.2ms | maxDiff=1.79e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (3828.2302990555763)
+  [qwen__b1       ] 02_0161  (15c) | warm P50= 442.3ms P95= 458.1ms | maxDiff=1.70e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (3101.905394345522)
+  [qwen__b1       ] 03_0059  (19c) | warm P50= 364.8ms P95= 456.2ms | maxDiff=2.40e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=7 (3515.147790312767)
+  [qwen__b1       ] 04_0046  (23c) | warm P50= 368.2ms P95= 383.4ms | maxDiff=1.97e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=9 (3861.296597868204)
+  [qwen__b1       ] 05_0017  (19c) | warm P50= 436.9ms P95= 456.9ms | maxDiff=3.29e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=12 (5802.57972329855)
+  [qwen__b1       ] 06_0153  (10c) | warm P50= 442.3ms P95= 462.0ms | maxDiff=5.37e-03 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (3269.9167169630527)
+  [qwen__b1       ] 11_004   (11c) | warm P50= 449.9ms P95= 466.6ms | maxDiff=1.48e-02 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  [qwen__b1       ] 08_025   (32c) | warm P50= 369.4ms P95= 451.9ms | maxDiff=4.20e-03 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  >>> SUMMARY qwen__b1       : warm P50=378.7ms, P95=458.5ms, P99=468.1ms | peakVRAM=16416 MiB | maxDiff=3.29e-02 | alertAgree=8/8
+FlashAttention2 is not installed.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.52it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.44it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.92it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  3.42it/s]
+
+[Streaming internvl3] Loaded internvl3-8b (L24) in 13.48s | batch modes=[2, 1]
+  [internvl3__b2  ] 01_0015  (19c) | warm P50= 804.4ms P95= 824.3ms | maxDiff=8.46e-08 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  [internvl3__b2  ] 02_0161  (15c) | warm P50= 800.8ms P95= 844.7ms | maxDiff=4.38e-03 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (5722.002860158682)
+  [internvl3__b2  ] 03_0059  (19c) | warm P50= 806.0ms P95= 828.6ms | maxDiff=3.15e-04 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (5767.504885792732)
+  [internvl3__b2  ] 04_0046  (23c) | warm P50= 798.2ms P95= 819.2ms | maxDiff=5.87e-04 | rawTrig=True  cacTrig=True  | 1stAlertClip=8 (7338.725045323372)
+  [internvl3__b2  ] 05_0017  (19c) | warm P50= 800.2ms P95= 824.2ms | maxDiff=1.08e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=8 (7448.366116732359)
+  [internvl3__b2  ] 06_0153  (10c) | warm P50= 805.5ms P95= 825.2ms | maxDiff=3.33e-16 | rawTrig=True  cacTrig=True  | 1stAlertClip=5 (5017.976745963097)
+  [internvl3__b2  ] 11_004   (11c) | warm P50= 813.8ms P95= 861.2ms | maxDiff=4.54e-05 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  [internvl3__b2  ] 08_025   (32c) | warm P50= 803.7ms P95= 835.8ms | maxDiff=5.55e-17 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  >>> SUMMARY internvl3__b2  : warm P50=803.5ms, P95=843.5ms, P99=852.9ms | peakVRAM=14915 MiB | maxDiff=1.08e-02 | alertAgree=8/8
+  [internvl3__b1  ] 01_0015  (19c) | warm P50= 408.1ms P95= 426.4ms | maxDiff=1.17e-01 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  [internvl3__b1  ] 02_0161  (15c) | warm P50= 410.9ms P95= 430.5ms | maxDiff=3.51e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (3085.496813058853)
+  [internvl3__b1  ] 03_0059  (19c) | warm P50= 420.3ms P95= 446.9ms | maxDiff=6.87e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=7 (3487.1141463518143)
+  [internvl3__b1  ] 04_0046  (23c) | warm P50= 429.6ms P95= 451.6ms | maxDiff=3.59e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=8 (4097.187273204327)
+  [internvl3__b1  ] 05_0017  (19c) | warm P50= 430.1ms P95= 448.6ms | maxDiff=3.37e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=8 (4092.807814478874)
+  [internvl3__b1  ] 06_0153  (10c) | warm P50= 406.8ms P95= 416.8ms | maxDiff=1.60e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (3001.2898445129395)
+  [internvl3__b1  ] 11_004   (11c) | warm P50= 419.3ms P95= 444.8ms | maxDiff=5.09e-03 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  [internvl3__b1  ] 08_025   (32c) | warm P50= 433.0ms P95= 462.6ms | maxDiff=5.59e-03 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  >>> SUMMARY internvl3__b1  : warm P50=422.3ms, P95=452.8ms, P99=464.2ms | peakVRAM=14580 MiB | maxDiff=1.17e-01 | alertAgree=8/8
+FlashAttention2 is not installed.
+InternLM2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Warning: Flash attention is not available, using eager attention instead.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.68it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.65it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  3.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  3.60it/s]
+
+[Streaming internvl25] Loaded internvl2.5-8b (L20) in 13.00s | batch modes=[4, 1]
+  [internvl25__b4 ] 01_0015  (19c) | warm P50=1325.7ms P95=1351.3ms | maxDiff=3.89e-16 | rawTrig=True  cacTrig=True  | 1stAlertClip=5 (8230.395413935184)
+  [internvl25__b4 ] 02_0161  (15c) | warm P50=1324.4ms P95=1348.6ms | maxDiff=1.11e-16 | rawTrig=True  cacTrig=True  | 1stAlertClip=7 (10796.943195164204)
+  [internvl25__b4 ] 03_0059  (19c) | warm P50=1327.2ms P95=1363.7ms | maxDiff=2.22e-16 | rawTrig=True  cacTrig=True  | 1stAlertClip=3 (5521.378803998232)
+  [internvl25__b4 ] 04_0046  (23c) | warm P50=1333.2ms P95=1370.6ms | maxDiff=3.33e-16 | rawTrig=True  cacTrig=True  | 1stAlertClip=8 (12131.758697330952)
+  [internvl25__b4 ] 05_0017  (19c) | warm P50=1323.5ms P95=1357.8ms | maxDiff=2.22e-16 | rawTrig=True  cacTrig=True  | 1stAlertClip=12 (17464.32586759329)
+  [internvl25__b4 ] 06_0153  (10c) | warm P50=1312.9ms P95=1329.6ms | maxDiff=1.11e-16 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (9383.84784013033)
+  [internvl25__b4 ] 11_004   (11c) | warm P50=1319.9ms P95=1343.9ms | maxDiff=4.86e-17 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  [internvl25__b4 ] 08_025   (32c) | warm P50=1319.4ms P95=1344.7ms | maxDiff=4.34e-18 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  >>> SUMMARY internvl25__b4 : warm P50=1324.8ms, P95=1362.4ms, P99=1373.3ms | peakVRAM=13793 MiB | maxDiff=3.89e-16 | alertAgree=8/8
+  [internvl25__b1 ] 01_0015  (19c) | warm P50= 384.9ms P95= 392.3ms | maxDiff=2.76e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=5 (2439.1245283186436)
+  [internvl25__b1 ] 02_0161  (15c) | warm P50= 386.2ms P95= 395.2ms | maxDiff=2.14e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=7 (3241.5166087448597)
+  [internvl25__b1 ] 03_0059  (19c) | warm P50= 380.9ms P95= 405.8ms | maxDiff=2.85e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=3 (1723.7138599157333)
+  [internvl25__b1 ] 04_0046  (23c) | warm P50= 376.3ms P95= 386.7ms | maxDiff=1.45e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=8 (3583.325397223234)
+  [internvl25__b1 ] 05_0017  (19c) | warm P50= 365.7ms P95= 376.8ms | maxDiff=1.13e-02 | rawTrig=True  cacTrig=True  | 1stAlertClip=12 (4892.393067479134)
+  [internvl25__b1 ] 06_0153  (10c) | warm P50= 382.6ms P95= 388.1ms | maxDiff=4.85e-03 | rawTrig=True  cacTrig=True  | 1stAlertClip=6 (2797.041092067957)
+  [internvl25__b1 ] 11_004   (11c) | warm P50= 394.5ms P95= 412.2ms | maxDiff=7.34e-03 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  [internvl25__b1 ] 08_025   (32c) | warm P50= 363.5ms P95= 386.9ms | maxDiff=7.93e-03 | rawTrig=False cacTrig=False | 1stAlertClip=None (None)
+  >>> SUMMARY internvl25__b1 : warm P50=376.3ms, P95=395.3ms, P99=412.7ms | peakVRAM=11844 MiB | maxDiff=2.85e-02 | alertAgree=8/8
+
+SAVED P1-3b -> /root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/runs/p1_experiments_20261207/streaming_p1/multi_video_raw_streaming.json (sha256=7d6e8a5533e82ae3...)
+
+P1-3 COMPLETE in 821.5s!

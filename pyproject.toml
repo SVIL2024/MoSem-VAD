@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mosem-vad"
+version = "2.0.0"
+description = "MoSem-VAD: Asymmetric Multiple-Instance Learning over Frozen MLLM and Motion Streams for Weakly Supervised Video Anomaly Detection"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+    "torch>=2.2.0",
+    "Pillow>=10.0.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+extraction = [
+    "torchvision>=0.17.0",
+    "transformers>=4.49.0,<5.0.0",
+    "sentencepiece>=0.1.99",
+    "accelerate>=0.34.0",
+    "einops>=0.7.0",
+    "decord>=0.6.0",
+    "opencv-python>=4.8.0",
+    "timm>=0.9.16",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mosem_vad*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]

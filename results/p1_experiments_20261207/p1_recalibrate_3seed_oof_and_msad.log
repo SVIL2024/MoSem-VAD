@@ -1,0 +1,29 @@
+[internvl25] MSAD                     (184.0s, err=1.6e-06/2.4e-03) MLP 0.7683->0.7787 | C1D 0.9938->0.9691
+[qwen] MSAD                     (196.9s, err=2.5e-07/2.5e-04) MLP 0.9776->0.9822 | C1D 0.9996->0.9992
+[internvl3] MSAD                     (184.8s, err=3.6e-07/1.2e-03) MLP 0.9819->0.9853 | C1D 0.9983->0.9938
+[internvl25] internvl25__sh_reencoded (171.3s, s0_err=0.0e+00) MLP 0.9460->0.9298 | C1D 0.9988->0.9888
+[internvl3] internvl3__sh_reencoded  (149.0s, s0_err=0.0e+00) MLP 0.9637->0.9560 | C1D 0.9986->0.9952
+[qwen] qwen__sh_reencoded       (152.0s, s0_err=0.0e+00) MLP 0.9123->0.9110 | C1D 0.9921->0.7719
+[internvl25] internvl25__ucf          (862.4s, s0_err=0.0e+00) MLP 0.8681->0.8443 | C1D 0.9929->0.9715
+[internvl3] internvl3__ucf           (869.6s, s0_err=0.0e+00) MLP 0.8048->0.7567 | C1D 0.9832->0.9484
+[qwen] qwen__ucf                (866.0s, s0_err=0.0e+00) MLP 0.9095->0.8611 | C1D 0.9951->0.9787
+[qwen] qwen__xd                 (1002.0s, s0_err=0.0e+00) MLP 0.0671->0.0868 | C1D 0.0988->0.1947
+[internvl25] internvl25__xd           (488.4s, s0_err=0.0e+00) MLP 0.0408->0.0596 | C1D 0.0781->0.1596
+[internvl3] internvl3__xd            (498.9s, s0_err=0.0e+00) MLP 0.0404->0.0430 | C1D 0.0660->0.1309
+
+================ MERGING 3-SEED OOF TAUS + RESCORING 12 CELLS + MSAD STATS ================
+  qwen__sh_reencoded       | M4 vFAR= 1.95 (fR= 68.1, @80= 4.55) | MLP vFAR= 0.65 (fR= 48.2, @80=16.23) | C1D vFAR= 1.95 (fR= 80.8, @80= 1.95)
+  qwen__ucf                | M4 vFAR= 4.67 (fR= 76.4, @80= 6.67) | MLP vFAR= 9.33 (fR= 68.6, @80=24.00) | C1D vFAR= 8.00 (fR= 78.2, @80= 9.33)
+  qwen__xd                 | M4 vFAR= 9.67 (fR= 89.8, @80= 4.33) | MLP vFAR=20.00 (fR= 81.4, @80=18.67) | C1D vFAR=18.00 (fR= 92.6, @80= 4.00)
+  internvl3__sh_reencoded  | M4 vFAR= 3.25 (fR= 74.3, @80= 4.55) | MLP vFAR= 0.65 (fR= 42.5, @80=14.29) | C1D vFAR= 0.65 (fR= 51.2, @80= 3.25)
+  internvl3__ucf           | M4 vFAR= 4.00 (fR= 79.2, @80= 4.67) | MLP vFAR= 9.33 (fR= 73.1, @80=10.67) | C1D vFAR= 7.33 (fR= 83.0, @80= 6.00)
+  internvl3__xd            | M4 vFAR=11.00 (fR= 94.4, @80= 1.33) | MLP vFAR=15.33 (fR= 89.6, @80= 5.33) | C1D vFAR=19.67 (fR= 94.9, @80= 3.33)
+  internvl25__sh_reencoded | M4 vFAR= 1.95 (fR= 70.0, @80= 7.14) | MLP vFAR= 0.00 (fR= 34.3, @80=31.17) | C1D vFAR= 0.00 (fR= 41.5, @80= 9.09)
+  internvl25__ucf          | M4 vFAR= 3.33 (fR= 72.9, @80= 8.67) | MLP vFAR= 8.67 (fR= 65.6, @80=19.33) | C1D vFAR= 6.00 (fR= 74.8, @80=10.00)
+  internvl25__xd           | M4 vFAR= 8.67 (fR= 90.2, @80= 2.33) | MLP vFAR=16.00 (fR= 84.8, @80=11.00) | C1D vFAR=18.33 (fR= 92.9, @80= 2.00)
+SAVED /root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/runs/p1_experiments_20261207/dual_highcap/dual_highcap_results.json (sha256=85cca662babd462f...)
+  MSAD qwen       | M4 vFAR=5.00 (@80=6.67) | MLP vFAR=5.00 fR= 53.1 (@80=16.67) | C1D vFAR=5.00 fR= 62.6 (@80=11.67) | 12-PhysScen Within M4-SMLLM=+2.56[-2.20,+7.17]
+  MSAD internvl3  | M4 vFAR=2.50 (@80=2.50) | MLP vFAR=1.67 fR= 63.3 (@80=10.00) | C1D vFAR=4.17 fR= 76.5 (@80=5.83) | 12-PhysScen Within M4-SMLLM=+1.27[-2.72,+6.08]
+  MSAD internvl25 | M4 vFAR=4.17 (@80=4.17) | MLP vFAR=8.33 fR= 70.1 (@80=12.50) | C1D vFAR=4.17 fR= 71.9 (@80=4.17) | 12-PhysScen Within M4-SMLLM=+0.72[-4.71,+6.72]
+SAVED /root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/runs/p1_experiments_20261207/msad_eval/msad_mosem_evaluation.json (sha256=7f07538699d53dd6...)
+RECAL_PIPELINE_DONE

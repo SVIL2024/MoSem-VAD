@@ -1,0 +1,104 @@
+# Locked Unified Hyperparameters and Cache Contracts for MoSem-VAD
+# Shared identically across all 3 backbones x 3 benchmarks x cross-dataset transfers.
+
+sampling:
+  clip_frames: 24
+  semantic_frames_per_clip: 8
+  motion_frames_per_clip: 16
+  max_train_windows: 16
+  neutral_prompt: "Describe the video and answer: is there any anomaly?"
+
+ms_ftap:
+  clip_val: 10.0
+  semantic_sigma_t: 3.0        # Causal window radius R = ceil(3.5 * sigma_t) = 11
+  semantic_sigma_f: 0.45
+  semantic_sigma_m: 0.55
+  motion_sigma_t: 2.0
+  motion_sigma_f: 0.45
+
+asym_mil_solver:
+  precision: float64
+  init: zeros
+  eta: 0.25                    # Normal-only dense term + (1 - eta) bag LogSumExp
+  tau: 2.0
+  lambda: 0.05
+  grad_tol: 1.0e-5
+  lbfgs_maxiter: 600
+
+prior_gate:
+  bank_g_primitives: 6
+  gamma: 1.5
+  normal_quantile: 0.95
+
+oof_crg_fusion:
+  inner_folds: 4
+  eta: 0.25
+  tau: 2.0
+  lambda: 0.02
+  denoise_kernel_size: 9
+  denoise_sigma: 0.4
+
+bootstrap:
+  n_draws: 1000
+  seed: 20261201
+
+backbones:
+  qwen2.5-vl-7b:
+    hf_repo: "Qwen/Qwen2.5-VL-7B-Instruct"
+    num_llm_layers: 28
+    hidden_dim: 3584
+    extract_layers: [3, 10, 17, 24]
+    early_stop_layer: 24
+    locked_layers:
+      ucf: 24
+      xd: 17
+      sh: 24
+      sh_reencoded: 24
+      msad: 24
+
+  internvl3-8b:
+    hf_repo: "OpenGVLab/InternVL3-8B"
+    num_llm_layers: 28
+    hidden_dim: 3584
+    extract_layers: [3, 10, 14, 17, 21, 24]
+    early_stop_layer: 24
+    locked_layers:
+      ucf: 24
+      xd: 24
+      sh: 24
+      sh_reencoded: 24
+      msad: 24
+
+  internvl2.5-8b:
+    hf_repo: "OpenGVLab/InternVL2_5-8B"
+    num_llm_layers: 32
+    hidden_dim: 4096
+    extract_layers: [3, 11, 16, 18, 20, 24, 27, 28]
+    early_stop_layer: 28
+    locked_layers:
+      ucf: 27
+      xd: 24
+      sh: 28
+      sh_reencoded: 20
+      msad: 28
+
+motion_backbone:
+  name: "VideoMAEv2-Base"
+  hf_repo: "OpenGVLab/VideoMAE2"
+  revision: "706cc172d65ebd4dedbee3f9c0183a93df9fa125"
+  weight_file: "checkpoints/backbones/videomaev2/vit_b_k710_dl_from_giant.pth"
+  weight_sha256: "8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec"
+  hidden_dim: 768
+
+# Cache-exact BF16 semantic batch geometry for raw H.264 ShanghaiTech inference.
+semantic_batch_contracts:
+  0ecdd824214c128bafab48038d916bf2899015f61c64efceef6fbfb31f4b708d:
+    backbone: "internvl3-8b"
+    batch_size: 2
+    source: "ShanghaiTech H.264 semantic cache contract"
+    source_sha256: "53a3ff1f9392136e55487bfd0d91ee552e9ff8b68522071143d4f597087182b4"
+  7217de889c6c2c42d55314d2268e02c17c5aa9509466f1c011bedb07001ff0bc:
+    backbone: "internvl2.5-8b"
+    batch_size: 4
+    source: "ShanghaiTech H.264 semantic cache contract"
+    source_sha256: "3fc524a71a8067ca864ad3bfde83570c4243fdecc1df8d8c01035af1b68e455a"

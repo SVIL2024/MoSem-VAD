@@ -1,0 +1,73 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Large binary feature caches, raw video datasets, logs, and local outputs
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.mp4
+*.avi
+*.mkv
+*.zip
+*.log
+/data/
+/features/
+/outputs/
+/reproduced_figures/
+
+# Keep all released MoSem-VAD checkpoints, frozen text banks, checksums, and archived experiment results
+!checkpoints/
+!checkpoints/ms_asymlasp/
+!checkpoints/ms_asymlasp/*.npz
+!checkpoints/msad/
+!checkpoints/msad/*.npz
+!checkpoints/priors/
+!checkpoints/priors/generic_priors_*.pt
+!checkpoints/SHA256SUMS.txt
+!checkpoints/SHA256SUMS.msad.txt
+!checkpoints/SHA256SUMS.priors.txt
+!checkpoints/SHA256SUMS.backbones.txt
+!results/
+!results/**/
+!results/**/*.json
+!results/**/*.npz
+!results/**/*.log
+!results/**/*.zip
+!results/**/*.sha256
+!results/**/*.txt
+!results/**/*.gz
+
+# OS, secrets & editor artifacts
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local code index
+.codegraph/
+
+# Local figure-plotting scripts (kept locally, excluded from public repo)
+scripts/analysis/plot_*.py

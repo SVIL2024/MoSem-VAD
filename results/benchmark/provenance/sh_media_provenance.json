@@ -1,0 +1,33 @@
+{
+  "purpose": "Independent MoSem-VAD verification of 437 H.264 re-encoded ShanghaiTech clips, exact content duplicates, and 196-video frame masks.",
+  "environment": {
+    "utc": "2026-12-06T08:45:18.681085+00:00",
+    "python": "3.11.11",
+    "torch": "2.4.0+cu121",
+    "transformers": "4.57.3",
+    "numpy": "2.0.1",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "reencode_script_sha256": "e3005e0d16eb99dc64ef01b682960300707ce0bcca3a73bf641e33f40d42ea4c",
+  "manifest_sha256": "20cd1fc939fe06ac08095fa7cb30b66213f010480b0ac22d78a9d46b6c6d6d1a",
+  "content_split_sha256": "5ca3917b94d014a0cb91301ff5c8fe91f0a42ca7f55e83f62dc9c1e3b559697a",
+  "verified_h264_videos": 437,
+  "exact_duplicate_groups": [
+    [
+      "test:06_011",
+      "train:06_010"
+    ],
+    [
+      "test:08_0058",
+      "test:08_0158"
+    ]
+  ],
+  "conflict_pair_08_0058_vs_08_0158": {
+    "shared_frames": 337,
+    "disagreeing_mask_frames": 83
+  },
+  "retained_test_videos": 196,
+  "retained_total_frames": 140940,
+  "retained_positive_frames": 7567,
+  "retained_mask_axis_sha256": "6f42e5e5326252f13552f61964c94f1e136c2fbcef3c2179f84d5775f7ecfa98"
+}

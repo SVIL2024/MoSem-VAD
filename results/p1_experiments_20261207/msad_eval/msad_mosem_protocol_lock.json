@@ -1,0 +1,52 @@
+{
+  "sealed_at_utc": "2026-12-07T09:57:50.215030+00:00",
+  "dataset": "MSAD",
+  "n_train": 480,
+  "n_train_normal": 360,
+  "n_train_abnormal": 120,
+  "n_test": 240,
+  "n_train_groups": 25,
+  "inner_oof_folds": 4,
+  "arms": [
+    "B2_S2",
+    "B4_MLP_4M",
+    "Single_MLLM_AsymLASP",
+    "Single_Motion_AsymMIL",
+    "Dual_SymMIL",
+    "BagOnly_MIL",
+    "SimpleAvg",
+    "ConvexOpt",
+    "CRG_NoRelMot",
+    "CRG_InSample",
+    "Dual_MLP_AsymMIL",
+    "Dual_Conv1D_AsymMIL",
+    "M4_MS_AsymLASP_Full",
+    "M5_MS_AsymLASP_Causal"
+  ],
+  "hyperparameters": {
+    "source": "100% locked verbatim from UCF/XD/SH MoSem-VAD default.yaml",
+    "sigma_t_sem": 3.0,
+    "sigma_f": 0.45,
+    "sigma_m": 0.55,
+    "sigma_t_mot": 2.0,
+    "eta": 0.25,
+    "tau": 2.0,
+    "lam_head": 0.05,
+    "gamma_bank_g": 1.5,
+    "lam_crg": 0.02,
+    "denoise_offline": "k9_sigma0.4",
+    "denoise_causal": "k5_sigma1.0",
+    "dual_highcap_seeds": [
+      42,
+      234,
+      2026
+    ],
+    "dual_highcap_epochs": 30
+  },
+  "provenance_honesty": {
+    "annotation_csv_preexisted_from_companion_study": true,
+    "zero_test_label_reads_before_prediction_lock": true,
+    "zero_hyperparameter_tuning_on_msad": true
+  },
+  "vmae_extraction_receipt_sha256": "951d79f0d88e2ca76310f8402ca09094fa3a0573ea0487bb06cc17a2d7ae62cf"
+}

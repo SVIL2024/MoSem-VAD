@@ -1,0 +1,18 @@
+{
+  "extracted_at_utc": "2026-12-07T09:37:55.721553+00:00",
+  "weight_sha256": "8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec",
+  "model_py": "/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py",
+  "splits": {
+    "train": {
+      "videos": 480,
+      "total_clips": 7390,
+      "elapsed_s": 564.79
+    },
+    "test": {
+      "videos": 240,
+      "total_clips": 6213,
+      "elapsed_s": 625.38
+    }
+  },
+  "total_elapsed_s": 1195.02
+}

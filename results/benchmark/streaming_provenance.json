@@ -1,0 +1,18 @@
+{
+  "engine_as_run_sha256": "f8bd0120267e907decb8c241afb228c6f0e780dfba447e1954da44864e9bd4fe",
+  "engine_release_sha256": "fb67162acfd00441faf76dafaaff6269c567b70f54c6aaf16c641af82edc9e1c",
+  "axis_as_run_sha256": "bb6775c784b9b53f7d7c1c4b4fa0af5ac63471a00b6c1c3c8f05375c73539170",
+  "axis_release_member": "rank2_paper_benchmark_20261119/ucf_test_axis.json",
+  "axis_release_sha256": "987a48e10b236e7bc31647b36f65c9d56da27d15233625feaf2d50b6a32fe9d1",
+  "axis_ordered_rows_sha256": "1cd671bc30cb019a2765548ddb982f92be5e6e2859d83fce316ea53f1662d9e0",
+  "as_run_json_sha256": "d624d6d784375f12eab0fba5e82d755cfc56e72985637cc482f99a0250bf9abd",
+  "as_run_log_sha256": "b950f0df521f0a180171e92f7086694476049e0dfef0d8de9b48b4e9ace89f5f",
+  "sanitized_json_sha256": "45ccb6c7f727569b198a27dbeab6e5dbb9d52a2f32a006565e85dde74a822cb8",
+  "sanitized_log_sha256": "47145bf659457e12f5e15d509c01bef292d8e13ba5dfd3f2b13f507ede1d2735",
+  "sanitized_fields": [
+    "metadata.checkpoint",
+    "metadata.axis",
+    "metadata.aligned_root",
+    "log.complete_path"
+  ]
+}

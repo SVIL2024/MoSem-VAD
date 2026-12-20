@@ -1,0 +1,68 @@
+
+================ P1-2 CELL: qwen__ucf (L24) ================
+  [qwen__ucf] Dual_MLP_AsymMIL done in 52.8s (bs=64)
+  [qwen__ucf] Dual_Conv1D_AsymMIL done in 89.1s (bs=64)
+  M4_archived         | AUC= 87.13 AP= 30.21 Within= 77.63 | vFAR=  4.7% fRec= 76.4%
+  Dual_MLP_AsymMIL    | AUC= 86.09 AP= 28.58 Within= 70.95 | vFAR=  8.7% fRec= 67.1% | M4-MLP: AUC=+1.05[-0.05,+2.35] AP=+1.63[-1.42,+6.25]
+  Dual_Conv1D_AsymMIL | AUC= 86.59 AP= 28.56 Within= 74.49 | vFAR=  6.0% fRec= 75.6% | M4-C1D: AUC=+0.54[-0.34,+1.55] AP=+1.65[-1.09,+5.62]
+
+================ P1-2 CELL: qwen__xd (L17) ================
+  [qwen__xd] Dual_MLP_AsymMIL done in 86.0s (bs=128)
+  [qwen__xd] Dual_Conv1D_AsymMIL done in 147.8s (bs=128)
+  M4_archived         | AUC= 94.60 AP= 81.01 Within= 85.65 | vFAR=  9.7% fRec= 89.8%
+  Dual_MLP_AsymMIL    | AUC= 93.51 AP= 74.34 Within= 83.40 | vFAR= 22.0% fRec= 83.0% | M4-MLP: AUC=+1.09[+0.64,+1.56] AP=+6.66[+3.99,+9.44]
+  Dual_Conv1D_AsymMIL | AUC= 94.37 AP= 79.08 Within= 85.58 | vFAR= 20.3% fRec= 93.6% | M4-C1D: AUC=+0.23[-0.12,+0.60] AP=+1.92[+0.32,+3.51]
+  [XD-267] M4=86.91 AP | MLP=83.90 (d=+3.01[+0.57,+6.03]) | Conv1D=86.66 (d=+0.25[-1.39,+2.40])
+
+================ P1-2 CELL: qwen__sh_reencoded (L24) ================
+  [qwen__sh_reencoded] Dual_MLP_AsymMIL done in 19.8s (bs=32)
+  [qwen__sh_reencoded] Dual_Conv1D_AsymMIL done in 34.5s (bs=32)
+  M4_archived         | AUC= 96.97 AP= 73.96 Within= 88.80 | vFAR=  1.9% fRec= 68.1%
+  Dual_MLP_AsymMIL    | AUC= 96.43 AP= 74.16 Within= 87.63 | vFAR=  0.6% fRec= 48.2% | M4-MLP: AUC=+0.54[-0.58,+1.63] AP=-0.20[-5.51,+5.23]
+  Dual_Conv1D_AsymMIL | AUC= 98.22 AP= 78.90 Within= 89.85 | vFAR=  0.6% fRec= 63.1% | M4-C1D: AUC=-1.25[-2.39,-0.10] AP=-4.94[-11.33,+0.69]
+
+================ P1-2 CELL: internvl3__ucf (L24) ================
+  [internvl3__ucf] Dual_MLP_AsymMIL done in 56.0s (bs=64)
+  [internvl3__ucf] Dual_Conv1D_AsymMIL done in 93.9s (bs=64)
+  M4_archived         | AUC= 88.11 AP= 31.88 Within= 79.16 | vFAR=  4.0% fRec= 79.2%
+  Dual_MLP_AsymMIL    | AUC= 87.44 AP= 32.33 Within= 72.56 | vFAR=  8.7% fRec= 72.2% | M4-MLP: AUC=+0.66[-0.48,+1.89] AP=-0.45[-6.90,+6.33]
+  Dual_Conv1D_AsymMIL | AUC= 87.53 AP= 30.36 Within= 76.57 | vFAR=  6.0% fRec= 79.4% | M4-C1D: AUC=+0.58[-0.53,+1.79] AP=+1.52[-2.34,+6.12]
+
+================ P1-2 CELL: internvl3__xd (L24) ================
+  [internvl3__xd] Dual_MLP_AsymMIL done in 88.0s (bs=128)
+  [internvl3__xd] Dual_Conv1D_AsymMIL done in 147.3s (bs=128)
+  M4_archived         | AUC= 96.09 AP= 87.52 Within= 87.64 | vFAR= 11.0% fRec= 94.4%
+  Dual_MLP_AsymMIL    | AUC= 94.73 AP= 82.31 Within= 85.27 | vFAR= 15.3% fRec= 91.1% | M4-MLP: AUC=+1.35[+0.93,+1.83] AP=+5.21[+3.22,+7.24]
+  Dual_Conv1D_AsymMIL | AUC= 95.58 AP= 83.96 Within= 87.12 | vFAR= 20.7% fRec= 95.6% | M4-C1D: AUC=+0.50[+0.14,+0.87] AP=+3.57[+2.02,+5.18]
+  [XD-267] M4=92.21 AP | MLP=89.83 (d=+2.38[+0.93,+3.97]) | Conv1D=89.67 (d=+2.54[+0.91,+4.44])
+
+================ P1-2 CELL: internvl3__sh_reencoded (L24) ================
+  [internvl3__sh_reencoded] Dual_MLP_AsymMIL done in 20.2s (bs=32)
+  [internvl3__sh_reencoded] Dual_Conv1D_AsymMIL done in 34.8s (bs=32)
+  M4_archived         | AUC= 96.43 AP= 73.84 Within= 90.59 | vFAR=  3.2% fRec= 74.3%
+  Dual_MLP_AsymMIL    | AUC= 95.58 AP= 71.15 Within= 87.81 | vFAR=  0.6% fRec= 36.7% | M4-MLP: AUC=+0.85[-0.75,+2.57] AP=+2.69[-1.61,+7.27]
+  Dual_Conv1D_AsymMIL | AUC= 97.51 AP= 73.24 Within= 88.55 | vFAR=  0.6% fRec= 45.8% | M4-C1D: AUC=-1.08[-2.80,+0.11] AP=+0.60[-5.62,+6.67]
+
+================ P1-2 CELL: internvl25__ucf (L27) ================
+  [internvl25__ucf] Dual_MLP_AsymMIL done in 53.5s (bs=64)
+  [internvl25__ucf] Dual_Conv1D_AsymMIL done in 91.2s (bs=64)
+  M4_archived         | AUC= 87.47 AP= 31.75 Within= 76.75 | vFAR=  3.3% fRec= 72.9%
+  Dual_MLP_AsymMIL    | AUC= 84.91 AP= 26.45 Within= 70.60 | vFAR=  8.0% fRec= 65.0% | M4-MLP: AUC=+2.56[+1.05,+4.35] AP=+5.31[+1.21,+10.64]
+  Dual_Conv1D_AsymMIL | AUC= 86.15 AP= 27.54 Within= 73.72 | vFAR=  4.0% fRec= 71.2% | M4-C1D: AUC=+1.32[+0.10,+2.79] AP=+4.22[-0.62,+9.86]
+
+================ P1-2 CELL: internvl25__xd (L24) ================
+  [internvl25__xd] Dual_MLP_AsymMIL done in 88.5s (bs=128)
+  [internvl25__xd] Dual_Conv1D_AsymMIL done in 149.8s (bs=128)
+  M4_archived         | AUC= 95.56 AP= 85.65 Within= 87.26 | vFAR=  8.7% fRec= 90.2%
+  Dual_MLP_AsymMIL    | AUC= 94.43 AP= 82.05 Within= 85.00 | vFAR= 17.0% fRec= 87.2% | M4-MLP: AUC=+1.13[+0.69,+1.61] AP=+3.59[+1.92,+5.24]
+  Dual_Conv1D_AsymMIL | AUC= 95.23 AP= 84.62 Within= 86.68 | vFAR= 19.3% fRec= 93.6% | M4-C1D: AUC=+0.33[-0.00,+0.69] AP=+1.03[-0.12,+2.09]
+  [XD-267] M4=90.38 AP | MLP=88.59 (d=+1.79[+0.25,+3.45]) | Conv1D=91.11 (d=-0.73[-2.03,+0.42])
+
+================ P1-2 CELL: internvl25__sh_reencoded (L20) ================
+  [internvl25__sh_reencoded] Dual_MLP_AsymMIL done in 20.0s (bs=32)
+  [internvl25__sh_reencoded] Dual_Conv1D_AsymMIL done in 34.5s (bs=32)
+  M4_archived         | AUC= 96.18 AP= 71.58 Within= 88.68 | vFAR=  1.9% fRec= 70.0%
+  Dual_MLP_AsymMIL    | AUC= 94.21 AP= 63.60 Within= 84.31 | vFAR=  0.0% fRec= 32.3% | M4-MLP: AUC=+1.97[+0.31,+3.77] AP=+7.97[+0.63,+15.36]
+  Dual_Conv1D_AsymMIL | AUC= 96.10 AP= 64.09 Within= 79.69 | vFAR=  0.0% fRec= 25.8% | M4-C1D: AUC=+0.08[-1.52,+1.95] AP=+7.49[+0.72,+13.63]
+
+P1-2 COMPLETE in 1684.1s -> /root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/runs/p1_experiments_20261207/dual_highcap/dual_highcap_results.json (sha256=6f4e0d87aca8a68b...)

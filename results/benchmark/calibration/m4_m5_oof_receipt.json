@@ -1,0 +1,88 @@
+{
+  "purpose": "Exact training normal OOF score distributions enabling third-party recomputation of M4 and M5 inner-head-OOF and outer-group-crossfit tau99 thresholds.",
+  "environment": {
+    "utc": "2026-12-06T10:12:00.862876+00:00",
+    "python": "3.11.11",
+    "torch": "2.4.0+cu121",
+    "transformers": "4.57.3",
+    "numpy": "2.0.1",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "npz_filename": "m4_m5_oof_normal_scores.npz",
+  "npz_sha256": "cd33aff62937962dcf8bebea8a09585136131075f865111da33c0d9f657b0f8b",
+  "max_abs_tau_diff": 0.0,
+  "cells": {
+    "qwen__ucf": {
+      "normal_clips": 10132,
+      "tau99_m4_inner": 0.8101803675842483,
+      "tau99_m5_inner": 0.7288815816621234,
+      "tau99_m4_outer": 0.8018374869377285,
+      "tau99_m5_outer": 0.7394534721388781,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "internvl3__ucf": {
+      "normal_clips": 10132,
+      "tau99_m4_inner": 0.7515312996431514,
+      "tau99_m5_inner": 0.6405077830268815,
+      "tau99_m4_outer": 0.7480164384165923,
+      "tau99_m5_outer": 0.654643169562515,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "internvl25__ucf": {
+      "normal_clips": 10132,
+      "tau99_m4_inner": 0.7957943612972969,
+      "tau99_m5_inner": 0.753822456380637,
+      "tau99_m4_outer": 0.784861424413148,
+      "tau99_m5_outer": 0.7526080975069598,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "qwen__xd": {
+      "normal_clips": 32696,
+      "tau99_m4_inner": 0.5304931682275602,
+      "tau99_m5_inner": 0.4321538901928974,
+      "tau99_m4_outer": 0.5312441675506718,
+      "tau99_m5_outer": 0.44518156750356763,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "internvl3__xd": {
+      "normal_clips": 32696,
+      "tau99_m4_inner": 0.471845228470838,
+      "tau99_m5_inner": 0.37541839481559247,
+      "tau99_m4_outer": 0.4792390094882216,
+      "tau99_m5_outer": 0.38246617224058455,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "internvl25__xd": {
+      "normal_clips": 32696,
+      "tau99_m4_inner": 0.5149497457805859,
+      "tau99_m5_inner": 0.42589008509681264,
+      "tau99_m4_outer": 0.5287727418384887,
+      "tau99_m5_outer": 0.44251163797218823,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "qwen__sh_reencoded": {
+      "normal_clips": 2766,
+      "tau99_m4_inner": 0.7189538094264317,
+      "tau99_m5_inner": 0.6559448799369115,
+      "tau99_m4_outer": 0.6419129834421554,
+      "tau99_m5_outer": 0.6266409966338478,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "internvl3__sh_reencoded": {
+      "normal_clips": 2766,
+      "tau99_m4_inner": 0.47276693364128186,
+      "tau99_m5_inner": 0.4240019030876932,
+      "tau99_m4_outer": 0.47001048002081786,
+      "tau99_m5_outer": 0.3978020805897162,
+      "max_abs_diff_vs_archived": 0.0
+    },
+    "internvl25__sh_reencoded": {
+      "normal_clips": 2766,
+      "tau99_m4_inner": 0.5553812260786362,
+      "tau99_m5_inner": 0.5337726321941937,
+      "tau99_m4_outer": 0.3803921334293963,
+      "tau99_m5_outer": 0.5323997242278817,
+      "max_abs_diff_vs_archived": 0.0
+    }
+  }
+}

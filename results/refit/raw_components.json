@@ -1,0 +1,112 @@
+{
+  "clip_axis": 19,
+  "locked_layer": 24,
+  "original_semantic_batch": 2,
+  "features": {
+    "motion_b1": {
+      "max_abs": 0.001220703125,
+      "mean_abs": 0.00012568805954958262,
+      "different": 11252,
+      "relative_l2": 0.0010906310873205806
+    },
+    "motion_b8": {
+      "max_abs": 0.001220703125,
+      "mean_abs": 0.00012568805954958262,
+      "different": 11252,
+      "relative_l2": 0.0010906310873205806
+    },
+    "semantic_b1": {
+      "max_abs": 2.0,
+      "mean_abs": 0.06855685056600355,
+      "different": 60298,
+      "relative_l2": 0.02310053866266816
+    },
+    "semantic_b2": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "different": 0,
+      "relative_l2": 0.0
+    },
+    "semantic_duplicate_b2": {
+      "max_abs": 1.0,
+      "mean_abs": 0.0034948506749662243,
+      "different": 3311,
+      "relative_l2": 0.004986109333305213
+    }
+  },
+  "posteriors": {
+    "cached_sem_motion_b1": {
+      "max_abs": 6.061911232502215e-05,
+      "mean_abs": 2.0338742314121207e-05,
+      "different": 19,
+      "relative_l2": 0.00017543548424296904
+    },
+    "cached_sem_motion_b8": {
+      "max_abs": 6.061911232502215e-05,
+      "mean_abs": 2.0338742314121207e-05,
+      "different": 19,
+      "relative_l2": 0.00017543548424296904
+    },
+    "sem_b1_cached_motion": {
+      "max_abs": 0.11679429064427307,
+      "mean_abs": 0.03325927207983941,
+      "different": 19,
+      "relative_l2": 0.3435781803829083
+    },
+    "sem_b2_cached_motion": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "different": 0,
+      "relative_l2": 0.0
+    },
+    "duplicate_b2_cached_motion": {
+      "max_abs": 8.463825027253333e-08,
+      "mean_abs": 4.4546447511859645e-09,
+      "different": 1,
+      "relative_l2": 1.2608144827488574e-07
+    },
+    "raw_b1_vs_trace": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "different": 0,
+      "relative_l2": 0.0
+    },
+    "sem_b1_motion_b1": {
+      "max_abs": 0.11678745958792697,
+      "mean_abs": 0.033262127716197444,
+      "different": 19,
+      "relative_l2": 0.3435770618536242
+    },
+    "sem_b1_motion_b8": {
+      "max_abs": 0.11678745958792697,
+      "mean_abs": 0.033262127716197444,
+      "different": 19,
+      "relative_l2": 0.3435770618536242
+    },
+    "sem_b2_motion_b1": {
+      "max_abs": 6.061911232502215e-05,
+      "mean_abs": 2.0338742314121207e-05,
+      "different": 19,
+      "relative_l2": 0.00017543548424296904
+    },
+    "sem_b2_motion_b8": {
+      "max_abs": 6.061911232502215e-05,
+      "mean_abs": 2.0338742314121207e-05,
+      "different": 19,
+      "relative_l2": 0.00017543548424296904
+    },
+    "duplicate_b2_motion_b1": {
+      "max_abs": 6.061911232502215e-05,
+      "mean_abs": 2.0343182425140364e-05,
+      "different": 19,
+      "relative_l2": 0.0001754358117096892
+    }
+  },
+  "description": "InternVL3 controlled stream replacement on 01_0015 before restoring the extraction-time motion SDPA. Scores are compared against the same checkpoint on archived features. A batch of two real clips is used only in the offline diagnostic. Online replicas use copies of the current clip.",
+  "original_trace": "raw_clip_trace_before.json",
+  "original_comparison": "raw_validation_before.json",
+  "cache_matched_comparisons": [
+    "raw_validation.json",
+    "raw_validation_internvl25.json"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "description": "Retained evidence from the original frozen-feature refit.",
+  "source_versions": {
+    "python": "3.11.11",
+    "torch": "2.4.0+cu121",
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "numpy": "2.0.1",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1"
+  },
+  "exit_code": 0,
+  "refit_checkpoints": {
+    "internvl25__sh_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "f17c007cac87007cae95a0624057270e9d8447dfba1507a3b17ee2c951bdaf54",
+      "historical_sha256": "f17c007cac87007cae95a0624057270e9d8447dfba1507a3b17ee2c951bdaf54"
+    },
+    "internvl25__sh_reencoded_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "7217de889c6c2c42d55314d2268e02c17c5aa9509466f1c011bedb07001ff0bc",
+      "historical_sha256": "7217de889c6c2c42d55314d2268e02c17c5aa9509466f1c011bedb07001ff0bc"
+    },
+    "internvl25__ucf_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "87fdc998295c8fcba8e73863e3611262609efd786c1335c1a60f083eec79bc2e",
+      "historical_sha256": "87fdc998295c8fcba8e73863e3611262609efd786c1335c1a60f083eec79bc2e"
+    },
+    "internvl25__xd_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "2010924db6e2152adec5b066cbca574935279fdeff041853362272c1a5e8d4aa",
+      "historical_sha256": "2010924db6e2152adec5b066cbca574935279fdeff041853362272c1a5e8d4aa"
+    },
+    "internvl3__sh_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "1c6f9c9b36fc74ced8ebe13f2f96ff6fd493b0aeafafc473407a3754f6d34c26",
+      "historical_sha256": "1c6f9c9b36fc74ced8ebe13f2f96ff6fd493b0aeafafc473407a3754f6d34c26"
+    },
+    "internvl3__sh_reencoded_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "0ecdd824214c128bafab48038d916bf2899015f61c64efceef6fbfb31f4b708d",
+      "historical_sha256": "0ecdd824214c128bafab48038d916bf2899015f61c64efceef6fbfb31f4b708d"
+    },
+    "internvl3__ucf_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "d41985c250afc4caf9b25dfd78a23aa139ce98dd3abd1494bb036d1232ae6408",
+      "historical_sha256": "d41985c250afc4caf9b25dfd78a23aa139ce98dd3abd1494bb036d1232ae6408"
+    },
+    "internvl3__xd_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "c86a320348609afc8f907174612a14561d4a7be572c410a970f89e99dc230e58",
+      "historical_sha256": "c86a320348609afc8f907174612a14561d4a7be572c410a970f89e99dc230e58"
+    },
+    "qwen__sh_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "9fab2740364b50f0bf473df70d26cec9ac04d2e4e5a2715fbe9489063c38fbfc",
+      "historical_sha256": "9fab2740364b50f0bf473df70d26cec9ac04d2e4e5a2715fbe9489063c38fbfc"
+    },
+    "qwen__sh_reencoded_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "722e97d7f01755e4ecf95b79d6018bf828cd42a598025eb64bd208f7785180e4",
+      "historical_sha256": "722e97d7f01755e4ecf95b79d6018bf828cd42a598025eb64bd208f7785180e4"
+    },
+    "qwen__ucf_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "2e1c57babb9d7b7a3539f84ebe7aa613f94fb32e8ff8d3e4081ef7d262247994",
+      "historical_sha256": "2e1c57babb9d7b7a3539f84ebe7aa613f94fb32e8ff8d3e4081ef7d262247994"
+    },
+    "qwen__xd_ms_asymlasp": {
+      "arrays": 28,
+      "different_arrays": {},
+      "refit_sha256": "66d676d086edea562fe048064fbc4d1e35dd1a308dcf7396134363192d5f6775",
+      "historical_sha256": "66d676d086edea562fe048064fbc4d1e35dd1a308dcf7396134363192d5f6775"
+    }
+  },
+  "refit_batch_stream_comparisons": {
+    "offline": 4.440892098500626e-16,
+    "streaming": 1.7763568394002505e-15
+  },
+  "raw_video_receipts": {
+    "internvl3": {
+      "summary": "raw_validation.json",
+      "trace": "raw_clip_trace.json",
+      "trace_sha256": "86973d76b2bb22c6c3a10f24405146fe11973aad6272fc0afb068ed61f29ee18"
+    },
+    "internvl25": {
+      "summary": "raw_validation_internvl25.json",
+      "trace": "raw_clip_trace_internvl25.json",
+      "trace_sha256": "0f5b22577d2d287f28ddf3cf093e1a8b13b505ffefccd655844b5369b55645f9"
+    }
+  }
+}

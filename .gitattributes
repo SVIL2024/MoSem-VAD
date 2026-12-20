@@ -1,0 +1,7 @@
+# Preserve result, receipt, and stdout bytes for cross-platform SHA-256 checks.
+*.json -text
+*.log -text
+results/** -text
+checkpoints/*.txt text eol=lf
+# The refit receipt also binds the trainer and its input-preparation scripts.
+*.py text eol=lf

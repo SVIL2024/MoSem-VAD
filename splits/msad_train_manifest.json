@@ -1,0 +1,3364 @@
+{
+  "rows": [
+    {
+      "id": "Assault_1",
+      "list_stem": "Assault_1",
+      "group": "Assault",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Assault_3",
+      "list_stem": "Assault_3",
+      "group": "Assault",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Assault_5",
+      "list_stem": "Assault_5",
+      "group": "Assault",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Assault_6",
+      "list_stem": "Assault_6",
+      "group": "Assault",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Assault_9",
+      "list_stem": "Assault_9",
+      "group": "Assault",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Assault_10",
+      "list_stem": "Assault_10",
+      "group": "Assault",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Assault_12",
+      "list_stem": "Assault_12",
+      "group": "Assault",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Explosion_2",
+      "list_stem": "Explosion_2",
+      "group": "Explosion",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Explosion_4",
+      "list_stem": "Explosion_4",
+      "group": "Explosion",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Explosion_6",
+      "list_stem": "Explosion_6",
+      "group": "Explosion",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Explosion_8",
+      "list_stem": "Explosion_8",
+      "group": "Explosion",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Explosion_10",
+      "list_stem": "Explosion_10",
+      "group": "Explosion",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Explosion_12",
+      "list_stem": "Explosion_12",
+      "group": "Explosion",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Explosion_14",
+      "list_stem": "Explosion_14",
+      "group": "Explosion",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Fighting_1",
+      "list_stem": "Fighting_1",
+      "group": "Fighting",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Fighting_2",
+      "list_stem": "Fighting_2",
+      "group": "Fighting",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Fighting_5",
+      "list_stem": "Fighting_5",
+      "group": "Fighting",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Fighting_6",
+      "list_stem": "Fighting_6",
+      "group": "Fighting",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Fighting_8",
+      "list_stem": "Fighting_8",
+      "group": "Fighting",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Fighting_9",
+      "list_stem": "Fighting_9",
+      "group": "Fighting",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Fighting_11",
+      "list_stem": "Fighting_11",
+      "group": "Fighting",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Fire_1",
+      "list_stem": "Fire_1",
+      "group": "Fire",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Fire_3",
+      "list_stem": "Fire_3",
+      "group": "Fire",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Fire_5",
+      "list_stem": "Fire_5",
+      "group": "Fire",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Fire_7",
+      "list_stem": "Fire_7",
+      "group": "Fire",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Fire_9",
+      "list_stem": "Fire_9",
+      "group": "Fire",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Fire_10",
+      "list_stem": "Fire_10",
+      "group": "Fire",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Fire_13",
+      "list_stem": "Fire_13",
+      "group": "Fire",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Fire_14",
+      "list_stem": "Fire_14",
+      "group": "Fire",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Fire_17",
+      "list_stem": "Fire_17",
+      "group": "Fire",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Fire_18",
+      "list_stem": "Fire_18",
+      "group": "Fire",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Fire_19",
+      "list_stem": "Fire_19",
+      "group": "Fire",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Fire_23",
+      "list_stem": "Fire_23",
+      "group": "Fire",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Fire_25",
+      "list_stem": "Fire_25",
+      "group": "Fire",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Object_falling_1",
+      "list_stem": "Object_falling_1",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Object_falling_2",
+      "list_stem": "Object_falling_2",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Object_falling_5",
+      "list_stem": "Object_falling_5",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Object_falling_6",
+      "list_stem": "Object_falling_6",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Object_falling_8",
+      "list_stem": "Object_falling_8",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Object_falling_10",
+      "list_stem": "Object_falling_10",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Object_falling_12",
+      "list_stem": "Object_falling_12",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Object_falling_13",
+      "list_stem": "Object_falling_13",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Object_falling_16",
+      "list_stem": "Object_falling_16",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Object_falling_18",
+      "list_stem": "Object_falling_18",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Object_falling_20",
+      "list_stem": "Object_falling_20",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Object_falling_22",
+      "list_stem": "Object_falling_22",
+      "group": "Object_falling",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "People_falling_2",
+      "list_stem": "People_falling_2",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "People_falling_4",
+      "list_stem": "People_falling_4",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "People_falling_6",
+      "list_stem": "People_falling_6",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "People_falling_8",
+      "list_stem": "People_falling_8",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "People_falling_9",
+      "list_stem": "People_falling_9",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "People_falling_12",
+      "list_stem": "People_falling_12",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "People_falling_13",
+      "list_stem": "People_falling_13",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "People_falling_15",
+      "list_stem": "People_falling_15",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "People_falling_17",
+      "list_stem": "People_falling_17",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "People_falling_19",
+      "list_stem": "People_falling_19",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "People_falling_21",
+      "list_stem": "People_falling_21",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "People_falling_22",
+      "list_stem": "People_falling_22",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "People_falling_27",
+      "list_stem": "People_falling_27",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "People_falling_29",
+      "list_stem": "People_falling_29",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "People_falling_30",
+      "list_stem": "People_falling_30",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "People_falling_33",
+      "list_stem": "People_falling_33",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "People_falling_34",
+      "list_stem": "People_falling_34",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "People_falling_35",
+      "list_stem": "People_falling_35",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "People_falling_39",
+      "list_stem": "People_falling_39",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "People_falling_41",
+      "list_stem": "People_falling_41",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "People_falling_43",
+      "list_stem": "People_falling_43",
+      "group": "People_falling",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Robbery_1",
+      "list_stem": "Robbery_1",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Robbery_3",
+      "list_stem": "Robbery_3",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Robbery_5",
+      "list_stem": "Robbery_5",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Robbery_6",
+      "list_stem": "Robbery_6",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Robbery_9",
+      "list_stem": "Robbery_9",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Robbery_10",
+      "list_stem": "Robbery_10",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Robbery_12",
+      "list_stem": "Robbery_12",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Robbery_14",
+      "list_stem": "Robbery_14",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Robbery_16",
+      "list_stem": "Robbery_16",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Robbery_18",
+      "list_stem": "Robbery_18",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Robbery_20",
+      "list_stem": "Robbery_20",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Robbery_22",
+      "list_stem": "Robbery_22",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Robbery_24",
+      "list_stem": "Robbery_24",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Robbery_25",
+      "list_stem": "Robbery_25",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Robbery_26",
+      "list_stem": "Robbery_26",
+      "group": "Robbery",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Shooting_1",
+      "list_stem": "Shooting_1",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Shooting_3",
+      "list_stem": "Shooting_3",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Shooting_7",
+      "list_stem": "Shooting_7",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Shooting_8",
+      "list_stem": "Shooting_8",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Shooting_9",
+      "list_stem": "Shooting_9",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Shooting_11",
+      "list_stem": "Shooting_11",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Shooting_14",
+      "list_stem": "Shooting_14",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Shooting_15",
+      "list_stem": "Shooting_15",
+      "group": "Shooting",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Traffic_accident_1",
+      "list_stem": "Traffic_accident_1",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Traffic_accident_3",
+      "list_stem": "Traffic_accident_3",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Traffic_accident_5",
+      "list_stem": "Traffic_accident_5",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Traffic_accident_6",
+      "list_stem": "Traffic_accident_6",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Traffic_accident_9",
+      "list_stem": "Traffic_accident_9",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Traffic_accident_10",
+      "list_stem": "Traffic_accident_10",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Traffic_accident_13",
+      "list_stem": "Traffic_accident_13",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Traffic_accident_14",
+      "list_stem": "Traffic_accident_14",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Traffic_accident_17",
+      "list_stem": "Traffic_accident_17",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Traffic_accident_18",
+      "list_stem": "Traffic_accident_18",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Traffic_accident_22",
+      "list_stem": "Traffic_accident_22",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Traffic_accident_24",
+      "list_stem": "Traffic_accident_24",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Traffic_accident_28",
+      "list_stem": "Traffic_accident_28",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Traffic_accident_29",
+      "list_stem": "Traffic_accident_29",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Traffic_accident_30",
+      "list_stem": "Traffic_accident_30",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Traffic_accident_33",
+      "list_stem": "Traffic_accident_33",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Traffic_accident_34",
+      "list_stem": "Traffic_accident_34",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Traffic_accident_37",
+      "list_stem": "Traffic_accident_37",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Traffic_accident_38",
+      "list_stem": "Traffic_accident_38",
+      "group": "Traffic_accident",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Vandalism_2",
+      "list_stem": "Vandalism_2",
+      "group": "Vandalism",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Vandalism_5",
+      "list_stem": "Vandalism_5",
+      "group": "Vandalism",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Vandalism_7",
+      "list_stem": "Vandalism_7",
+      "group": "Vandalism",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Vandalism_8",
+      "list_stem": "Vandalism_8",
+      "group": "Vandalism",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Vandalism_10",
+      "list_stem": "Vandalism_10",
+      "group": "Vandalism",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "Vandalism_11",
+      "list_stem": "Vandalism_11",
+      "group": "Vandalism",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Water_incident_1",
+      "list_stem": "Water_incident_1",
+      "group": "Water_incident",
+      "label": 1,
+      "fold": 0
+    },
+    {
+      "id": "Water_incident_3",
+      "list_stem": "Water_incident_3",
+      "group": "Water_incident",
+      "label": 1,
+      "fold": 1
+    },
+    {
+      "id": "Water_incident_5",
+      "list_stem": "Water_incident_5",
+      "group": "Water_incident",
+      "label": 1,
+      "fold": 2
+    },
+    {
+      "id": "Water_incident_7",
+      "list_stem": "Water_incident_7",
+      "group": "Water_incident",
+      "label": 1,
+      "fold": 3
+    },
+    {
+      "id": "Water_incident_9",
+      "list_stem": "Water_incident_9",
+      "group": "Water_incident",
+      "label": 1,
+      "fold": 4
+    },
+    {
+      "id": "frontdoor1",
+      "list_stem": "MSAD_normal_frontdoor1",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "frontdoor2",
+      "list_stem": "MSAD_normal_frontdoor2",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "frontdoor3",
+      "list_stem": "MSAD_normal_frontdoor3",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "frontdoor4",
+      "list_stem": "MSAD_normal_frontdoor4",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "frontdoor5",
+      "list_stem": "MSAD_normal_frontdoor5",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "frontdoor6",
+      "list_stem": "MSAD_normal_frontdoor6",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "frontdoor7",
+      "list_stem": "MSAD_normal_frontdoor7",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "frontdoor8",
+      "list_stem": "MSAD_normal_frontdoor8",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "frontdoor9",
+      "list_stem": "MSAD_normal_frontdoor9",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "frontdoor10",
+      "list_stem": "MSAD_normal_frontdoor10",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "frontdoor11",
+      "list_stem": "MSAD_normal_frontdoor11",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "frontdoor12",
+      "list_stem": "MSAD_normal_frontdoor12",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "frontdoor13",
+      "list_stem": "MSAD_normal_frontdoor13",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "frontdoor14",
+      "list_stem": "MSAD_normal_frontdoor14",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "frontdoor15",
+      "list_stem": "MSAD_normal_frontdoor15",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "frontdoor16",
+      "list_stem": "MSAD_normal_frontdoor16",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "frontdoor17",
+      "list_stem": "MSAD_normal_frontdoor17",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "frontdoor18",
+      "list_stem": "MSAD_normal_frontdoor18",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "frontdoor19",
+      "list_stem": "MSAD_normal_frontdoor19",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "frontdoor20",
+      "list_stem": "MSAD_normal_frontdoor20",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "frontdoor21",
+      "list_stem": "MSAD_normal_frontdoor21",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "frontdoor22",
+      "list_stem": "MSAD_normal_frontdoor22",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "frontdoor23",
+      "list_stem": "MSAD_normal_frontdoor23",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "frontdoor24",
+      "list_stem": "MSAD_normal_frontdoor24",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "frontdoor25",
+      "list_stem": "MSAD_normal_frontdoor25",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "frontdoor26",
+      "list_stem": "MSAD_normal_frontdoor26",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "frontdoor27",
+      "list_stem": "MSAD_normal_frontdoor27",
+      "group": "frontdoor",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "highway1",
+      "list_stem": "MSAD_normal_highway1",
+      "group": "highway",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "highway2",
+      "list_stem": "MSAD_normal_highway2",
+      "group": "highway",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "highway3",
+      "list_stem": "MSAD_normal_highway3",
+      "group": "highway",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "highway4",
+      "list_stem": "MSAD_normal_highway4",
+      "group": "highway",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "highway5",
+      "list_stem": "MSAD_normal_highway5",
+      "group": "highway",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "highway6",
+      "list_stem": "MSAD_normal_highway6",
+      "group": "highway",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "highway7",
+      "list_stem": "MSAD_normal_highway7",
+      "group": "highway",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "highway8",
+      "list_stem": "MSAD_normal_highway8",
+      "group": "highway",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "highway9",
+      "list_stem": "MSAD_normal_highway9",
+      "group": "highway",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "highway10",
+      "list_stem": "MSAD_normal_highway10",
+      "group": "highway",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "highway11",
+      "list_stem": "MSAD_normal_highway11",
+      "group": "highway",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "highway12",
+      "list_stem": "MSAD_normal_highway12",
+      "group": "highway",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "highway13",
+      "list_stem": "MSAD_normal_highway13",
+      "group": "highway",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "highway14",
+      "list_stem": "MSAD_normal_highway14",
+      "group": "highway",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "highway15",
+      "list_stem": "MSAD_normal_highway15",
+      "group": "highway",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "highway16",
+      "list_stem": "MSAD_normal_highway16",
+      "group": "highway",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "highway17",
+      "list_stem": "MSAD_normal_highway17",
+      "group": "highway",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "highway18",
+      "list_stem": "MSAD_normal_highway18",
+      "group": "highway",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "highway19",
+      "list_stem": "MSAD_normal_highway19",
+      "group": "highway",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "highway20",
+      "list_stem": "MSAD_normal_highway20",
+      "group": "highway",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "highway21",
+      "list_stem": "MSAD_normal_highway21",
+      "group": "highway",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "highway22",
+      "list_stem": "MSAD_normal_highway22",
+      "group": "highway",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "highway23",
+      "list_stem": "MSAD_normal_highway23",
+      "group": "highway",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "highway24",
+      "list_stem": "MSAD_normal_highway24",
+      "group": "highway",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "highway25",
+      "list_stem": "MSAD_normal_highway25",
+      "group": "highway",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "mall1",
+      "list_stem": "MSAD_normal_mall1",
+      "group": "mall",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "mall2",
+      "list_stem": "MSAD_normal_mall2",
+      "group": "mall",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "mall3",
+      "list_stem": "MSAD_normal_mall3",
+      "group": "mall",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "mall4",
+      "list_stem": "MSAD_normal_mall4",
+      "group": "mall",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "mall5",
+      "list_stem": "MSAD_normal_mall5",
+      "group": "mall",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "mall6",
+      "list_stem": "MSAD_normal_mall6",
+      "group": "mall",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "mall7",
+      "list_stem": "MSAD_normal_mall7",
+      "group": "mall",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "mall8",
+      "list_stem": "MSAD_normal_mall8",
+      "group": "mall",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "mall9",
+      "list_stem": "MSAD_normal_mall9",
+      "group": "mall",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "mall10",
+      "list_stem": "MSAD_normal_mall10",
+      "group": "mall",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "mall11",
+      "list_stem": "MSAD_normal_mall11",
+      "group": "mall",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "mall12",
+      "list_stem": "MSAD_normal_mall12",
+      "group": "mall",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "mall13",
+      "list_stem": "MSAD_normal_mall13",
+      "group": "mall",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "mall14",
+      "list_stem": "MSAD_normal_mall14",
+      "group": "mall",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "mall15",
+      "list_stem": "MSAD_normal_mall15",
+      "group": "mall",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "mall16",
+      "list_stem": "MSAD_normal_mall16",
+      "group": "mall",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "mall17",
+      "list_stem": "MSAD_normal_mall17",
+      "group": "mall",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "mall18",
+      "list_stem": "MSAD_normal_mall18",
+      "group": "mall",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "mall19",
+      "list_stem": "MSAD_normal_mall19",
+      "group": "mall",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "mall20",
+      "list_stem": "MSAD_normal_mall20",
+      "group": "mall",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "mall21",
+      "list_stem": "MSAD_normal_mall21",
+      "group": "mall",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "mall22",
+      "list_stem": "MSAD_normal_mall22",
+      "group": "mall",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "mall23",
+      "list_stem": "MSAD_normal_mall23",
+      "group": "mall",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "mall24",
+      "list_stem": "MSAD_normal_mall24",
+      "group": "mall",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "mall25",
+      "list_stem": "MSAD_normal_mall25",
+      "group": "mall",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "mall26",
+      "list_stem": "MSAD_normal_mall26",
+      "group": "mall",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "mall27",
+      "list_stem": "MSAD_normal_mall27",
+      "group": "mall",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "mall28",
+      "list_stem": "MSAD_normal_mall28",
+      "group": "mall",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "mall29",
+      "list_stem": "MSAD_normal_mall29",
+      "group": "mall",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "mall30",
+      "list_stem": "MSAD_normal_mall30",
+      "group": "mall",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "office1",
+      "list_stem": "MSAD_normal_office1",
+      "group": "office",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "office2",
+      "list_stem": "MSAD_normal_office2",
+      "group": "office",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "office3",
+      "list_stem": "MSAD_normal_office3",
+      "group": "office",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "office4",
+      "list_stem": "MSAD_normal_office4",
+      "group": "office",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "office5",
+      "list_stem": "MSAD_normal_office5",
+      "group": "office",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "office6",
+      "list_stem": "MSAD_normal_office6",
+      "group": "office",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "office7",
+      "list_stem": "MSAD_normal_office7",
+      "group": "office",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "office8",
+      "list_stem": "MSAD_normal_office8",
+      "group": "office",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "office9",
+      "list_stem": "MSAD_normal_office9",
+      "group": "office",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "office10",
+      "list_stem": "MSAD_normal_office10",
+      "group": "office",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "office11",
+      "list_stem": "MSAD_normal_office11",
+      "group": "office",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "office12",
+      "list_stem": "MSAD_normal_office12",
+      "group": "office",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "office13",
+      "list_stem": "MSAD_normal_office13",
+      "group": "office",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "office14",
+      "list_stem": "MSAD_normal_office14",
+      "group": "office",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "office15",
+      "list_stem": "MSAD_normal_office15",
+      "group": "office",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "park1",
+      "list_stem": "MSAD_normal_park1",
+      "group": "park",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "park2",
+      "list_stem": "MSAD_normal_park2",
+      "group": "park",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "park3",
+      "list_stem": "MSAD_normal_park3",
+      "group": "park",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "park4",
+      "list_stem": "MSAD_normal_park4",
+      "group": "park",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "park5",
+      "list_stem": "MSAD_normal_park5",
+      "group": "park",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "park6",
+      "list_stem": "MSAD_normal_park6",
+      "group": "park",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "park7",
+      "list_stem": "MSAD_normal_park7",
+      "group": "park",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "park8",
+      "list_stem": "MSAD_normal_park8",
+      "group": "park",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "park9",
+      "list_stem": "MSAD_normal_park9",
+      "group": "park",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "park10",
+      "list_stem": "MSAD_normal_park10",
+      "group": "park",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "park11",
+      "list_stem": "MSAD_normal_park11",
+      "group": "park",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "park12",
+      "list_stem": "MSAD_normal_park12",
+      "group": "park",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "park13",
+      "list_stem": "MSAD_normal_park13",
+      "group": "park",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "park14",
+      "list_stem": "MSAD_normal_park14",
+      "group": "park",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "park15",
+      "list_stem": "MSAD_normal_park15",
+      "group": "park",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "park16",
+      "list_stem": "MSAD_normal_park16",
+      "group": "park",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "park17",
+      "list_stem": "MSAD_normal_park17",
+      "group": "park",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "park18",
+      "list_stem": "MSAD_normal_park18",
+      "group": "park",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "park19",
+      "list_stem": "MSAD_normal_park19",
+      "group": "park",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "park20",
+      "list_stem": "MSAD_normal_park20",
+      "group": "park",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "park21",
+      "list_stem": "MSAD_normal_park21",
+      "group": "park",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "park22",
+      "list_stem": "MSAD_normal_park22",
+      "group": "park",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "park23",
+      "list_stem": "MSAD_normal_park23",
+      "group": "park",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "park24",
+      "list_stem": "MSAD_normal_park24",
+      "group": "park",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "parkinglot1",
+      "list_stem": "MSAD_normal_parkinglot1",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "parkinglot2",
+      "list_stem": "MSAD_normal_parkinglot2",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "parkinglot3",
+      "list_stem": "MSAD_normal_parkinglot3",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "parkinglot4",
+      "list_stem": "MSAD_normal_parkinglot4",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "parkinglot5",
+      "list_stem": "MSAD_normal_parkinglot5",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "parkinglot6",
+      "list_stem": "MSAD_normal_parkinglot6",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "parkinglot7",
+      "list_stem": "MSAD_normal_parkinglot7",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "parkinglot8",
+      "list_stem": "MSAD_normal_parkinglot8",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "parkinglot9",
+      "list_stem": "MSAD_normal_parkinglot9",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "parkinglot10",
+      "list_stem": "MSAD_normal_parkinglot10",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "parkinglot11",
+      "list_stem": "MSAD_normal_parkinglot11",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "parkinglot12",
+      "list_stem": "MSAD_normal_parkinglot12",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "parkinglot13",
+      "list_stem": "MSAD_normal_parkinglot13",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "parkinglot14",
+      "list_stem": "MSAD_normal_parkinglot14",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "parkinglot15",
+      "list_stem": "MSAD_normal_parkinglot15",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "parkinglot16",
+      "list_stem": "MSAD_normal_parkinglot16",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "parkinglot17",
+      "list_stem": "MSAD_normal_parkinglot17",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "parkinglot18",
+      "list_stem": "MSAD_normal_parkinglot18",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "parkinglot19",
+      "list_stem": "MSAD_normal_parkinglot19",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "parkinglot20",
+      "list_stem": "MSAD_normal_parkinglot20",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "parkinglot21",
+      "list_stem": "MSAD_normal_parkinglot21",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "parkinglot22",
+      "list_stem": "MSAD_normal_parkinglot22",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "parkinglot23",
+      "list_stem": "MSAD_normal_parkinglot23",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "parkinglot24",
+      "list_stem": "MSAD_normal_parkinglot24",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "parkinglot25",
+      "list_stem": "MSAD_normal_parkinglot25",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "parkinglot26",
+      "list_stem": "MSAD_normal_parkinglot26",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "parkinglot27",
+      "list_stem": "MSAD_normal_parkinglot27",
+      "group": "parkinglot",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "pedestrian_street1",
+      "list_stem": "MSAD_normal_pedestrian_street1",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "pedestrian_street2",
+      "list_stem": "MSAD_normal_pedestrian_street2",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "pedestrian_street3",
+      "list_stem": "MSAD_normal_pedestrian_street3",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "pedestrian_street4",
+      "list_stem": "MSAD_normal_pedestrian_street4",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "pedestrian_street5",
+      "list_stem": "MSAD_normal_pedestrian_street5",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "pedestrian_street6",
+      "list_stem": "MSAD_normal_pedestrian_street6",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "pedestrian_street7",
+      "list_stem": "MSAD_normal_pedestrian_street7",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "pedestrian_street8",
+      "list_stem": "MSAD_normal_pedestrian_street8",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "pedestrian_street9",
+      "list_stem": "MSAD_normal_pedestrian_street9",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "pedestrian_street10",
+      "list_stem": "MSAD_normal_pedestrian_street10",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "pedestrian_street11",
+      "list_stem": "MSAD_normal_pedestrian_street11",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "pedestrian_street12",
+      "list_stem": "MSAD_normal_pedestrian_street12",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "pedestrian_street13",
+      "list_stem": "MSAD_normal_pedestrian_street13",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "pedestrian_street14",
+      "list_stem": "MSAD_normal_pedestrian_street14",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "pedestrian_street15",
+      "list_stem": "MSAD_normal_pedestrian_street15",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "pedestrian_street16",
+      "list_stem": "MSAD_normal_pedestrian_street16",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "pedestrian_street17",
+      "list_stem": "MSAD_normal_pedestrian_street17",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "pedestrian_street18",
+      "list_stem": "MSAD_normal_pedestrian_street18",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "pedestrian_street19",
+      "list_stem": "MSAD_normal_pedestrian_street19",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "pedestrian_street20",
+      "list_stem": "MSAD_normal_pedestrian_street20",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "pedestrian_street21",
+      "list_stem": "MSAD_normal_pedestrian_street21",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "pedestrian_street22",
+      "list_stem": "MSAD_normal_pedestrian_street22",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "pedestrian_street23",
+      "list_stem": "MSAD_normal_pedestrian_street23",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "pedestrian_street24",
+      "list_stem": "MSAD_normal_pedestrian_street24",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "pedestrian_street25",
+      "list_stem": "MSAD_normal_pedestrian_street25",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "pedestrian_street26",
+      "list_stem": "MSAD_normal_pedestrian_street26",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "pedestrian_street27",
+      "list_stem": "MSAD_normal_pedestrian_street27",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "pedestrian_street28",
+      "list_stem": "MSAD_normal_pedestrian_street28",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "pedestrian_street29",
+      "list_stem": "MSAD_normal_pedestrian_street29",
+      "group": "pedestrian_street",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "restaurant1",
+      "list_stem": "MSAD_normal_restaurant1",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "restaurant2",
+      "list_stem": "MSAD_normal_restaurant2",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "restaurant3",
+      "list_stem": "MSAD_normal_restaurant3",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "restaurant4",
+      "list_stem": "MSAD_normal_restaurant4",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "restaurant5",
+      "list_stem": "MSAD_normal_restaurant5",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "restaurant6",
+      "list_stem": "MSAD_normal_restaurant6",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "restaurant7",
+      "list_stem": "MSAD_normal_restaurant7",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "restaurant8",
+      "list_stem": "MSAD_normal_restaurant8",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "restaurant9",
+      "list_stem": "MSAD_normal_restaurant9",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "restaurant10",
+      "list_stem": "MSAD_normal_restaurant10",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "restaurant11",
+      "list_stem": "MSAD_normal_restaurant11",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "restaurant12",
+      "list_stem": "MSAD_normal_restaurant12",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "restaurant13",
+      "list_stem": "MSAD_normal_restaurant13",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "restaurant14",
+      "list_stem": "MSAD_normal_restaurant14",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "restaurant15",
+      "list_stem": "MSAD_normal_restaurant15",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "restaurant16",
+      "list_stem": "MSAD_normal_restaurant16",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "restaurant17",
+      "list_stem": "MSAD_normal_restaurant17",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "restaurant18",
+      "list_stem": "MSAD_normal_restaurant18",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "restaurant19",
+      "list_stem": "MSAD_normal_restaurant19",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "restaurant20",
+      "list_stem": "MSAD_normal_restaurant20",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "restaurant21",
+      "list_stem": "MSAD_normal_restaurant21",
+      "group": "restaurant",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road1",
+      "list_stem": "MSAD_normal_road1",
+      "group": "road",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "road2",
+      "list_stem": "MSAD_normal_road2",
+      "group": "road",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "road3",
+      "list_stem": "MSAD_normal_road3",
+      "group": "road",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road4",
+      "list_stem": "MSAD_normal_road4",
+      "group": "road",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "road5",
+      "list_stem": "MSAD_normal_road5",
+      "group": "road",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "road6",
+      "list_stem": "MSAD_normal_road6",
+      "group": "road",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "road7",
+      "list_stem": "MSAD_normal_road7",
+      "group": "road",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road8",
+      "list_stem": "MSAD_normal_road8",
+      "group": "road",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "road9",
+      "list_stem": "MSAD_normal_road9",
+      "group": "road",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "road10",
+      "list_stem": "MSAD_normal_road10",
+      "group": "road",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "road11",
+      "list_stem": "MSAD_normal_road11",
+      "group": "road",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road12",
+      "list_stem": "MSAD_normal_road12",
+      "group": "road",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "road13",
+      "list_stem": "MSAD_normal_road13",
+      "group": "road",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "road14",
+      "list_stem": "MSAD_normal_road14",
+      "group": "road",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "road15",
+      "list_stem": "MSAD_normal_road15",
+      "group": "road",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "road16",
+      "list_stem": "MSAD_normal_road16",
+      "group": "road",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road17",
+      "list_stem": "MSAD_normal_road17",
+      "group": "road",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "road18",
+      "list_stem": "MSAD_normal_road18",
+      "group": "road",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "road19",
+      "list_stem": "MSAD_normal_road19",
+      "group": "road",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "road20",
+      "list_stem": "MSAD_normal_road20",
+      "group": "road",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road21",
+      "list_stem": "MSAD_normal_road21",
+      "group": "road",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "road22",
+      "list_stem": "MSAD_normal_road22",
+      "group": "road",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "road23",
+      "list_stem": "MSAD_normal_road23",
+      "group": "road",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "road24",
+      "list_stem": "MSAD_normal_road24",
+      "group": "road",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "road25",
+      "list_stem": "MSAD_normal_road25",
+      "group": "road",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road26",
+      "list_stem": "MSAD_normal_road26",
+      "group": "road",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "road27",
+      "list_stem": "MSAD_normal_road27",
+      "group": "road",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "road28",
+      "list_stem": "MSAD_normal_road28",
+      "group": "road",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "road29",
+      "list_stem": "MSAD_normal_road29",
+      "group": "road",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "road30",
+      "list_stem": "MSAD_normal_road30",
+      "group": "road",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "road31",
+      "list_stem": "MSAD_normal_road31",
+      "group": "road",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "road32",
+      "list_stem": "MSAD_normal_road32",
+      "group": "road",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "road33",
+      "list_stem": "MSAD_normal_road33",
+      "group": "road",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "road34",
+      "list_stem": "MSAD_normal_road34",
+      "group": "road",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "road35",
+      "list_stem": "MSAD_normal_road35",
+      "group": "road",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "shop1",
+      "list_stem": "MSAD_normal_shop1",
+      "group": "shop",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "shop2",
+      "list_stem": "MSAD_normal_shop2",
+      "group": "shop",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "shop3",
+      "list_stem": "MSAD_normal_shop3",
+      "group": "shop",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "shop4",
+      "list_stem": "MSAD_normal_shop4",
+      "group": "shop",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "shop5",
+      "list_stem": "MSAD_normal_shop5",
+      "group": "shop",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "shop6",
+      "list_stem": "MSAD_normal_shop6",
+      "group": "shop",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "shop7",
+      "list_stem": "MSAD_normal_shop7",
+      "group": "shop",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "shop8",
+      "list_stem": "MSAD_normal_shop8",
+      "group": "shop",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "shop9",
+      "list_stem": "MSAD_normal_shop9",
+      "group": "shop",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "shop10",
+      "list_stem": "MSAD_normal_shop10",
+      "group": "shop",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "shop11",
+      "list_stem": "MSAD_normal_shop11",
+      "group": "shop",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "shop12",
+      "list_stem": "MSAD_normal_shop12",
+      "group": "shop",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "shop13",
+      "list_stem": "MSAD_normal_shop13",
+      "group": "shop",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "shop14",
+      "list_stem": "MSAD_normal_shop14",
+      "group": "shop",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "shop15",
+      "list_stem": "MSAD_normal_shop15",
+      "group": "shop",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "shop16",
+      "list_stem": "MSAD_normal_shop16",
+      "group": "shop",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "shop17",
+      "list_stem": "MSAD_normal_shop17",
+      "group": "shop",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "shop18",
+      "list_stem": "MSAD_normal_shop18",
+      "group": "shop",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "shop19",
+      "list_stem": "MSAD_normal_shop19",
+      "group": "shop",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "shop20",
+      "list_stem": "MSAD_normal_shop20",
+      "group": "shop",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "shop21",
+      "list_stem": "MSAD_normal_shop21",
+      "group": "shop",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "shop22",
+      "list_stem": "MSAD_normal_shop22",
+      "group": "shop",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "shop23",
+      "list_stem": "MSAD_normal_shop23",
+      "group": "shop",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "shop24",
+      "list_stem": "MSAD_normal_shop24",
+      "group": "shop",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "shop25",
+      "list_stem": "MSAD_normal_shop25",
+      "group": "shop",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "shop26",
+      "list_stem": "MSAD_normal_shop26",
+      "group": "shop",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "sidewalk1",
+      "list_stem": "MSAD_normal_sidewalk1",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "sidewalk2",
+      "list_stem": "MSAD_normal_sidewalk2",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "sidewalk3",
+      "list_stem": "MSAD_normal_sidewalk3",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "sidewalk4",
+      "list_stem": "MSAD_normal_sidewalk4",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "sidewalk5",
+      "list_stem": "MSAD_normal_sidewalk5",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "sidewalk6",
+      "list_stem": "MSAD_normal_sidewalk6",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "sidewalk7",
+      "list_stem": "MSAD_normal_sidewalk7",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "sidewalk8",
+      "list_stem": "MSAD_normal_sidewalk8",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "sidewalk9",
+      "list_stem": "MSAD_normal_sidewalk9",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "sidewalk10",
+      "list_stem": "MSAD_normal_sidewalk10",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "sidewalk11",
+      "list_stem": "MSAD_normal_sidewalk11",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "sidewalk12",
+      "list_stem": "MSAD_normal_sidewalk12",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "sidewalk13",
+      "list_stem": "MSAD_normal_sidewalk13",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "sidewalk14",
+      "list_stem": "MSAD_normal_sidewalk14",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "sidewalk15",
+      "list_stem": "MSAD_normal_sidewalk15",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "sidewalk16",
+      "list_stem": "MSAD_normal_sidewalk16",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "sidewalk17",
+      "list_stem": "MSAD_normal_sidewalk17",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "sidewalk18",
+      "list_stem": "MSAD_normal_sidewalk18",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "sidewalk19",
+      "list_stem": "MSAD_normal_sidewalk19",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "sidewalk20",
+      "list_stem": "MSAD_normal_sidewalk20",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "sidewalk21",
+      "list_stem": "MSAD_normal_sidewalk21",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "sidewalk22",
+      "list_stem": "MSAD_normal_sidewalk22",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "sidewalk23",
+      "list_stem": "MSAD_normal_sidewalk23",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "sidewalk24",
+      "list_stem": "MSAD_normal_sidewalk24",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "sidewalk25",
+      "list_stem": "MSAD_normal_sidewalk25",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "sidewalk26",
+      "list_stem": "MSAD_normal_sidewalk26",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "sidewalk27",
+      "list_stem": "MSAD_normal_sidewalk27",
+      "group": "sidewalk",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "street_highview1",
+      "list_stem": "MSAD_normal_street_highview1",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "street_highview2",
+      "list_stem": "MSAD_normal_street_highview2",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "street_highview3",
+      "list_stem": "MSAD_normal_street_highview3",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "street_highview4",
+      "list_stem": "MSAD_normal_street_highview4",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "street_highview5",
+      "list_stem": "MSAD_normal_street_highview5",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "street_highview6",
+      "list_stem": "MSAD_normal_street_highview6",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "street_highview7",
+      "list_stem": "MSAD_normal_street_highview7",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "street_highview8",
+      "list_stem": "MSAD_normal_street_highview8",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "street_highview9",
+      "list_stem": "MSAD_normal_street_highview9",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "street_highview10",
+      "list_stem": "MSAD_normal_street_highview10",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "street_highview11",
+      "list_stem": "MSAD_normal_street_highview11",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "street_highview12",
+      "list_stem": "MSAD_normal_street_highview12",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "street_highview13",
+      "list_stem": "MSAD_normal_street_highview13",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "street_highview14",
+      "list_stem": "MSAD_normal_street_highview14",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "street_highview15",
+      "list_stem": "MSAD_normal_street_highview15",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "street_highview16",
+      "list_stem": "MSAD_normal_street_highview16",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "street_highview17",
+      "list_stem": "MSAD_normal_street_highview17",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "street_highview18",
+      "list_stem": "MSAD_normal_street_highview18",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "street_highview19",
+      "list_stem": "MSAD_normal_street_highview19",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "street_highview20",
+      "list_stem": "MSAD_normal_street_highview20",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "street_highview21",
+      "list_stem": "MSAD_normal_street_highview21",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "street_highview22",
+      "list_stem": "MSAD_normal_street_highview22",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "street_highview23",
+      "list_stem": "MSAD_normal_street_highview23",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "street_highview24",
+      "list_stem": "MSAD_normal_street_highview24",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "street_highview25",
+      "list_stem": "MSAD_normal_street_highview25",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "street_highview26",
+      "list_stem": "MSAD_normal_street_highview26",
+      "group": "street_highview",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "train1",
+      "list_stem": "MSAD_normal_train1",
+      "group": "train",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "train2",
+      "list_stem": "MSAD_normal_train2",
+      "group": "train",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "train3",
+      "list_stem": "MSAD_normal_train3",
+      "group": "train",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "train4",
+      "list_stem": "MSAD_normal_train4",
+      "group": "train",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "train5",
+      "list_stem": "MSAD_normal_train5",
+      "group": "train",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "train6",
+      "list_stem": "MSAD_normal_train6",
+      "group": "train",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "train7",
+      "list_stem": "MSAD_normal_train7",
+      "group": "train",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "train8",
+      "list_stem": "MSAD_normal_train8",
+      "group": "train",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "train9",
+      "list_stem": "MSAD_normal_train9",
+      "group": "train",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "train10",
+      "list_stem": "MSAD_normal_train10",
+      "group": "train",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "train11",
+      "list_stem": "MSAD_normal_train11",
+      "group": "train",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "train12",
+      "list_stem": "MSAD_normal_train12",
+      "group": "train",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "train13",
+      "list_stem": "MSAD_normal_train13",
+      "group": "train",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "train14",
+      "list_stem": "MSAD_normal_train14",
+      "group": "train",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "train15",
+      "list_stem": "MSAD_normal_train15",
+      "group": "train",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "train16",
+      "list_stem": "MSAD_normal_train16",
+      "group": "train",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "train17",
+      "list_stem": "MSAD_normal_train17",
+      "group": "train",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "train18",
+      "list_stem": "MSAD_normal_train18",
+      "group": "train",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "train19",
+      "list_stem": "MSAD_normal_train19",
+      "group": "train",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "train20",
+      "list_stem": "MSAD_normal_train20",
+      "group": "train",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "train21",
+      "list_stem": "MSAD_normal_train21",
+      "group": "train",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "train22",
+      "list_stem": "MSAD_normal_train22",
+      "group": "train",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "train23",
+      "list_stem": "MSAD_normal_train23",
+      "group": "train",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "train24",
+      "list_stem": "MSAD_normal_train24",
+      "group": "train",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "train25",
+      "list_stem": "MSAD_normal_train25",
+      "group": "train",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "warehouse1",
+      "list_stem": "MSAD_normal_warehouse1",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "warehouse2",
+      "list_stem": "MSAD_normal_warehouse2",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "warehouse3",
+      "list_stem": "MSAD_normal_warehouse3",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "warehouse4",
+      "list_stem": "MSAD_normal_warehouse4",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "warehouse5",
+      "list_stem": "MSAD_normal_warehouse5",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "warehouse6",
+      "list_stem": "MSAD_normal_warehouse6",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "warehouse7",
+      "list_stem": "MSAD_normal_warehouse7",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "warehouse8",
+      "list_stem": "MSAD_normal_warehouse8",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "warehouse9",
+      "list_stem": "MSAD_normal_warehouse9",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "warehouse10",
+      "list_stem": "MSAD_normal_warehouse10",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "warehouse11",
+      "list_stem": "MSAD_normal_warehouse11",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "warehouse12",
+      "list_stem": "MSAD_normal_warehouse12",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "warehouse13",
+      "list_stem": "MSAD_normal_warehouse13",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "warehouse14",
+      "list_stem": "MSAD_normal_warehouse14",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "warehouse15",
+      "list_stem": "MSAD_normal_warehouse15",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 3
+    },
+    {
+      "id": "warehouse16",
+      "list_stem": "MSAD_normal_warehouse16",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "warehouse17",
+      "list_stem": "MSAD_normal_warehouse17",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "warehouse18",
+      "list_stem": "MSAD_normal_warehouse18",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "warehouse19",
+      "list_stem": "MSAD_normal_warehouse19",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 2
+    },
+    {
+      "id": "warehouse20",
+      "list_stem": "MSAD_normal_warehouse20",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 4
+    },
+    {
+      "id": "warehouse21",
+      "list_stem": "MSAD_normal_warehouse21",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 0
+    },
+    {
+      "id": "warehouse22",
+      "list_stem": "MSAD_normal_warehouse22",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 1
+    },
+    {
+      "id": "warehouse23",
+      "list_stem": "MSAD_normal_warehouse23",
+      "group": "warehouse",
+      "label": 0,
+      "fold": 2
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+P1-1 MSAD MoSem-VAD Evaluation starting on cuda
+
+[MSAD qwen] S_simple locked L24 (candidates: [(3, 0.0542), (10, 0.0823), (17, 0.0985), (24, 0.1924)])
+  [MSAD qwen] Training Dual_MLP_AsymMIL & Dual_Conv1D_AsymMIL (3 seeds + 4-fold OOF)...
+  [MSAD qwen] Sealed qwen__msad_mosem_preds.npz (sha256=576583ea01883a61..., online_diff=5.55e-16) in 502.87s
+
+[MSAD internvl3] S_simple locked L24 (candidates: [(3, 0.0571), (10, 0.0), (17, 0.0228), (24, 0.1773)])
+  [MSAD internvl3] Training Dual_MLP_AsymMIL & Dual_Conv1D_AsymMIL (3 seeds + 4-fold OOF)...
+  [MSAD internvl3] Sealed internvl3__msad_mosem_preds.npz (sha256=2965ba46e876584d..., online_diff=6.66e-16) in 499.57s
+
+[MSAD internvl25] S_simple locked L28 (candidates: [(3, 0.054), (11, 0.1058), (16, 0.1534), (18, 0.1625), (20, 0.1717), (24, 0.1745), (27, 0.174), (28, 0.1755)])
+  [MSAD internvl25] Training Dual_MLP_AsymMIL & Dual_Conv1D_AsymMIL (3 seeds + 4-fold OOF)...
+  [MSAD internvl25] Sealed internvl25__msad_mosem_preds.npz (sha256=70bffb797e4d189a..., online_diff=7.77e-16) in 497.94s
+
+================ MSAD EVALUATION: qwen (L24) ================
+  B2_S2                  | AUC= 89.14 AP= 71.23 Within= 77.45 | vFAR= 40.8% fRec= 91.9% eRec= 96.7%
+  B4_MLP_4M              | AUC= 88.84 AP= 69.09 Within= 76.70 | tau=N/A
+  Single_MLLM_AsymLASP   | AUC= 90.08 AP= 75.38 Within= 80.90 | vFAR=  4.2% fRec= 67.7% eRec= 77.5%
+  Single_Motion_AsymMIL  | AUC= 91.68 AP= 75.88 Within= 81.52 | vFAR=  2.5% fRec= 54.3% eRec= 62.5%
+  Dual_SymMIL            | AUC= 92.60 AP= 79.80 Within= 82.03 | vFAR=  5.8% fRec= 74.9% eRec= 85.0%
+  BagOnly_MIL            | AUC= 92.76 AP= 79.81 Within= 83.42 | vFAR=  5.0% fRec= 70.3% eRec= 82.5%
+  SimpleAvg              | AUC= 92.45 AP= 78.63 Within= 83.84 | vFAR=  3.3% fRec= 70.6% eRec= 83.3%
+  ConvexOpt              | AUC= 91.94 AP= 78.13 Within= 82.72 | vFAR=  5.0% fRec= 74.1% eRec= 83.3%
+  CRG_NoRelMot           | AUC= 91.91 AP= 78.25 Within= 82.45 | vFAR=  4.2% fRec= 74.4% eRec= 83.3%
+  CRG_InSample           | AUC= 92.81 AP= 79.57 Within= 84.24 | vFAR= 14.2% fRec= 90.8% eRec= 97.5%
+  Dual_MLP_AsymMIL       | AUC= 89.07 AP= 73.54 Within= 78.08 | vFAR=  5.0% fRec= 54.0% eRec= 73.3%
+  Dual_Conv1D_AsymMIL    | AUC= 89.29 AP= 73.74 Within= 81.08 | vFAR=  4.2% fRec= 59.1% eRec= 74.2%
+  M4_MS_AsymLASP_Full    | AUC= 92.85 AP= 79.92 Within= 83.46 | vFAR=  5.0% fRec= 70.2% eRec= 81.7%
+  M5_MS_AsymLASP_Causal  | AUC= 92.27 AP= 77.09 Within= 80.65 | vFAR=  5.0% fRec= 65.8% eRec= 86.7%
+  --- Video-Cluster Paired 95% CIs (240 clusters) ---
+    M4_MS_AsymLASP_Full_minus_Single_MLLM_AsymLASP: AUC= +2.77[ +1.47, +4.25] | AP= +4.54[ +1.53, +8.35] | Within= +2.56[ -1.16, +5.90]
+    M4_MS_AsymLASP_Full_minus_Single_Motion_AsymMIL: AUC= +1.17[ -0.33, +2.91] | AP= +4.04[ -0.15, +8.42] | Within= +1.94[ -0.21, +4.43]
+    M4_MS_AsymLASP_Full_minus_B2_S2             : AUC= +3.72[ +2.21, +5.32] | AP= +8.69[ +4.85,+13.48] | Within= +6.01[ +1.52,+10.36]
+    M4_MS_AsymLASP_Full_minus_B4_MLP_4M         : AUC= +4.01[ +2.38, +5.81] | AP=+10.83[ +5.65,+18.10] | Within= +6.76[ +1.97,+11.47]
+    M4_MS_AsymLASP_Full_minus_Dual_SymMIL       : AUC= +0.25[ -0.16, +0.66] | AP= +0.13[ -1.33, +1.56] | Within= +1.43[ +0.24, +2.78]
+    M4_MS_AsymLASP_Full_minus_BagOnly_MIL       : AUC= +0.09[ +0.00, +0.18] | AP= +0.11[ -0.14, +0.41] | Within= +0.04[ -0.36, +0.59]
+    M4_MS_AsymLASP_Full_minus_SimpleAvg         : AUC= +0.41[ -0.17, +1.05] | AP= +1.30[ -1.30, +4.10] | Within= -0.38[ -2.37, +1.16]
+    M4_MS_AsymLASP_Full_minus_ConvexOpt         : AUC= +0.91[ +0.36, +1.54] | AP= +1.79[ -0.72, +4.76] | Within= +0.74[ -1.58, +2.67]
+    M4_MS_AsymLASP_Full_minus_CRG_NoRelMot      : AUC= +0.94[ +0.37, +1.58] | AP= +1.67[ -0.86, +4.63] | Within= +1.01[ -1.09, +2.98]
+    M4_MS_AsymLASP_Full_minus_CRG_InSample      : AUC= +0.04[ -0.42, +0.51] | AP= +0.36[ -1.18, +2.08] | Within= -0.77[ -2.42, +0.58]
+    M4_MS_AsymLASP_Full_minus_Dual_MLP_AsymMIL  : AUC= +3.78[ +1.88, +5.96] | AP= +6.38[ +2.40,+11.30] | Within= +5.38[ +1.52, +9.35]
+    M4_MS_AsymLASP_Full_minus_Dual_Conv1D_AsymMIL: AUC= +3.56[ +1.92, +5.47] | AP= +6.18[ +2.34,+10.96] | Within= +2.38[ -1.61, +6.19]
+    M5_MS_AsymLASP_Causal_minus_M4_MS_AsymLASP_Full: AUC= -0.59[ -1.14, -0.02] | AP= -2.83[ -5.22, -0.85] | Within= -2.81[ -6.84, +0.98]
+    M5_MS_AsymLASP_Causal_minus_Single_MLLM_AsymLASP: AUC= +2.18[ +0.92, +3.54] | AP= +1.71[ -1.55, +5.56] | Within= -0.25[ -3.79, +3.01]
+
+================ MSAD EVALUATION: internvl3 (L24) ================
+  B2_S2                  | AUC= 93.32 AP= 79.09 Within= 81.75 | vFAR= 32.5% fRec= 98.1% eRec= 99.2%
+  B4_MLP_4M              | AUC= 91.82 AP= 74.33 Within= 80.12 | tau=N/A
+  Single_MLLM_AsymLASP   | AUC= 94.37 AP= 81.94 Within= 85.55 | vFAR=  2.5% fRec= 87.8% eRec= 95.0%
+  Single_Motion_AsymMIL  | AUC= 91.68 AP= 75.88 Within= 81.52 | vFAR=  2.5% fRec= 54.3% eRec= 62.5%
+  Dual_SymMIL            | AUC= 94.92 AP= 84.17 Within= 86.23 | vFAR=  2.5% fRec= 85.5% eRec= 94.2%
+  BagOnly_MIL            | AUC= 95.19 AP= 84.13 Within= 87.19 | vFAR=  2.5% fRec= 87.0% eRec= 96.7%
+  SimpleAvg              | AUC= 94.71 AP= 82.37 Within= 87.10 | vFAR=  3.3% fRec= 83.7% eRec= 91.7%
+  ConvexOpt              | AUC= 94.77 AP= 82.89 Within= 86.92 | vFAR=  2.5% fRec= 86.0% eRec= 95.0%
+  CRG_NoRelMot           | AUC= 94.77 AP= 82.93 Within= 86.78 | vFAR=  2.5% fRec= 85.8% eRec= 95.0%
+  CRG_InSample           | AUC= 94.90 AP= 83.04 Within= 86.73 | vFAR= 17.5% fRec= 96.3% eRec=100.0%
+  Dual_MLP_AsymMIL       | AUC= 92.82 AP= 80.30 Within= 80.09 | vFAR=  1.7% fRec= 64.4% eRec= 85.8%
+  Dual_Conv1D_AsymMIL    | AUC= 93.47 AP= 80.36 Within= 81.82 | vFAR=  3.3% fRec= 74.2% eRec= 90.0%
+  M4_MS_AsymLASP_Full    | AUC= 95.23 AP= 84.22 Within= 86.82 | vFAR=  2.5% fRec= 86.4% eRec= 95.8%
+  M5_MS_AsymLASP_Causal  | AUC= 94.71 AP= 80.99 Within= 81.40 | vFAR=  2.5% fRec= 80.3% eRec= 95.8%
+  --- Video-Cluster Paired 95% CIs (240 clusters) ---
+    M4_MS_AsymLASP_Full_minus_Single_MLLM_AsymLASP: AUC= +0.86[ +0.24, +1.55] | AP= +2.28[ -0.32, +4.95] | Within= +1.27[ -1.29, +4.10]
+    M4_MS_AsymLASP_Full_minus_Single_Motion_AsymMIL: AUC= +3.54[ +1.63, +5.80] | AP= +8.34[ +3.27,+13.46] | Within= +5.30[ +1.96, +9.44]
+    M4_MS_AsymLASP_Full_minus_B2_S2             : AUC= +1.91[ +0.88, +3.13] | AP= +5.13[ +2.13, +8.75] | Within= +5.07[ +1.44, +9.01]
+    M4_MS_AsymLASP_Full_minus_B4_MLP_4M         : AUC= +3.41[ +1.85, +5.18] | AP= +9.89[ +5.11,+15.20] | Within= +6.70[ +2.12,+11.80]
+    M4_MS_AsymLASP_Full_minus_Dual_SymMIL       : AUC= +0.31[ -0.07, +0.77] | AP= +0.05[ -0.78, +0.89] | Within= +0.59[ -0.55, +1.77]
+    M4_MS_AsymLASP_Full_minus_BagOnly_MIL       : AUC= +0.04[ -0.02, +0.10] | AP= +0.08[ -0.11, +0.31] | Within= -0.37[ -1.10, +0.21]
+    M4_MS_AsymLASP_Full_minus_SimpleAvg         : AUC= +0.52[ -0.08, +1.20] | AP= +1.85[ -0.99, +4.97] | Within= -0.28[ -1.19, +0.62]
+    M4_MS_AsymLASP_Full_minus_ConvexOpt         : AUC= +0.45[ +0.08, +0.89] | AP= +1.33[ -0.90, +3.79] | Within= -0.10[ -1.68, +1.48]
+    M4_MS_AsymLASP_Full_minus_CRG_NoRelMot      : AUC= +0.45[ +0.08, +0.90] | AP= +1.28[ -0.98, +3.71] | Within= +0.04[ -1.44, +1.56]
+    M4_MS_AsymLASP_Full_minus_CRG_InSample      : AUC= +0.33[ -0.16, +0.85] | AP= +1.18[ -0.77, +3.35] | Within= +0.09[ -1.04, +1.29]
+    M4_MS_AsymLASP_Full_minus_Dual_MLP_AsymMIL  : AUC= +2.41[ +1.07, +4.08] | AP= +3.92[ -0.06, +8.22] | Within= +6.73[ +3.11,+10.54]
+    M4_MS_AsymLASP_Full_minus_Dual_Conv1D_AsymMIL: AUC= +1.76[ +0.75, +3.01] | AP= +3.86[ +0.25, +8.10] | Within= +5.00[ +0.98, +9.45]
+    M5_MS_AsymLASP_Causal_minus_M4_MS_AsymLASP_Full: AUC= -0.52[ -1.03, -0.07] | AP= -3.23[ -5.62, -1.36] | Within= -5.42[ -9.38, -1.86]
+    M5_MS_AsymLASP_Causal_minus_Single_MLLM_AsymLASP: AUC= +0.34[ -0.45, +1.17] | AP= -0.95[ -4.09, +2.15] | Within= -4.15[ -7.63, -0.78]
+
+================ MSAD EVALUATION: internvl25 (L28) ================
+  B2_S2                  | AUC= 92.13 AP= 77.61 Within= 82.17 | vFAR= 17.5% fRec= 94.5% eRec= 98.3%
+  B4_MLP_4M              | AUC= 90.56 AP= 75.24 Within= 81.49 | tau=N/A
+  Single_MLLM_AsymLASP   | AUC= 92.67 AP= 79.38 Within= 83.89 | vFAR=  4.2% fRec= 79.9% eRec= 89.2%
+  Single_Motion_AsymMIL  | AUC= 91.68 AP= 75.88 Within= 81.52 | vFAR=  2.5% fRec= 54.3% eRec= 62.5%
+  Dual_SymMIL            | AUC= 94.04 AP= 82.55 Within= 84.90 | vFAR=  3.3% fRec= 82.5% eRec= 92.5%
+  BagOnly_MIL            | AUC= 94.17 AP= 82.66 Within= 85.20 | vFAR=  4.2% fRec= 81.7% eRec= 92.5%
+  SimpleAvg              | AUC= 93.93 AP= 81.48 Within= 85.92 | vFAR=  4.2% fRec= 80.4% eRec= 88.3%
+  ConvexOpt              | AUC= 93.63 AP= 81.16 Within= 85.66 | vFAR=  4.2% fRec= 81.7% eRec= 90.8%
+  CRG_NoRelMot           | AUC= 93.63 AP= 81.23 Within= 85.56 | vFAR=  4.2% fRec= 81.8% eRec= 90.8%
+  CRG_InSample           | AUC= 94.19 AP= 82.24 Within= 85.34 | vFAR= 11.7% fRec= 92.8% eRec= 99.2%
+  Dual_MLP_AsymMIL       | AUC= 91.49 AP= 77.78 Within= 81.61 | vFAR=  8.3% fRec= 70.1% eRec= 89.2%
+  Dual_Conv1D_AsymMIL    | AUC= 92.63 AP= 79.02 Within= 82.86 | vFAR=  4.2% fRec= 68.5% eRec= 85.0%
+  M4_MS_AsymLASP_Full    | AUC= 94.24 AP= 82.84 Within= 84.61 | vFAR=  4.2% fRec= 81.2% eRec= 93.3%
+  M5_MS_AsymLASP_Causal  | AUC= 93.58 AP= 79.94 Within= 82.67 | vFAR=  5.0% fRec= 76.2% eRec= 95.0%
+  --- Video-Cluster Paired 95% CIs (240 clusters) ---
+    M4_MS_AsymLASP_Full_minus_Single_MLLM_AsymLASP: AUC= +1.58[ +0.74, +2.55] | AP= +3.46[ +0.90, +6.44] | Within= +0.72[ -2.80, +4.15]
+    M4_MS_AsymLASP_Full_minus_Single_Motion_AsymMIL: AUC= +2.56[ +0.46, +4.83] | AP= +6.96[ +2.31,+11.89] | Within= +3.09[ +0.09, +6.36]
+    M4_MS_AsymLASP_Full_minus_B2_S2             : AUC= +2.11[ +1.00, +3.38] | AP= +5.24[ +2.19, +8.58] | Within= +2.44[ -1.14, +6.30]
+    M4_MS_AsymLASP_Full_minus_B4_MLP_4M         : AUC= +3.68[ +2.05, +5.38] | AP= +7.60[ +3.70,+12.14] | Within= +3.12[ -1.67, +7.69]
+    M4_MS_AsymLASP_Full_minus_Dual_SymMIL       : AUC= +0.21[ -0.27, +0.66] | AP= +0.29[ -0.82, +1.39] | Within= -0.29[ -1.87, +1.04]
+    M4_MS_AsymLASP_Full_minus_BagOnly_MIL       : AUC= +0.08[ +0.02, +0.15] | AP= +0.19[ -0.08, +0.46] | Within= -0.59[ -1.37, +0.06]
+    M4_MS_AsymLASP_Full_minus_SimpleAvg         : AUC= +0.32[ -0.44, +1.06] | AP= +1.36[ -0.89, +3.68] | Within= -1.31[ -3.53, +0.33]
+    M4_MS_AsymLASP_Full_minus_ConvexOpt         : AUC= +0.62[ +0.17, +1.13] | AP= +1.68[ -0.15, +3.55] | Within= -1.05[ -3.54, +1.18]
+    M4_MS_AsymLASP_Full_minus_CRG_NoRelMot      : AUC= +0.62[ +0.16, +1.12] | AP= +1.61[ -0.23, +3.48] | Within= -0.95[ -3.46, +1.30]
+    M4_MS_AsymLASP_Full_minus_CRG_InSample      : AUC= +0.06[ -0.59, +0.67] | AP= +0.60[ -1.05, +2.46] | Within= -0.73[ -2.28, +0.53]
+    M4_MS_AsymLASP_Full_minus_Dual_MLP_AsymMIL  : AUC= +2.75[ +1.40, +4.29] | AP= +5.07[ +1.65, +8.79] | Within= +3.00[ -0.28, +6.01]
+    M4_MS_AsymLASP_Full_minus_Dual_Conv1D_AsymMIL: AUC= +1.62[ +0.79, +2.63] | AP= +3.83[ +0.39, +8.15] | Within= +1.75[ -1.83, +5.17]
+    M5_MS_AsymLASP_Causal_minus_M4_MS_AsymLASP_Full: AUC= -0.67[ -1.10, -0.28] | AP= -2.91[ -4.84, -1.32] | Within= -1.94[ -5.97, +1.89]
+    M5_MS_AsymLASP_Causal_minus_Single_MLLM_AsymLASP: AUC= +0.91[ +0.07, +1.89] | AP= +0.56[ -2.50, +3.40] | Within= -1.22[ -4.66, +2.24]
+
+SAVED MSAD EVALUATION -> /root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/runs/p1_experiments_20261207/msad_eval/msad_mosem_evaluation.json (sha256=254c023d98b65c44...)
+
+P1-1 COMPLETE in 1527.2s!

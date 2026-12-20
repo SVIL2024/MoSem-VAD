@@ -1,0 +1,94 @@
+{
+  "purpose": "Corrected XD-3953 5-fold group CV separating true semantic-only Single_MLLM_AsymLASP (Us_tr/w_s) from motion-guided M1_MSFTAP_MLLM (Ums_tr/w_ms).",
+  "environment": {
+    "utc": "2026-12-06T10:45:13.103879+00:00",
+    "python": "3.11.11",
+    "torch": "2.4.0+cu121",
+    "transformers": "4.57.3",
+    "numpy": "2.0.1",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "results": {
+    "qwen": {
+      "B3_Sym": {
+        "top25_auc": 99.04528840633202,
+        "top25_ap": 99.02748550077459,
+        "max_auc": 98.9786207144029
+      },
+      "Single_MLLM_AsymLASP": {
+        "top25_auc": 98.88550125082021,
+        "top25_ap": 98.84619688521501,
+        "max_auc": 98.80612030429789
+      },
+      "M1_MSFTAP_MLLM": {
+        "top25_auc": 98.88088756971786,
+        "top25_ap": 98.83970586404716,
+        "max_auc": 98.76982601295931
+      },
+      "Single_Motion_AsymMIL": {
+        "top25_auc": 98.325836101542,
+        "top25_ap": 98.32386068981094,
+        "max_auc": 98.29646233185694
+      },
+      "M4_MS_AsymLASP_Full": {
+        "top25_auc": 99.14663560121392,
+        "top25_ap": 99.15265179213152,
+        "max_auc": 99.06748533874674
+      }
+    },
+    "internvl3": {
+      "B3_Sym": {
+        "top25_auc": 99.59072803887796,
+        "top25_ap": 99.57428519568792,
+        "max_auc": 99.58585804215879
+      },
+      "Single_MLLM_AsymLASP": {
+        "top25_auc": 99.507476726542,
+        "top25_ap": 99.47698568403864,
+        "max_auc": 99.52531629347112
+      },
+      "M1_MSFTAP_MLLM": {
+        "top25_auc": 99.49476347194881,
+        "top25_ap": 99.4574470437939,
+        "max_auc": 99.50245294045276
+      },
+      "Single_Motion_AsymMIL": {
+        "top25_auc": 98.325836101542,
+        "top25_ap": 98.32386068981094,
+        "max_auc": 98.29646233185694
+      },
+      "M4_MS_AsymLASP_Full": {
+        "top25_auc": 99.53900354740813,
+        "top25_ap": 99.52798524698193,
+        "max_auc": 99.5574326402559
+      }
+    },
+    "internvl25": {
+      "B3_Sym": {
+        "top25_auc": 99.3719113968176,
+        "top25_ap": 99.38549777512058,
+        "max_auc": 99.33495068487534
+      },
+      "Single_MLLM_AsymLASP": {
+        "top25_auc": 99.26072168225066,
+        "top25_ap": 99.27568376577668,
+        "max_auc": 99.24652179708005
+      },
+      "M1_MSFTAP_MLLM": {
+        "top25_auc": 99.20817698080711,
+        "top25_ap": 99.22394053588683,
+        "max_auc": 99.17065237450787
+      },
+      "Single_Motion_AsymMIL": {
+        "top25_auc": 98.325836101542,
+        "top25_ap": 98.32386068981094,
+        "max_auc": 98.29646233185694
+      },
+      "M4_MS_AsymLASP_Full": {
+        "top25_auc": 99.3367448941929,
+        "top25_ap": 99.36091797051634,
+        "max_auc": 99.32628721702757
+      }
+    }
+  }
+}

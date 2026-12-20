@@ -1,0 +1,30 @@
+METADATA {"script_sha256": "8d83d9f91fa49e511292af4daa1c2b1b9cdee060e737d8998dd41d41efeaa35a", "folds_sha256": "23d588af5c413450f87cb4e44cf59bbbf85b834285edc7fcfa6d37c4ff587693", "rows_sha256": "9f3e4dda287eff74a588290c690434ec44ade3eaba6baa723f6eb51e68c446f4", "mask_axis_sha256": "57614e05da3bad1369d88b1be83f0ac0949467e355bc31628706f5e7e6ccd7a6", "videos": 238, "folds": 13, "layer": 24, "seeds": [42, 234, 2026], "parameters_per_seed": 3935745, "torch": "2.4.0+cu121", "gpu": "NVIDIA GeForce RTX 4080 SUPER"}
+FOLD qwen 01 178 60
+FOLD qwen 02 228 10
+FOLD qwen 03 228 10
+FOLD qwen 04 222 16
+FOLD qwen 05 199 39
+FOLD qwen 06 218 20
+FOLD qwen 07 228 10
+FOLD qwen 08 206 32
+FOLD qwen 09 231 7
+FOLD qwen 10 229 9
+FOLD qwen 11 231 7
+FOLD qwen 12 224 14
+FOLD qwen 13 234 4
+METRICS qwen {"pooled_ap": 44.964211499508, "within_macro_auc": 76.16708795031433, "scored_frames": 83893, "mixed_videos": 63}
+FOLD internvl3 01 178 60
+FOLD internvl3 02 228 10
+FOLD internvl3 03 228 10
+FOLD internvl3 04 222 16
+FOLD internvl3 05 199 39
+FOLD internvl3 06 218 20
+FOLD internvl3 07 228 10
+FOLD internvl3 08 206 32
+FOLD internvl3 09 231 7
+FOLD internvl3 10 229 9
+FOLD internvl3 11 231 7
+FOLD internvl3 12 224 14
+FOLD internvl3 13 234 4
+METRICS internvl3 {"pooled_ap": 49.983062172932485, "within_macro_auc": 80.55273130687533, "scored_frames": 83893, "mixed_videos": 63}
+COMPLETE results/benchmark/sh238_loso_b4_mlp.json 98ca642ba901d7a8f66ae3c0033b60ce6a313feb9dce43042e43fad3a07dd9ab

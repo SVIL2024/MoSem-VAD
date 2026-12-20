@@ -1,0 +1,100 @@
+{
+  "purpose": "Per-clip prediction replay bundle for Table V and Supplementary Table S-IV(a) cross-dataset transfer.",
+  "environment": {
+    "utc": "2026-12-06T09:14:48.526500+00:00",
+    "python": "3.11.11",
+    "torch": "2.4.0+cu121",
+    "transformers": "4.57.3",
+    "numpy": "2.0.1",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "npz_filename": "cross_transfer_preds.npz",
+  "npz_sha256": "9433e1436af9ef6697edec9e6fd1355065596f1e95703cb8c79f024366c7a356",
+  "max_abs_diff_all_fields": 0.0,
+  "pairs": {
+    "qwen__ucf_to_xd": {
+      "src_layer": 24,
+      "n_videos": 800,
+      "n_groups": 447,
+      "max_abs_diff_vs_benchmark_results": 0.0,
+      "taus": {
+        "B2_S2": 0.6803187145417043,
+        "Single_MLLM_AsymLASP": 0.4636806897736597,
+        "Single_Motion_AsymMIL": 0.6636626232569386,
+        "M2_Joint_MSFTAP_FP64": 0.3675209090543488,
+        "M4_MS_AsymLASP_Full": 0.8101803675842483,
+        "M5_MS_AsymLASP_Causal": 0.7288815816621234
+      }
+    },
+    "qwen__xd_to_ucf": {
+      "src_layer": 17,
+      "n_videos": 290,
+      "n_groups": 289,
+      "max_abs_diff_vs_benchmark_results": 0.0,
+      "taus": {
+        "B2_S2": 0.8048420607563442,
+        "Single_MLLM_AsymLASP": 0.5503226562450958,
+        "Single_Motion_AsymMIL": 0.5521705661438348,
+        "M2_Joint_MSFTAP_FP64": 0.3767351801356732,
+        "M4_MS_AsymLASP_Full": 0.5304931682275602,
+        "M5_MS_AsymLASP_Causal": 0.4321538901928974
+      }
+    },
+    "internvl3__ucf_to_xd": {
+      "src_layer": 24,
+      "n_videos": 800,
+      "n_groups": 447,
+      "max_abs_diff_vs_benchmark_results": 0.0,
+      "taus": {
+        "B2_S2": 0.6480320881129502,
+        "Single_MLLM_AsymLASP": 0.4327009647234242,
+        "Single_Motion_AsymMIL": 0.6636626232569386,
+        "M2_Joint_MSFTAP_FP64": 0.33392151121835667,
+        "M4_MS_AsymLASP_Full": 0.7515312996431514,
+        "M5_MS_AsymLASP_Causal": 0.6405077830268815
+      }
+    },
+    "internvl3__xd_to_ucf": {
+      "src_layer": 24,
+      "n_videos": 290,
+      "n_groups": 289,
+      "max_abs_diff_vs_benchmark_results": 0.0,
+      "taus": {
+        "B2_S2": 0.7707162271632646,
+        "Single_MLLM_AsymLASP": 0.35560269841513414,
+        "Single_Motion_AsymMIL": 0.5521705661438348,
+        "M2_Joint_MSFTAP_FP64": 0.2795751780598784,
+        "M4_MS_AsymLASP_Full": 0.471845228470838,
+        "M5_MS_AsymLASP_Causal": 0.37541839481559247
+      }
+    },
+    "internvl25__ucf_to_xd": {
+      "src_layer": 27,
+      "n_videos": 800,
+      "n_groups": 447,
+      "max_abs_diff_vs_benchmark_results": 0.0,
+      "taus": {
+        "B2_S2": 0.6944501501859137,
+        "Single_MLLM_AsymLASP": 0.5697350379120245,
+        "Single_Motion_AsymMIL": 0.6636626232569386,
+        "M2_Joint_MSFTAP_FP64": 0.39563387318798543,
+        "M4_MS_AsymLASP_Full": 0.7957943612972969,
+        "M5_MS_AsymLASP_Causal": 0.753822456380637
+      }
+    },
+    "internvl25__xd_to_ucf": {
+      "src_layer": 24,
+      "n_videos": 290,
+      "n_groups": 289,
+      "max_abs_diff_vs_benchmark_results": 0.0,
+      "taus": {
+        "B2_S2": 0.7847828399392651,
+        "Single_MLLM_AsymLASP": 0.41431721012210243,
+        "Single_Motion_AsymMIL": 0.5521705661438348,
+        "M2_Joint_MSFTAP_FP64": 0.33504673539147983,
+        "M4_MS_AsymLASP_Full": 0.5149497457805859,
+        "M5_MS_AsymLASP_Causal": 0.42589008509681264
+      }
+    }
+  }
+}

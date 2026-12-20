@@ -1,0 +1,32 @@
+{
+  "purpose": "Per-clip prediction replay bundle for Table VI and Supplementary Table S-IV(b) XD-800 3-modality audio extension.",
+  "environment": {
+    "utc": "2026-12-06T09:25:42.644243+00:00",
+    "python": "3.11.11",
+    "torch": "2.4.0+cu121",
+    "transformers": "4.57.3",
+    "numpy": "2.0.1",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  },
+  "npz_filename": "xd_audio_3mod_preds.npz",
+  "npz_sha256": "199c9ecb3f373bae7bed02792fd9fa126a151d36f02da1ec156cecee2f502e99",
+  "audio_only_tau99": 0.742187822809403,
+  "max_abs_diff_all_fields": 0.0,
+  "backbones": {
+    "qwen": {
+      "layer": 17,
+      "tau99_3mod": 0.5160595091575255,
+      "max_abs_diff_vs_benchmark_results": 0.0
+    },
+    "internvl3": {
+      "layer": 24,
+      "tau99_3mod": 0.4465236533175479,
+      "max_abs_diff_vs_benchmark_results": 0.0
+    },
+    "internvl25": {
+      "layer": 24,
+      "tau99_3mod": 0.5118061836505576,
+      "max_abs_diff_vs_benchmark_results": 0.0
+    }
+  }
+}

@@ -1,0 +1,35 @@
+Device: cuda | Loading VideoMAEv2 from /root/autodl-tmp/Explore_06/archive/legacy_experiments/rank2_video_complement_20261121/vit_b_k710_dl_from_giant.pth
+/root/autodl-tmp/MLLM-Search-20261028/runtime/cog_py311_torch240/lib/python3.11/site-packages/timm/models/layers/__init__.py:48: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/root/autodl-tmp/MLLM-Search-20261028/runtime/cog_py311_torch240/lib/python3.11/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:457: UserWarning: Overwriting vit_small_patch16_224 in registry with videomaev2_author_model.vit_small_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:472: UserWarning: Overwriting vit_base_patch16_224 in registry with videomaev2_author_model.vit_base_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:487: UserWarning: Overwriting vit_large_patch16_224 in registry with videomaev2_author_model.vit_large_patch16_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py:517: UserWarning: Overwriting vit_giant_patch14_224 in registry with videomaev2_author_model.vit_giant_patch14_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  @register_model
+Verified VideoMAEv2 SHA-256: 8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec | model_py=/root/autodl-tmp/Explore_06/papers/02-ms-asymlasp/code/third_party/videomaev2/modeling_finetune.py
+Indexed 746 MSAD mp4 stems
+
+[train] total=480, already_valid=240, pending=240
+  [train] 40/240 videos (632 clips) in 91.2s (6.9 clips/s)
+  [train] 80/240 videos (1262 clips) in 203.7s (6.2 clips/s)
+  [train] 120/240 videos (1891 clips) in 304.9s (6.2 clips/s)
+  [train] 160/240 videos (2517 clips) in 387.8s (6.5 clips/s)
+  [train] 200/240 videos (3157 clips) in 477.8s (6.6 clips/s)
+  [train] 240/240 videos (3797 clips) in 564.6s (6.7 clips/s)
+[train] VERIFIED 480/480 videos, 7390 clips!
+
+[test] total=240, already_valid=0, pending=240
+  [test] 40/240 videos (999 clips) in 76.7s (13.0 clips/s)
+  [test] 80/240 videos (1627 clips) in 124.0s (13.1 clips/s)
+  [test] 120/240 videos (2433 clips) in 188.5s (12.9 clips/s)
+  [test] 160/240 videos (3646 clips) in 324.5s (11.2 clips/s)
+  [test] 200/240 videos (4954 clips) in 469.6s (10.6 clips/s)
+  [test] 240/240 videos (6213 clips) in 625.2s (9.9 clips/s)
+[test] VERIFIED 240/240 videos, 6213 clips!
+
+ALL 720 MSAD VIDEOMAEV2 FEATURES DONE in 1195.02s!

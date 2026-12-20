@@ -1,0 +1,33 @@
+{
+  "locked_at": "2026-12-02 15:28:41 CST",
+  "selection_rule": "Train-only S_simple(l) = T_temp(l) * max(0, 2 * AUC_train_top25(BankD, l) - 1) Top-1",
+  "selected_layers": {
+    "qwen__ucf": 24,
+    "qwen__xd": 17,
+    "qwen__sh": 24,
+    "qwen__sh_reencoded": 24,
+    "internvl3__ucf": 24,
+    "internvl3__xd": 24,
+    "internvl3__sh": 24,
+    "internvl3__sh_reencoded": 24,
+    "internvl25__ucf": 27,
+    "internvl25__xd": 24,
+    "internvl25__sh": 28,
+    "internvl25__sh_reencoded": 20
+  },
+  "hyperparameters": {
+    "sigma_t_sem": 3.0,
+    "sigma_f_sem": 0.45,
+    "sigma_m_bilateral": 0.55,
+    "sigma_t_mot": 2.0,
+    "eta_asym_mil": 0.25,
+    "tau_bag_lse": 2.0,
+    "lam_ridge": 0.05,
+    "gamma_gate": 1.5,
+    "inner_oof_folds": 4,
+    "bootstrap_draws": 1000,
+    "precision": "float64"
+  },
+  "prelock_sha256": "e70a1872b3a5e1f46356933d89180e236d4de5ca8b39dd796360671780e9c775",
+  "ivl25_shr_prelock_sha256": "2176d75997be4bc6f268a2cb9c1394305b9b674301d55d0ca24dc777bad80339"
+}

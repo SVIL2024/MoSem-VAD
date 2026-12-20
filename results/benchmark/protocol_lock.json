@@ -1,0 +1,36 @@
+{
+  "locked_at_utc": "2026-12-02T13:29:44.824883+00:00",
+  "scope": "Corrective rerun of already exposed test sets",
+  "archived_lock_sha256": "e5a75879d647b5d287d58b9399b940e75acb3ce22c12737a7d311e0fc5f796ab",
+  "content_split_sha256": "5ca3917b94d014a0cb91301ff5c8fe91f0a42ca7f55e83f62dc9c1e3b559697a",
+  "selector_sha256": "9733fbccb5c5f7d668d657a2b3714d6166e0335d9854ffd615790921a3fb7acd",
+  "production_kernel_sha256": "93067624359ff5808cca36d9c8b74db137e56c0a7ff0fb40c65699e5cab15025",
+  "selector_rule": "LN0 eps 1e-5; training cosine z-score; mean top ceil(T/4); multiply rectified video AUC by temporal variance fraction; tie: smaller layer",
+  "selected_layers": {
+    "qwen__sh": 24,
+    "qwen__sh_reencoded": 24,
+    "qwen__ucf": 24,
+    "qwen__xd": 17,
+    "internvl3__sh": 24,
+    "internvl3__sh_reencoded": 24,
+    "internvl3__ucf": 24,
+    "internvl3__xd": 24,
+    "internvl25__sh": 28,
+    "internvl25__sh_reencoded": 20,
+    "internvl25__ucf": 27,
+    "internvl25__xd": 24
+  },
+  "hyperparameters": {
+    "sigma_t_sem": 3.0,
+    "sigma_f_sem": 0.45,
+    "sigma_m_bilateral": 0.55,
+    "sigma_t_mot": 2.0,
+    "eta_asym_mil": 0.25,
+    "tau_bag_lse": 2.0,
+    "lam_ridge": 0.05,
+    "gamma_gate": 1.5,
+    "inner_oof_folds": 4,
+    "bootstrap_draws": 1000,
+    "precision": "float64"
+  }
+}
