@@ -332,8 +332,8 @@ def test_oof_crg_long_bags_and_mixed_bags():
     assert crg_mix.converged and np.isfinite(crg_mix.w).all()
 
 
-def test_online_causal_streaming_matches_batch_causal_and_true_4fold_oof():
-    """Verify O(R) OnlineCausalMSAsymLASP matches batch causal M5 to <= 1e-13 and full 4-fold OOF works."""
+def test_online_causal_streaming_matches_batch_causal_and_inner_4fold_oof():
+    """Verify O(R) OnlineCausalMSAsymLASP matches batch causal M5 to <= 1e-13 with inner 4-fold head OOF."""
     import math
     from torch.nn import functional as F
     from mosem_vad.ms_asymlasp import (
@@ -385,7 +385,7 @@ def test_online_causal_streaming_matches_batch_causal_and_true_4fold_oof():
     gate = NormalWhitenedPriorGate.fit(sem_raw, [u @ wsc + fit_sc.b for u in us_c], y_vid, bank_g)
     tg_list = [gate.prior_z(x, bank_g, w_mat=w) for x, w in zip(sem_raw, wc_list)]
 
-    # True 4-fold OOF refitting (not full-sample!)
+    # Inner-fold head OOF refitting with shared transforms; outer cross-fitting is tested separately.
     folds = build_inner_group_folds(groups, y_vid, n_splits=4)
     oof_s, oof_m = [None] * len(y_vid), [None] * len(y_vid)
     for itr, iva in folds:

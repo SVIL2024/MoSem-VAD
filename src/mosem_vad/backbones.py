@@ -20,6 +20,7 @@ import torch
 import torch.nn.functional as F
 
 from mosem_vad.config import BACKBONE_REGISTRY, BackboneSpec, DEFAULT_NEUTRAL_PROMPT
+from mosem_vad.media import image_frames
 
 
 class _EarlyStopInterrupt(Exception):
@@ -39,18 +40,14 @@ def decode_video_segments(
     frames_per_segment: int = 8,
     max_windows: Optional[int] = None,
 ) -> Tuple[int, int, List[int], List[np.ndarray]]:
-    """Decode a video file OR a directory of sorted .jpg/.png frames (e.g. ShanghaiTech abnormal)
+    """Decode a video file OR a directory of sorted .jpg/.jpeg/.png frames (e.g. ShanghaiTech abnormal)
     into 8-frame RGB segments sampled across 24-frame non-overlapping windows.
 
     Uses decord for high-throughput decoding with automatic OpenCV fallback.
     """
     p_in = Path(video_path)
     if p_in.is_dir():
-        frame_files = sorted(
-            f for f in p_in.iterdir() if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png")
-        )
-        if not frame_files:
-            raise RuntimeError(f"No image frames found in directory: {p_in}")
+        frame_files = image_frames(p_in)
         n_frames = len(frame_files)
         n_segs = int(math.ceil(n_frames / float(segment_frames)))
         seg_idxs = uniform_bag_indices(n_segs, max_windows) if max_windows is not None else list(range(n_segs))

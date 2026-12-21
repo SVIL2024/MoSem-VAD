@@ -68,6 +68,11 @@ def signed(value, digits=2):
     return f"{value:+.{digits}f}"
 
 
+def tex_contains(text, token):
+    """Match equivalent TeX spacing around interval brackets."""
+    return token in text or token.replace(r"\,[", r"\,\allowbreak[") in text
+
+
 def interval(record):
     return [signed(x, 3 if 0 < abs(x) < 0.005 else 2)
             for x in (record["delta"], *record["ci95"])]
@@ -121,6 +126,12 @@ class Ledger:
             self.equal(f"{where}, positive marker", has_star, data["ci95"][0] > 0)
             if allow_dagger:
                 self.equal(f"{where}, negative marker", r"\dagger" in cell, data["ci95"][1] < 0)
+
+    def plain_ci(self, row, index, data):
+        """Main tables print the full signed interval without significance markers."""
+        delta, low, high = interval(data)
+        self.equal(f"line {row[0]}, col {index + 1} signed interval",
+                   row[1][index], rf"${delta}\,[{low},{high}]$")
 
     def report(self):
         for section, attempted in self.attempted.items():
@@ -456,6 +467,14 @@ def check_control_points(checks, tag, record, arrays, masks):
 
 def check_loss_points(checks, tag, record, arrays, masks):
     _, counts, pos, neg = check_control_axis(checks, tag, arrays, masks, record)
+    # Table V(b): pool clips from wholly normal test videos. This is distinct
+    # from a percentile of video maxima and from the training OOF threshold.
+    starts = np.r_[0, np.cumsum(counts)[:-1]]
+    normal = np.repeat(np.add.reduceat(pos, starts) == 0, counts)
+    p99 = {arm: np.quantile(arrays[f"{tag}/{arm}"][normal], 0.99)
+           for arm in ("AsymPublished", "BagOnly")}
+    checks.equal(f"{tag} pooled normal test-clip P99 below Bag-Only",
+                 bool(p99["AsymPublished"] < p99["BagOnly"]), True)
     archive = load(CURRENT / "attribution" / f"{tag}.json")["metrics"]
     for arm, values in record["metrics"].items():
         scores = arrays[f"{tag}/{arm}"]
@@ -643,7 +662,8 @@ def main_benchmarks(path, d, checks, supp_path=None):
 
     def primary_endpoints(bb, arm):
         return [f(stage_stats(d, bb, ds, arm)[key]) for ds, key in (
-            ("ucf", "pooled_auc"), ("xd", "pooled_ap"), ("sh_reencoded", "video_within"),
+            ("ucf", "pooled_auc"), ("xd", "pooled_ap"),
+            ("sh_reencoded", "pooled_ap"), ("sh_reencoded", "video_within"),
         )]
 
     if supp_path is not None and supp_path.is_file():
@@ -653,7 +673,7 @@ def main_benchmarks(path, d, checks, supp_path=None):
         for i, v in enumerate(primary_endpoints("qwen", MOTION), 4):
             checks.cells(motion_row, i, [v])
         causal_rows = [r for r in table if r[1][0] == "MoSem-VAD (Causal)"]
-        full_rows = [r for r in table if "MoSem-VAD (Offline)" in r[1][0] and r[1][0].startswith(r"\rowcolor{oursbg}")]
+        full_rows = [r for r in table if r[1][0] == "MoSem-VAD (Offline)"]
         checks.equal("causal row count", len(causal_rows), 3)
         checks.equal("full row count", len(full_rows), 3)
         for row, (bb, (_, name)) in zip(causal_rows, BACKBONES.items()):
@@ -663,8 +683,8 @@ def main_benchmarks(path, d, checks, supp_path=None):
         full_scores = [primary_endpoints(bb, FULL) for bb in BACKBONES]
         for row, (bb, (_, name)), vals in zip(full_rows, BACKBONES.items(), full_scores):
             checks.equal(f"{bb} full backbone", name in row[1][1], True)
-            for i, (v, style) in enumerate(zip(vals, best_styles(full_scores, vals)), 4):
-                checks.cells(row, i, [v], [style])
+            for i, v in enumerate(vals, 4):
+                checks.cells(row, i, [v], [""])
 
     sota_path = supp_path if (supp_path is not None and supp_path.is_file()) else path
     sota_label = "tab:supp_sota" if (supp_path is not None and supp_path.is_file()) else "tab:main_sota"
@@ -672,9 +692,9 @@ def main_benchmarks(path, d, checks, supp_path=None):
     table = rows(sota_path, sota_label)
     sections = [i for i, (_, cols) in enumerate(table) if "Locked Layers:" in cols[0]]
     checks.equal("backbone groups", len(sections), 3)
-    plans = ((CANON, "Canon4"), (MLP, "4M MLP"),
-             (B2, "Vis-Logistic"), (SINGLE, "Single-MLLM"),
-             (JOINT, "Joint-Concat"), (CAUSAL, "MoSem-VAD (Causal)"),
+    plans = ((CANON, "Four-layer concatenation"), (MLP, "4M MLP"),
+             (B2, "Logistic probe"), (SINGLE, "Single-MLLM"),
+             (JOINT, "Joint concatenation"), (CAUSAL, "MoSem-VAD (Causal)"),
              (FULL, "MoSem-VAD (Offline)"))
 
     motion_row = select(table, "Motion-Only")
@@ -713,9 +733,9 @@ def check_delta_marker(checks, row, col, record, allow_dagger=False):
 def main_bootstraps(path, d, sc, calibration, checks, supp_path=None):
     shorthand = {B2: "M4_vs_B2_S2", MLP: "M4_vs_B4_MLP4M"}
     if supp_path is not None and supp_path.is_file():
-        checks.section = "Main III (matched local comparison with Joint-Concat & 95% CIs)"
+        checks.section = "Main III (matched local comparison with joint concatenation & 95% CIs)"
         table = rows(path, "tab:paired_stage4")
-        cases = [row for row in table if not row[1][0].startswith(r"\textbf{")]
+        cases = [row for row in table if len(row[1]) == 9 and not row[1][0].startswith(r"\textbf{")]
         checks.equal("case count", len(cases), 9)
         for row, (ds, bb, tag, _) in zip(cases, group_rows()):
             backbone = "Qwen" if bb == "qwen" else BACKBONES[bb][1].removesuffix("-8B")
@@ -727,8 +747,8 @@ def main_bootstraps(path, d, sc, calibration, checks, supp_path=None):
             arm_vals = [f(cell["metrics"][arm][metric_key]) for arm in (B2, MLP, SINGLE, JOINT, FULL)]
             for i, val in enumerate(arm_vals, 2):
                 checks.cells(row, i, [val], ["textbf" if val == max(arm_vals, key=float) else ""])
-            checks.ci(row, 7, sc[tag]["pooled_bootstrap_M4_vs_Single_MLLM"][bkey])
-            checks.ci(row, 8, sc[tag]["paired_within_bootstrap_M4_vs_Single_MLLM"])
+            checks.plain_ci(row, 7, sc[tag]["pooled_bootstrap_M4_vs_Single_MLLM"][bkey])
+            checks.plain_ci(row, 8, sc[tag]["paired_within_bootstrap_M4_vs_Single_MLLM"])
 
     boot_path = supp_path if (supp_path is not None and supp_path.is_file()) else path
     boot_label = "tab:supp_paired_stage4" if (supp_path is not None and supp_path.is_file()) else "tab:paired_stage4"
@@ -766,14 +786,14 @@ def check_development(main, checks):
         "M2_Joint_MSFTAP_FP64", "M4_Full_MS_AsymLASP", "M5_Full_Causal",
     )
     row_pairs = [next(row for row in table if row[1][0].startswith(ref))
-                 for ref in ("Single-MLLM", "Motion-Only", "+MS-FTAP", "Joint-Concat", "MoSem-VAD (Offline)", "MoSem-VAD (Causal)")]
+                 for ref in ("Single-MLLM", "Motion-Only", "Motion-guided MLLM", "Joint concatenation", "MoSem-VAD (Offline)", "MoSem-VAD (Causal)")]
     fields = (("qwen_dev208", "pooled_ap"), ("qwen_dev208", "video_within"),
               ("qwen_sh_R", "pooled_ap"), ("qwen_sh_R", "video_within"), ("internvl3_sh_R", "pooled_ap"))
     matrix = [[f(dev[panel]["metrics"][arm][metric]) for panel, metric in fields] for arm in dev_table_arms]
     for row, expected in zip(row_pairs, matrix):
         for i, (v, style) in enumerate(zip(expected, best_styles(matrix, expected)), 1):
             checks.cells(row, i, [v], [style])
-    for prefix, arm in (("MCTE", "A3_Motion_MCTE"), ("CoMIL-MCTE", "A8_AsymCoMIL_Full")):
+    for prefix, arm in (("Temporal motion head", "A3_Motion_MCTE"), ("Joint temporal head", "A8_AsymCoMIL_Full")):
         row = select(table, prefix)
         for i, (panel, metric) in enumerate(fields, 1):
             checks.cells(row, i, [f(comil[panel]["metrics"][arm][metric])])
@@ -796,8 +816,8 @@ def check_attribution(path, sc, calibration, ablation, checks, supp_path=None):
             vals = [f(fits[arm][field]) for arm in arms]
             for i, val in enumerate(vals, 2):
                 checks.cells(row, i, [val], ["textbf" if val == max(vals, key=float) else ""])
-            checks.ci(row, 6, boot["CRG_Full_vs_SimpleAvg_primary"], allow_dagger=True)
-            checks.ci(row, 7, boot["CRG_Full_vs_DualSymMIL_within"])
+            checks.plain_ci(row, 6, boot["CRG_Full_vs_SimpleAvg_primary"])
+            checks.plain_ci(row, 7, boot["CRG_Full_vs_DualSymMIL_within"])
         an_scores_path = RESULTS / "asym_normalization_ablation_scores.npz"
         an_npz = np.load(an_scores_path, allow_pickle=False) if an_scores_path.is_file() else None
         for row, (ds, _, tag, _) in zip(cases[9:], group_rows()):
@@ -833,10 +853,10 @@ def check_attribution(path, sc, calibration, ablation, checks, supp_path=None):
                 deltas_a = np.array([rank_counts(pa * w[ga], na * w[ga], ea)[m_idx]
                                      - rank_counts(pb * w[gb], nb * w[gb], eb)[m_idx] for w in draws_a])
                 lo_a, hi_a = np.nanpercentile(deltas_a, [2.5, 97.5])
-                checks.ci(row, 6, {"delta": float(va - vb), "ci95": [float(lo_a), float(hi_a)]})
+                checks.plain_ci(row, 6, {"delta": float(va - vb), "ci95": [float(lo_a), float(hi_a)]})
             else:
                 checks.cells(row, 6, [signed(am["Asym1S"][field] - am["Sym"][field])])
-            checks.ci(row, 7, boot[f"CRG_Full_vs_DualSymMIL_{bkey}"])
+            checks.plain_ci(row, 7, boot[f"CRG_Full_vs_DualSymMIL_{bkey}"])
 
     attr_path = supp_path if (supp_path is not None and supp_path.is_file()) else path
     label = "tab:supp_attribution" if (supp_path is not None and supp_path.is_file()) else "tab:attribution"
@@ -891,8 +911,8 @@ def transfers_and_audio(path, d, checks, supp_path=None):
                 vals = [f(exp["metrics"][arm][mkey]) for arm in (B2, SINGLE, CAUSAL, FULL)]
                 for i, val in enumerate(vals, 2):
                     checks.cells(row, i, [val], ["textbf" if val == max(vals, key=float) else ""])
-                checks.ci(row, 6, exp["bootstrap"]["M4_vs_B2_S2"])
-                checks.ci(row, 7, exp["bootstrap"]["M4_vs_Single_MLLM"])
+                checks.plain_ci(row, 6, exp["bootstrap"]["M4_vs_B2_S2"])
+                checks.plain_ci(row, 7, exp["bootstrap"]["M4_vs_Single_MLLM"])
 
         checks.section = "Main IX (XD audio extension with 95% CIs)"
         a_table = rows(path, "tab:audio_ext")
@@ -904,10 +924,10 @@ def transfers_and_audio(path, d, checks, supp_path=None):
             rgb = stage_stats(d, bb, "xd", FULL)
             checks.cells(row, 1, [f(rgb["pooled_ap"])])
             checks.cells(row, 2, [f(m["pooled_ap"])])
-            checks.ci(row, 3, exp["boot_ap_vs_2mod"])
+            checks.plain_ci(row, 3, exp["boot_ap_vs_2mod"])
             checks.cells(row, 4, [f(rgb["pooled_auc"])])
             checks.cells(row, 5, [f(m["pooled_auc"])])
-            checks.ci(row, 6, exp["boot_auc_vs_2mod"])
+            checks.plain_ci(row, 6, exp["boot_auc_vs_2mod"])
             checks.cells(row, 7, [f(m["video_within"])])
             checks.cells(row, 8, [f(m["vFAR_99"])])
 
@@ -952,7 +972,7 @@ def runtimes(path, streaming, calibration, checks):
     memory = streaming["memory"]["by_length"]["2000"]
     checks.cells(select(table, "InternVL3"), 1,
                  [f(median(r["semantic_ms"] for r in timing["records"][1:]), 1)])
-    checks.cells(select(table, "VideoMAEv2-Base"), 1,
+    checks.cells(select(table, "VideoMAEv2 motion encoder"), 1,
                  [f(median(r["motion_ms"] for r in timing["records"][1:]), 1)])
     for device in ("CPU", "GPU"):
         measurements = streaming["latency"][device.lower()]
@@ -971,7 +991,7 @@ def runtimes(path, streaming, calibration, checks):
         points = [calibration[key]["points"]["causal_inner_head_oof"]["M5"]
                   for key in calibration if key.split("__")[1] in ds]
         delays = [p["mean_delay_clips"] for p in points]
-        label = rf"Clip-index delay (Causal at $\tau_{{99}}$, {tag})"
+        label = f"Clip-index delay (clip runs, {tag})"
         checks.cells(select(table, label), 1, [f(min(delays)), f(max(delays))])
         recall = [r["event_recall"] for r in points]
         tag_prose = tag.replace(" / ", "/")
@@ -979,11 +999,12 @@ def runtimes(path, streaming, calibration, checks):
         checks.equal(f"{tag} event-recall prose", claim in source, True)
 
     peak = memory["stateful"]["peak_mib"]
-    memory_claim = (f"At 2,000 clips it uses {f(peak)}" + r"\,MiB"
-                    + " of incremental peak head memory, about "
-                    + f"$1/{memory['banded_batch']['peak_mib'] / peak:.0f}$ of banded batch "
-                    + f"and $1/{memory['dense_batch']['peak_mib'] / peak:.0f}$ of dense batch")
-    checks.equal("abstract peak and ratios", memory_claim in source, True)
+    memory_claims = [
+        f"At 2,000 clips it uses {f(peak)}" + r"\,MiB",
+        rf"$\frac{{1}}{{{memory['banded_batch']['peak_mib'] / peak:.0f}}}$",
+        rf"$\frac{{1}}{{{memory['dense_batch']['peak_mib'] / peak:.0f}}}$",
+    ]
+    checks.equal("abstract peak and ratios", all(item in source for item in memory_claims), True)
     parity = streaming["equivalence"]
     value, exponent = f"{parity['max_abs_diff']:.4e}".split("e")
     parity_claim = (rf"\${value}\times10^{{{int(exponent)}}}\$ across all "
@@ -998,11 +1019,11 @@ def runtimes(path, streaming, calibration, checks):
     drift_claim = (f"by up to {semantic:.3f}, versus "
                    + rf"\${mat}\times10^{{{int(power)}}}\$ for motion alone").replace(r"\$", "$")
     checks.equal("stream-specific attribution", drift_claim in source, True)
-    warm_claim = (f"warm median of {timing['median_warm_pipeline_ms']:.1f}"
-                  + r"\,ms/clip stayed below the "
+    warm_claim = (f"warm median was {timing['median_warm_pipeline_ms']:.1f}"
+                  + r"\,ms/clip, below the "
                   + f"{timing['clip_buffer_ms_at_input_fps']:.0f}"
                   + r"\,ms acquisition interval")
-    first_claim = f"first score took {timing['first_score_ms']:,.2f}" + r"\,ms"
+    first_claim = f"first score took {timing['first_score_ms']:,.1f}" + r"\,ms"
     checks.equal("warm-pipeline latency claim", warm_claim in source, True)
     checks.equal("first scoring latency claim", first_claim in source, True)
 
@@ -1025,7 +1046,7 @@ def check_inline_results(path, d, calibration, ablation, checks):
     for key, item in replay.items():
         checks.equal(f"{key} replayed historical layer", item["replay_top25"], locked[key])
     matches = sum(item["replay_top25"] == locked[key] for key, item in replay.items())
-    excerpt(r"same layer across all (\d+) canonical layer-selection configurations", [str(matches)])
+    excerpt(r"independently reproduced the (\d+) layer choices", [str(matches)])
     layer = r"\$L_\{(\d+)\}\$"
     for clause, method in ((r"top-quartile pooling selects ", "replay_top25"),
                            (r"Max pooling on the same training bags instead selects ", "replay_max")):
@@ -1034,20 +1055,33 @@ def check_inline_results(path, d, calibration, ablation, checks):
 
     dev = load(ARCHIVE / "ms_asymlasp_dev_summary.json")
     baseline, full = DEV_ARMS[0], DEV_ARMS[3]
-    gains = []
-    for key, panel in dev.items():
-        metric = "top25_auc" if key.endswith("_ucf") else "pooled_ap"
-        gains.append(panel["metrics"][full][metric] - panel["metrics"][baseline][metric])
-    dev208 = dev["qwen_dev208"]["metrics"]
-    excerpt(r"Offline MoSem-VAD improves over Single-MLLM on (\d+) of (\d+) development panels \(\$([+.0-9]+)\$\\,pp AP and \$([+.0-9]+)\$\\,pp Within-AUC",
-            [str(sum(g > 0 for g in gains)), str(len(gains)),
-             *(signed(dev208[full][m] - dev208[baseline][m]) for m in ("pooled_ap", "video_within"))])
+    def dev_gain(panel, metric="pooled_ap"):
+        scores = dev[panel]["metrics"]
+        return scores[full][metric] - scores[baseline][metric]
+
+    # Verify the named effects (including the reversal), not a win count.
+    excerpt(r"Offline MoSem-VAD has point-estimate differences of \$([+.0-9]+)\$\\,pp AP and \$([+.0-9]+)\$\\,pp Within-AUC relative to Single-MLLM on Dev-208",
+            [signed(dev_gain("qwen_dev208", m)) for m in ("pooled_ap", "video_within")])
+    excerpt(r"On original-encoding SH LOSO, the AP point-estimate difference reaches \$([+.0-9]+)\$\\,pp on InternVL2\.5",
+            [signed(dev_gain("internvl25_sh"))])
+    excerpt(r"On H\.264 InternVL3 LOSO, MoSem-VAD trails Single-MLLM by ([.0-9]+)\\,pp AP",
+            [f(-dev_gain("internvl3_sh_R"))])
+    cv = load(CURRENT / "xd_5fold_cv_corrected.json")["results"]
+    triple = r"([.0-9]+)/([.0-9]+)/([.0-9]+)\\%"
+    triple_tuple = r"\$\(([.0-9]+),([.0-9]+),([.0-9]+)\)\$"
+    excerpt(r"We report video AUC \(\\%\) in the order Qwen2\.5-VL, InternVL3, and InternVL2\.5\. Offline MoSem-VAD has values "
+            + triple_tuple + r" on UCF and " + triple_tuple + r" on XD",
+            [f(dev[f"{bb}_ucf"]["metrics"][full]["top25_auc"]) for bb in BACKBONES]
+            + [f(cv[bb][FULL]["top25_auc"]) for bb in BACKBONES])
+    excerpt(r"The XD scores are " + triple_tuple + r" for Single-MLLM, " + triple_tuple + r" for the motion-guided MLLM, and " + triple_tuple + r" for semantic-only symmetric MIL",
+            [f(cv[bb][arm]["top25_auc"]) for arm in (SINGLE, "M1_MSFTAP_MLLM", "B3_Sym")
+             for bb in BACKBONES])
 
     xd = [ablation[f"{bb}__xd"]["metrics"] for bb in BACKBONES]
     changes = [[cell[after]["pooled_ap"] - cell[before]["pooled_ap"] for cell in xd]
                for before, after in (("Sym", "Asym1S"), ("Asym1S", "AsymPublished"))]
-    excerpt(r"dense-loss coefficient fixed at \$\\eta/S\$ accounts for nearly the entire XD AP gain \(\$([+\d.-]+)\$ to \$([+\d.-]+)\$\\,pp.*?"
-            r"adds \$([+\d.-]+)\$ to \$([+\d.-]+)\$\\,pp",
+    excerpt(r"With the dense loss weighted at \$\\eta/S\$ per normal clip, removing dense positive targets reproduces most of the observed XD AP difference \(\$([+\d.-]+)\$ to \$([+\d.-]+)\$\\,pp.*?"
+            r"gives point-estimate differences of \$([+\d.-]+)\$ to \$([+\d.-]+)\$\\,pp",
             [signed(value) for change in changes for value in (min(change), max(change))])
 
 
@@ -1178,8 +1212,8 @@ def check_new_replay_bundles(d, checks):
         checks.equal(f"XD 5-fold CV {bb} M4 > M1", m4_auc > m1_auc, True)
 
 
-def _paired_ap_subset(scores_a, scores_b, pos, neg, counts, groups, mask_videos):
-    """Exact paired cluster-bootstrap AP difference on a video subset (seed=20261201, 1000 draws)."""
+def _paired_rank_subset(scores_a, scores_b, pos, neg, counts, groups, mask_videos, *, metric=1, repetitions=1000):
+    """Paired cluster bootstrap for ROC-AUC (metric=0) or step AP (metric=1)."""
     keep_clips = np.repeat(mask_videos, counts)
     sa, sb = scores_a[keep_clips], scores_b[keep_clips]
     p, n = pos[keep_clips], neg[keep_clips]
@@ -1192,19 +1226,138 @@ def _paired_ap_subset(scores_a, scores_b, pos, neg, counts, groups, mask_videos)
     ob, eb = order_and_ties(sb)
     pa, na, ga = p[oa], n[oa], clip_g[oa]
     pb, nb, gb = p[ob], n[ob], clip_g[ob]
-    ap_a = rank_counts(pa, na, ea)[1]
-    ap_b = rank_counts(pb, nb, eb)[1]
+    score_a = rank_counts(pa, na, ea)[metric]
+    score_b = rank_counts(pb, nb, eb)[metric]
     rng = np.random.default_rng(20261201)
-    draws = [np.bincount(r, minlength=n_g) for r in rng.integers(n_g, size=(1000, n_g))]
-    deltas = np.array([rank_counts(pa * w[ga], na * w[ga], ea)[1]
-                       - rank_counts(pb * w[gb], nb * w[gb], eb)[1] for w in draws])
+    draws = [np.bincount(r, minlength=n_g) for r in rng.integers(n_g, size=(repetitions, n_g))]
+    deltas = np.array([rank_counts(pa * w[ga], na * w[ga], ea)[metric]
+                       - rank_counts(pb * w[gb], nb * w[gb], eb)[metric] for w in draws])
     lo, hi = np.nanpercentile(deltas, [2.5, 97.5])
-    return {"delta": float(ap_a - ap_b), "ci95": [float(lo), float(hi)]}
+    return {"delta": float(score_a - score_b), "ci95": [float(lo), float(hi)]}
+
+
+def check_sh_camera_panel(main_path, checks):
+    """Check Table III's paired Qwen comparisons on the original video axis."""
+    checks.section = "Main III (SH-196 paired video and camera intervals)"
+    neural_dir = RESULTS / "p1_experiments_20261207" / "dual_highcap" / "predictions"
+    with np.load(CURRENT / "sh196_h264_replay_bundle.npz", allow_pickle=False) as base, \
+            np.load(REFIT / "attribution" / "qwen__sh_reencoded_scores.npz", allow_pickle=False) as refit, \
+            np.load(neural_dir / "qwen__sh_reencoded_dual_highcap.npz", allow_pickle=False) as neural:
+        for other in (refit, neural):
+            for key in ("ids", "clip_counts"):
+                np.testing.assert_array_equal(base[key], other[key])
+        ids = base["ids"].tolist()
+        cameras = [vid.split("_")[0] for vid in ids]
+        counts, spans = base["clip_counts"], base["spans_concat"]
+        first = np.r_[0, np.cumsum(spans, dtype=np.int64)[:-1]]
+        pos = np.add.reduceat(base["mask_concat"].astype(np.int64), first)
+        neg = spans - pos
+        use = np.ones(len(ids), dtype=bool)
+        full = base["qwen__" + FULL]
+        comparators = (base["qwen__" + JOINT], neural["Dual_Conv1D_AsymMIL_Ens"],
+                       neural["Dual_MLP_AsymMIL_Ens"], refit["CRG_NoRelMot"])
+        estimates = []
+        for groups in (ids, cameras):
+            pairs = [_paired_rank_subset(full, other, pos, neg, counts, groups, use)
+                     for other in comparators]
+            estimates.append(["$" + signed(p["delta"]) + r"\,[" + signed(p["ci95"][0])
+                              + "," + signed(p["ci95"][1]) + "]$" for p in pairs])
+    for path, labels in (
+        (main_path, ("Resampling unit", "Joint concatenation", "Without relative motion", "videos", "cameras")),
+        (main_path.with_name("MoSem-VAD_ZH.tex"), ("重采样单位", "联合拼接", "去除相对运动", "段视频", "个机位")),
+    ):
+        if path != main_path and not path.is_file():
+            continue
+        panel = [cols for _, cols in rows(path, "tab:paired_stage4") if len(cols) == 5]
+        checks.equal(f"{path.name} SH-196 interval panel size", len(panel), 3)
+        if len(panel) != 3:
+            continue
+        headers = (labels[0], labels[1], "Dual-Conv1D", "Dual-MLP", labels[2])
+        checks.equal(f"{path.name} SH-196 interval columns", panel[0],
+                     [rf"\textbf{{{name}}}" for name in headers])
+        for row, groups, unit, expected in zip(panel[1:], (ids, cameras), labels[3:], estimates):
+            checks.equal(f"{path.name} SH-196 unit {unit}", row[0], f"{len(set(groups))} {unit}")
+            for header, actual, value in zip(headers[1:], row[1:], expected):
+                checks.equal(f"{path.name} SH-196 {unit} {header}", actual, value)
+
+
+def _within_mil_intervals(scores, counts, pos, neg, ids):
+    """Compare paired video AUCs. A sampled camera contributes all its mixed videos."""
+    paired, cameras = [], []
+    for vid, end, size in zip(ids, np.cumsum(counts), counts):
+        sl = slice(end - size, end)
+        if not (pos[sl].any() and neg[sl].any()):
+            continue
+        auc = []
+        for arm in ("CRG_Full", "Dual_SymMIL"):
+            order, ends = order_and_ties(scores[arm][sl])
+            auc.append(rank_counts(pos[sl][order], neg[sl][order], ends)[0])
+        paired.append(auc[0] - auc[1])
+        cameras.append(vid.split("_")[0])
+    if (len(paired), len(set(cameras))) != (41, 10):
+        raise ValueError("Unexpected mixed-label SH-196 population")
+    yield [signed(np.mean(paired))]
+    for units in (np.arange(len(paired)), cameras):
+        names, group = np.unique(units, return_inverse=True)
+        totals = np.bincount(group, weights=paired)
+        sizes = np.bincount(group)
+        draws = np.random.default_rng(20261201).integers(len(names), size=(100000, len(names)))
+        diffs = totals[draws].sum(axis=1) / sizes[draws].sum(axis=1)
+        for n in (1000, 100000):
+            yield [signed(q) for q in np.percentile(diffs[:n], [2.5, 97.5])]
+
+
+def check_supplementary_intervals(main_path, supp_path, checks):
+    """Replay the printed cells of S-III(d,e) from clip scores and frame labels."""
+    checks.section = "Supp S-III(d,e) supervision and consensus intervals"
+    # Both panels share a float. Stop at the next panel before matching row labels.
+    panel_e = rows(supp_path, "tab:supp_consensus")
+    panel_d = [row for row in rows(supp_path, "tab:supp_camera_mil") if row[0] < panel_e[0][0]]
+    manuscript = main_path.read_text(encoding="utf-8")
+    supplement = supp_path.read_text(encoding="utf-8")
+    for col, ds in enumerate(PRIMARY_SETS, 1):
+        axis = read_axis(ds)
+        for bb, (_, name) in BACKBONES.items():
+            title = name.rsplit("-", 1)[0]
+            tag = f"{bb}__{ds}"
+            with np.load(REFIT / "attribution" / f"{tag}_scores.npz", allow_pickle=False) as archive:
+                ids = archive["ids"].tolist()
+                scores = {arm: archive[arm] for arm in ("CRG_Full", "CRG_NoConsensus", "Dual_SymMIL")}
+                masks = [axis[vid][0] for vid in ids]
+                spans = [np.minimum(24, len(y) - np.arange(0, len(y), 24)) for y in masks]
+                counts = np.array([len(span) for span in spans])
+                checks.equal(tag + " clip counts", counts.tolist(), archive["clip_counts"].tolist())
+            pos = np.concatenate([np.add.reduceat(y.astype(np.int64), np.arange(0, len(y), 24))
+                                  for y in masks])
+            neg = np.concatenate(spans) - pos
+            groups = [axis[vid][1] for vid in ids]
+            checks.equal(tag + " resampling units", len(set(groups)), (289, 447, 196)[col - 1])
+            row = select(panel_e, title)
+            args = (scores["CRG_NoConsensus"], scores["CRG_Full"], pos, neg, counts)
+            use = np.ones(len(ids), dtype=bool)
+            record = _paired_rank_subset(*args, groups, use, metric=0 if ds == "ucf" else 1)
+            checks.cells(row, col, interval(record))
+            if ds == "xd":
+                mid, lo, hi = interval(record)
+                checks.equal(tag + " consensus in main", tex_contains(manuscript, rf"{mid}\,[{lo},{hi}]"), True)
+            if ds != "sh_reencoded":
+                continue
+            camera_row = select(panel_d, title)
+            for idx, values in enumerate(_within_mil_intervals(scores, counts, pos, neg, ids), 1):
+                checks.cells(camera_row, idx, values)
+            cameras = [vid.split("_")[0] for vid in ids]
+            checks.equal(tag + " cameras", len(set(cameras)), 13)
+            camera = _paired_rank_subset(*args, cameras, use)
+            checks.cells(row, 4, interval(camera))
+            if bb == "qwen":
+                sensitivity = _paired_rank_subset(*args, cameras, use, repetitions=100000)
+                lo, hi = [signed(x, 3) for x in sensitivity["ci95"]]
+                checks.equal("Qwen 100k-camera sensitivity", f"[{lo},{hi}]" in supplement, True)
 
 
 def check_extended_manuscript(main_path, supp_path, sc, checks):
-    """Verify Table S-III(c), Table S-III(d), main.tex subgroup sensitivity, and abstract bounds."""
-    checks.section = "Extended Supp S-III(c)/(d) & Main subgroup/abstract"
+    """Verify Table S-III(c), main.tex subgroup sensitivity, and abstract bounds."""
+    checks.section = "Extended Supp S-III(c) & Main subgroup/abstract"
     # 1. Abstract word count bound (IEEE TCSVT 150-200 words)
     mtex = main_path.read_text(encoding="utf-8")
     abs_m = re.search(r"\\begin\{abstract\}([\s\S]*?)\\end\{abstract\}", mtex)
@@ -1264,10 +1417,10 @@ def check_extended_manuscript(main_path, supp_path, sc, checks):
                     neg = np.concatenate(spans) - pos
                     m_dis = np.array([vid in disjoint_ids for vid in ids])
                     m_shd = np.array([vid in shared_ids for vid in ids])
-                    xd_dis_crg.append(_paired_ap_subset(b["CRG_Full"], b["SimpleAvg"], pos, neg, counts, groups, m_dis))
-                    xd_dis_asym.append(_paired_ap_subset(b["CRG_Full"], b["Dual_SymMIL"], pos, neg, counts, groups, m_dis))
-                    xd_shd_crg.append(_paired_ap_subset(b["CRG_Full"], b["SimpleAvg"], pos, neg, counts, groups, m_shd))
-                    xd_shd_asym.append(_paired_ap_subset(b["CRG_Full"], b["Dual_SymMIL"], pos, neg, counts, groups, m_shd))
+                    xd_dis_crg.append(_paired_rank_subset(b["CRG_Full"], b["SimpleAvg"], pos, neg, counts, groups, m_dis))
+                    xd_dis_asym.append(_paired_rank_subset(b["CRG_Full"], b["Dual_SymMIL"], pos, neg, counts, groups, m_dis))
+                    xd_shd_crg.append(_paired_rank_subset(b["CRG_Full"], b["SimpleAvg"], pos, neg, counts, groups, m_shd))
+                    xd_shd_asym.append(_paired_rank_subset(b["CRG_Full"], b["Dual_SymMIL"], pos, neg, counts, groups, m_shd))
 
             sh_cam_crg = []
             for bb in BACKBONES:
@@ -1280,7 +1433,7 @@ def check_extended_manuscript(main_path, supp_path, sc, checks):
                     pos = np.concatenate([np.add.reduceat(y.astype(np.int64), np.arange(0, len(y), 24)) for y in masks])
                     neg = np.concatenate(spans) - pos
                     m_all = np.ones(len(ids), dtype=bool)
-                    sh_cam_crg.append(_paired_ap_subset(b["CRG_Full"], b["SimpleAvg"], pos, neg, counts, scenes, m_all))
+                    sh_cam_crg.append(_paired_rank_subset(b["CRG_Full"], b["SimpleAvg"], pos, neg, counts, scenes, m_all))
 
             def fmt_tri(rec):
                 return f"{signed(rec['delta'])}\\,[{signed(rec['ci95'][0])},{signed(rec['ci95'][1])}]"
@@ -1297,19 +1450,33 @@ def check_extended_manuscript(main_path, supp_path, sc, checks):
             ):
                 for bb, rec in zip(BACKBONES, recs):
                     tok = fmt_tri(rec)
-                    checks.equal(f"Supp S-III(d) {tag_name} {bb}", tok in stex, True)
+                    checks.equal(f"Supp S-III subgroup {tag_name} {bb}", tok in stex, True)
 
             for bb, rec in zip(BACKBONES, sh_cam_crg):
-                checks.equal(f"Main subgroup SH 13-cam {bb}", fmt_ci(rec) in mtex, True)
+                checks.equal(f"Main subgroup SH 13-cam {bb}", tex_contains(mtex, fmt_ci(rec)), True)
             for tag_name, recs in (("XD-267 OOF-CRG-Avg", xd_dis_crg), ("XD-267 Asym-Sym", xd_dis_asym)):
                 for bb, rec in zip(BACKBONES, recs):
-                    checks.equal(f"Main subgroup {tag_name} {bb}", fmt_tri(rec) in mtex, True)
+                    checks.equal(f"Main subgroup {tag_name} {bb}", tex_contains(mtex, fmt_tri(rec)), True)
 
-        # 4. Recompute direct +MS-FTAP (M1) minus Single-MLLM primary-metric CIs across 9 cells
+        # 4. Main Table V(c): recompute motion-guided minus semantic-only
+        # propagation and check each printed interval in its dataset/backbone cell.
+        propagation_tables = {}
+        for path in (main_path, main_path.with_name("MoSem-VAD_ZH.tex")):
+            if path != main_path and not path.is_file():
+                continue
+            panel = [cols for _, cols in rows(path, "tab:attribution") if len(cols) == 4]
+            checks.equal(f"{path.name} V(c) header and three benchmarks", len(panel), 4)
+            if len(panel) != 4:
+                continue
+            checks.equal(f"{path.name} V(c) backbone order", panel[0][1:],
+                         [rf"\textbf{{{bb}}}" for bb in ("Qwen2.5-VL", "InternVL3", "InternVL2.5")])
+            labels = ["UCF-290 (AUC)", "XD-800 (AP)", "SH-196 (AP)"]
+            checks.equal(f"{path.name} V(c) benchmark order", [row[0] for row in panel[1:]], labels)
+            propagation_tables[path.name] = dict(zip(PRIMARY_SETS, panel[1:]))
         for ds in PRIMARY_SETS:
             ax_m1 = read_axis(ds)
             m_idx = 0 if ds == "ucf" else 1
-            for bb in BACKBONES:
+            for column, bb in enumerate(BACKBONES, start=1):
                 with np.load(CURRENT / "replay" / f"{bb}__{ds}_preds.npz", allow_pickle=False) as sc_m1:
                     ids_all = sc_m1["ids"].tolist()
                     keep_v = np.array([vid in ax_m1 for vid in ids_all])
@@ -1338,9 +1505,9 @@ def check_extended_manuscript(main_path, supp_path, sc, checks):
                     d_m1 = float(va - vb)
                     d_str = signed(d_m1, 3 if 0 < abs(d_m1) < 0.005 else 2)
                     tok_m1 = f"{d_str}\\,[{signed(float(lo_m1))},{signed(float(hi_m1))}]"
-                    checks.equal(f"Supp S-III M1-Single {ds}/{bb}", tok_m1 in stex, True)
-                    if ds == "xd" and bb == "internvl3":
-                        checks.equal("Main V M1-Single xd/internvl3", tok_m1 in mtex, True)
+                    for filename, panels in propagation_tables.items():
+                        checks.equal(f"{filename} V(c) propagation {ds}/{bb}",
+                                     panels[ds][column], f"${tok_m1}$")
 
 
 def _norm_p1_cell(cell: str) -> str:
@@ -1459,8 +1626,53 @@ def check_p1_receipts(d, checks):
     return {"msad": msad_eval, "dh": dh, "rp": rp, "st": st}
 
 
+def check_alert_summary(row, ds, dh, checks):
+    """Replay Table VI(b) with one common source-cluster draw across all backbones."""
+    label = {"ucf": "UCF-290", "xd": "XD-800"}[ds]
+    checks.equal(f"{ds} summary label", row[1][0], rf"\multicolumn{{2}}{{l}}{{{label}}}")
+    arms = ("Dual_MLP_AsymMIL", "Dual_Conv1D_AsymMIL", "M4_archived")
+    axis = read_axis(ds)
+    normal = np.array([not mask.any() for mask, _ in axis.values()])
+    _, groups = np.unique([group for _, group in axis.values()], return_inverse=True)
+    flags = []
+    metrics = []
+    for bb in BACKBONES:
+        tag = f"{bb}__{ds}"
+        cell = dh["cells"][tag]
+        metrics.append([cell["metrics"][arm] for arm in arms])
+        path = RESULTS / "p1_experiments_20261207" / "dual_highcap" / "predictions" / cell["prediction_file"]
+        with np.load(path, allow_pickle=False) as neural, np.load(
+                CURRENT / "replay" / f"{tag}_preds.npz", allow_pickle=False) as base:
+            triggered = []
+            for arm in arms:
+                pred, key = (base, FULL) if arm == "M4_archived" else (neural, f"{arm}_Ens")
+                starts = np.r_[0, np.cumsum(pred["clip_counts"])[:-1]]
+                peak = np.maximum.reduceat(pred[key], starts)
+                alarms = dict(zip(pred["ids"].tolist(), peak >= cell["metrics"][arm]["tau99"]))
+                checks.equal(f"{tag} {arm} video coverage", set(alarms), set(axis))
+                triggered.append([alarms[vid] for vid in axis])
+            flags.append(triggered)
+    means = np.mean(flags, axis=0)
+    for i in range(3):
+        checks.cells(row, 1 + i, [f(100 * means[i, normal].mean())])
+        for col, metric in ((6, "fRec_99"), (9, "fFPR_99")):
+            checks.cells(row, col + i, [f(np.mean([m[i][metric] for m in metrics]))])
+    # A shared draw preserves pairing of systems and the dependence between backbones.
+    changes = 100 * (means[2] - means[:2]) * normal
+    counts = np.stack([np.bincount(groups, weights=w) for w in (*changes, normal)])
+    rng = np.random.default_rng(20261201)
+    n = counts.shape[1]
+    draws = []
+    for _ in range(10):
+        sums = counts[:, rng.integers(n, size=(1000, n))].sum(axis=2)
+        draws.append(sums[:2] / sums[2])
+    limits = np.percentile(np.hstack(draws), [2.5, 97.5], axis=1).T
+    for i, bounds in enumerate(limits):
+        checks.plain_ci(row, 4 + i, {"delta": changes[i, normal].mean(), "ci95": bounds})
+
+
 def check_p1_manuscript(main_path, supp_path, p1_data, checks):
-    """Verify all P1 tables in Main (Tables V, VI, IX additions) and Supplement (Tables S-V through S-VIII)."""
+    """Verify main Tables VI, VII and X and supplementary Tables S-V through S-VIII."""
     if p1_data is None:
         return
     msad, dh, rp, st = p1_data["msad"], p1_data["dh"], p1_data["rp"], p1_data["st"]
@@ -1468,7 +1680,7 @@ def check_p1_manuscript(main_path, supp_path, p1_data, checks):
     # --- Main Table VI: tab:dual_highcap ---
     checks.section = "Main VI (Dual-stream high-capacity Asym-MIL controls with 95% CIs)"
     t_dh = rows(main_path, "tab:dual_highcap")
-    dh_cases = [r for r in t_dh if not r[1][0].startswith(r"\textbf{") and not r[1][2].startswith(r"\multicolumn")]
+    dh_cases = [r for r in t_dh if len(r[1]) == 13 and not r[1][0].startswith(r"\textbf{")]
     checks.equal("tab:dual_highcap row count", len(dh_cases), 12)
     idx = 0
     for ds in ("ucf", "xd", "sh_reencoded", "msad"):
@@ -1499,15 +1711,16 @@ def check_p1_manuscript(main_path, supp_path, p1_data, checks):
             best_p = max(p_vals, key=float)
             for offset, val in enumerate(p_vals):
                 _check_p1_nums(checks, row, 2 + offset, [val], [val == best_p])
-            checks.ci(row, 5, p_mlp[bkey])
-            checks.ci(row, 6, p_c1d[bkey])
-            _check_p1_nums(checks, row, 7, [f(m_mlp["video_within"]), f(m_c1d["video_within"])])
-            w_parts = row[1][7].split("/")
-            checks.equal(f"dh {ds}/{bb} within mlp star", "*" in w_parts[0], p_mlp["within"]["ci95"][0] > 0)
-            checks.equal(f"dh {ds}/{bb} within c1d star", "*" in w_parts[1], p_c1d["within"]["ci95"][0] > 0)
-            _check_p1_nums(checks, row, 8, [f(m_m4["video_within"])])
-            _check_p1_nums(checks, row, 9, [f(m_mlp["vFAR_99"]), f(m_c1d["vFAR_99"])])
-            _check_p1_nums(checks, row, 10, [f(m_m4["vFAR_99"])])
+            checks.plain_ci(row, 5, p_mlp[bkey])
+            checks.plain_ci(row, 6, p_c1d[bkey])
+            for col, key in ((7, "video_within"), (10, "vFAR_99")):
+                for offset, arm in enumerate((m_mlp, m_c1d, m_m4)):
+                    checks.cells(row, col + offset, [f(arm[key])], [""])
+
+    aggregate = [r for r in t_dh if len(r[1]) == 12 and r"\textbf" not in r[1][0]]
+    checks.equal("tab:dual_highcap aggregate rows", len(aggregate), 2)
+    for row, ds in zip(aggregate, ("ucf", "xd")):
+        check_alert_summary(row, ds, dh, checks)
 
     # --- Main Table VII: tab:msad ---
     checks.section = "Main VII (Fixed-hyperparameter external MSAD)"
@@ -1537,10 +1750,10 @@ def check_p1_manuscript(main_path, supp_path, p1_data, checks):
         pv_sm = boot_sm["auc"]
         tok_sm = f"{signed(pv_sm['delta'])}\\,[{signed(pv_sm['ci95'][0])},{signed(pv_sm['ci95'][1])}]"
         mtex_msad = main_path.read_text(encoding="utf-8")
-        checks.equal(f"Main V MSAD Single-MLLM AUC CI {bb}", tok_sm in mtex_msad, True)
+        checks.equal(f"Main V MSAD Single-MLLM AUC CI {bb}", tex_contains(mtex_msad, tok_sm), True)
         pv_nr = bb_d["paired_video_cluster"]["M4_MS_AsymLASP_Full_minus_CRG_NoRelMot"]["auc"]
         tok_nr = f"{signed(pv_nr['delta'])}\\,[{signed(pv_nr['ci95'][0])},{signed(pv_nr['ci95'][1])}]"
-        checks.equal(f"Main V MSAD No-RelMot AUC CI {bb}", tok_nr in mtex_msad, True)
+        checks.equal(f"Main V MSAD No-RelMot AUC CI {bb}", tex_contains(mtex_msad, tok_nr), True)
 
     # --- Main Table X: tab:runtime new P1 streaming & dual-param rows ---
     checks.section = "Main X (P1 8-video streaming & dual-head params)"
@@ -1568,29 +1781,64 @@ def check_p1_manuscript(main_path, supp_path, p1_data, checks):
     ])
     tot_agree = sum(r["alert_agreement_count"] for r in st["runs"].values())
     tot_vids = sum(len(r["per_video"]) for r in st["runs"].values())
-    _check_p1_nums(checks, select(t_rt, "Video-level alert agreement"), 1, [str(tot_agree), str(tot_vids), "100"])
+    n_settings = len(st["runs"])
+    video_ids = {v["id"] for run in st["runs"].values() for v in run["per_video"]}
+    checks.equal("Table X complete video-by-setting replay", tot_vids, len(video_ids) * n_settings)
+    checks.equal("Table X video-level alert agreement", tot_agree, tot_vids)
+    _check_p1_nums(checks, select(t_rt, "Video-level alert agreement"), 1,
+                   [f(100 * tot_agree / tot_vids, 0), str(len(video_ids)), str(n_settings)])
 
     if supp_path is None or not supp_path.is_file():
         return
+
+    # Match the same recording and batches across the stand-alone and pooled runs.
+    checks.section = "Raw-video timing across runs"
+    old_times, new_times, motion_before, motion_after = [], [], [], []
+    for run, suffix, original in (("internvl3__b2", "", raw_ivl3),
+                                  ("internvl25__b4", "_internvl25", raw_ivl25)):
+        trace = load(REFIT / f"raw_clip_trace{suffix}.json")
+        repeat = st["runs"][run]
+        for field in ("semantic_replicas", "checkpoint_sha256"):
+            checks.equal(f"{run} {field}", original[field], repeat[field])
+        for field in ("device", "torch_version"):
+            checks.equal(f"{run} {field}", trace[field], st[field])
+        video = next(v for v in repeat["per_video"] if v["id"] == original["video_id"])
+        checks.equal(run + " clip count", video["n_clips"], len(trace["records"]))
+        warm = trace["records"][1:]
+        old_times.append(f"{median(r['pipeline_ms'] for r in warm):,.1f}")
+        new_times.append(f"{video['warm_p50_ms']:,.1f}")
+        motion_before.append(f(np.mean([r["motion_ms"] for r in warm])))
+        motion_after.append(f(video["mean_motion_ms"]))
+    main = main_path.read_text(encoding="utf-8")
+    supplement = supp_path.read_text(encoding="utf-8")
+    checks.equal("same recording medians", " and ".join(new_times) + r"\,ms/clip" in main, True)
+    for label, before, after in (("warm medians", old_times, new_times),
+                                 ("mean motion times", motion_before, motion_after)):
+        checks.equal(
+            label,
+            all(f"from {old} to {new}" + r"\,ms" in supplement
+                for old, new in zip(before, after)),
+            True,
+        )
 
     # --- Supp Table S-V: tab:supp_msad ---
     checks.section = "Supp S-V (14-arm MSAD & 240-vid / 12-phys.-scen. CIs)"
     t_smsad = rows(supp_path, "tab:supp_msad")
     arm_order = (
-        ("B2_S2", "Vis-Logistic"),
+        ("B2_S2", "Logistic probe"),
         ("B4_MLP_4M", "4M MLP"),
         ("Single_MLLM_AsymLASP", "Single-MLLM"),
         ("Single_Motion_AsymMIL", "Motion-Only"),
         ("Dual_SymMIL", "Sym-MIL"),
-        ("BagOnly_MIL", "Bag-Only MIL"),
-        ("SimpleAvg", "Equal-Avg"),
-        ("ConvexOpt", "Nonneg-Opt"),
-        ("CRG_NoRelMot", "No-RelMot"),
-        ("CRG_InSample", "In-Sample Fusion"),
+        ("BagOnly_MIL", "Bag-only MIL"),
+        ("SimpleAvg", "Equal weights"),
+        ("ConvexOpt", "Nonnegative fusion"),
+        ("CRG_NoRelMot", "Without relative motion"),
+        ("CRG_InSample", "In-sample fusion"),
         ("Dual_MLP_AsymMIL", "Dual-MLP"),
         ("Dual_Conv1D_AsymMIL", "Dual-Conv1D"),
-        ("M5_MS_AsymLASP_Causal", r"\rowcolor{oursbg}MoSem-VAD (Causal)"),
-        ("M4_MS_AsymLASP_Full", r"\rowcolor{oursbg}MoSem-VAD (Offline)"),
+        ("M5_MS_AsymLASP_Causal", "MoSem-VAD (Causal)"),
+        ("M4_MS_AsymLASP_Full", "MoSem-VAD (Offline)"),
     )
     for arm_key, prefix in arm_order:
         row = select(t_smsad, prefix)
@@ -1605,23 +1853,23 @@ def check_p1_manuscript(main_path, supp_path, p1_data, checks):
                     f(sc_m["vFAR_99"]), f(sc_m["fRec_99"]), f(sc_m["eRec_99"], e_dig),
                 ])
     comp_order = (
-        ("M4_MS_AsymLASP_Full_minus_Single_MLLM_AsymLASP", "Off.$-$Single"),
-        ("M4_MS_AsymLASP_Full_minus_Single_Motion_AsymMIL", "Off.$-$Motion"),
-        ("M4_MS_AsymLASP_Full_minus_Dual_SymMIL", "Off.$-$Sym-MIL"),
-        ("M4_MS_AsymLASP_Full_minus_BagOnly_MIL", "Off.$-$Bag-Only"),
-        ("M4_MS_AsymLASP_Full_minus_SimpleAvg", "Off.$-$Equal-Avg"),
-        ("M4_MS_AsymLASP_Full_minus_CRG_NoRelMot", "Off.$-$No-RelMot"),
-        ("M4_MS_AsymLASP_Full_minus_Dual_MLP_AsymMIL", "Off.$-$Dual-MLP"),
-        ("M4_MS_AsymLASP_Full_minus_Dual_Conv1D_AsymMIL", "Off.$-$Dual-Conv1D"),
-        ("M5_MS_AsymLASP_Causal_minus_M4_MS_AsymLASP_Full", "Causal$-$Offline"),
+        ("M4_MS_AsymLASP_Full_minus_Single_MLLM_AsymLASP", "Offline $-$ Single-MLLM"),
+        ("M4_MS_AsymLASP_Full_minus_Single_Motion_AsymMIL", "Offline $-$ Motion-Only"),
+        ("M4_MS_AsymLASP_Full_minus_Dual_SymMIL", "Offline $-$ Sym-MIL"),
+        ("M4_MS_AsymLASP_Full_minus_BagOnly_MIL", "Offline $-$ Bag-only"),
+        ("M4_MS_AsymLASP_Full_minus_SimpleAvg", "Offline $-$ Equal weights"),
+        ("M4_MS_AsymLASP_Full_minus_CRG_NoRelMot", "Offline $-$ Without relative motion"),
+        ("M4_MS_AsymLASP_Full_minus_Dual_MLP_AsymMIL", "Offline $-$ Dual-MLP"),
+        ("M4_MS_AsymLASP_Full_minus_Dual_Conv1D_AsymMIL", "Offline $-$ Dual-Conv1D"),
+        ("M5_MS_AsymLASP_Causal_minus_M4_MS_AsymLASP_Full", "Causal $-$ Offline"),
     )
     for ckey, prefix in comp_order:
         row = select(t_smsad, prefix)
         for b_i, bb in enumerate(BACKBONES):
             pv = msad["backbones"][bb]["paired_video_cluster"][ckey]
             pp = msad["backbones"][bb]["paired_physical_scenario_within"][ckey]
-            exp_v = [signed(pv["auc"]["delta"]), signed(pv["auc"]["ci95"][0]), signed(pv["auc"]["ci95"][1]),
-                     signed(pv["ap"]["delta"]), signed(pv["ap"]["ci95"][0]), signed(pv["ap"]["ci95"][1])]
+            exp_v = interval(pv["auc"]) + interval(pv["ap"])
+            # Preserve the sign of small bounds shown to three decimal places.
             _check_p1_nums(checks, row, 1 + 2 * b_i, exp_v, None)
             parts_v = row[1][1 + 2 * b_i].split(r"\\")
             checks.equal(f"S-V(b) {prefix} {bb} AUC star", "^*" in parts_v[0], pv["auc"]["ci95"][0] > 0)
@@ -1695,11 +1943,36 @@ def check_p1_manuscript(main_path, supp_path, p1_data, checks):
             f(z["t03_abn_recall_pct"], 1), f(r["t03_abn_recall_pct"], 1),
             f(z["mean_delay_frames"], 1), f(r["mean_delay_frames"], 1),
         ])
-    # Cross-verify Table S-VII clip-end delays against Main Table IX and replay SH-196 directly
+    # Cross-check S-VII delays against Table X and replay each SH-196 event.
     s7_means = {"ucf": [], "xd": [], "sh_reencoded": []}
-    sh_bundle = np.load(CURRENT / "sh196_h264_replay_bundle.npz", allow_pickle=False)
-    sh_masks = np.split(sh_bundle["mask_concat"], np.cumsum(sh_bundle["mask_lens"])[:-1])
-    sh_ids = sh_bundle["ids"].tolist()
+    with np.load(CURRENT / "sh196_h264_replay_bundle.npz", allow_pickle=False) as sh_bundle:
+        sh_masks = np.split(sh_bundle["mask_concat"], np.cumsum(sh_bundle["mask_lens"])[:-1])
+        sh_ids = sh_bundle["ids"].tolist()
+
+    # Intervals are half-open. A final partial clip ends at its last valid frame.
+    def runs(mask):
+        edges = np.flatnonzero(np.diff(np.r_[False, mask > 0, False]))
+        return edges.reshape(-1, 2)
+
+    frame_runs = [runs(mask) for mask in sh_masks]
+    n_events = sum(map(len, frame_runs))
+    n_clip_runs = sum(len(runs(np.maximum.reduceat(mask, np.arange(0, len(mask), 24))))
+                      for mask in sh_masks)
+    missed = sum(int(min((a // 24 + 1) * 24, len(mask)) - 1 >= b)
+                 for mask, events in zip(sh_masks, frame_runs) for a, b in events)
+    cap_plain = rf"{n_events - missed}/{n_events}\approx{f(100 * (n_events - missed) / n_events)}\%"
+    cap_frac = rf"\frac{{{n_events - missed}}}{{{n_events}}}\approx{f(100 * (n_events - missed) / n_events)}\%"
+    checks.equal("SH-196 clip runs, frame events, events without a clip end",
+                 (n_clip_runs, n_events, missed), (46, 74, 14))
+    docs = [main_path, supp_path]
+    zh = main_path.with_name("MoSem-VAD_ZH.tex")
+    if zh.is_file():
+        docs.append(zh)
+    texts = {path: path.read_text(encoding="utf-8") for path in docs}
+    for path, source in texts.items():
+        checks.equal(f"{path.name} SH-196 clip-end recall ceiling",
+                     cap_plain in source or cap_frac in source, True)
+    hits, timely_hits = [], []
     for row, (ds, bb, tag, _) in zip(rp_cases, group_rows()):
         cd_nums = [float(x) for x in NUMBER.findall(_norm_p1_cell(row[1][9]))]
         checks.equal(f"S-VII {tag} clip-end col pair", len(cd_nums), 2)
@@ -1710,28 +1983,38 @@ def check_p1_manuscript(main_path, supp_path, p1_data, checks):
                 p_splits = np.split(pr["M5_MS_AsymLASP_Causal"], np.cumsum(pr["clip_counts"])[:-1])
                 p_map = dict(zip(pr["ids"].tolist(), p_splits))
             delays = []
-            for vid, m in zip(sh_ids, sh_masks):
+            timely = 0
+            for vid, m, events in zip(sh_ids, sh_masks, frame_runs):
                 if m.sum() == 0:
                     continue
                 scores = p_map[vid]
                 n = len(m)
-                padded = np.concatenate([[0], m, [0]])
-                starts = np.where((padded[1:] == 1) & (padded[:-1] == 0))[0]
-                ends = np.where((padded[1:] == 0) & (padded[:-1] == 1))[0]
-                for a, b in zip(starts, ends):
-                    for c in range(len(scores)):
-                        cs = c * 24
-                        ce = min(n, (c + 1) * 24)
-                        if ce > a and cs < b and scores[c] >= tau:
-                            delays.append((ce - 1) - a)
+                checks.equal(f"{tag}/{vid} valid clip count", len(scores), (n + 23) // 24)
+                for a, b in events:
+                    # The first alerted clip that overlaps [a,b) also gives
+                    # the earliest possible completion time for this alert.
+                    for c in range(a // 24, (b + 23) // 24):
+                        if scores[c] >= tau:
+                            end = min(n, (c + 1) * 24) - 1
+                            delays.append(end - a)
+                            timely += int(end < b)
                             break
+            hits.append(len(delays))
+            timely_hits.append(timely)
             close(checks, f"S-VII {tag} clip-end mean", float(np.mean(delays)), cd_nums[0], 0.06)
             close(checks, f"S-VII {tag} clip-end median", float(np.median(delays)), cd_nums[1], 0.06)
-    _check_p1_nums(checks, select(t_rt, "Clip-end delay (UCF / XD, mean)"), 1, [
+    for label, counts in (("overlap", hits), ("completion", timely_hits)):
+        span = f"{f(100 * min(counts) / n_events)}--{f(100 * max(counts) / n_events)}" + r"\%"
+        for path in (main_path, zh):
+            if path in texts:
+                checks.equal(f"{path.name} SH-196 {label} recall", span in texts[path], True)
+    claim = f"On SH-196, the counts are $({','.join(map(str, timely_hits))})$ of {n_events}"
+    checks.equal("S-VII SH-196 completed detections", claim in texts[supp_path], True)
+    _check_p1_nums(checks, select(t_rt, "Clip-end delay (frame events, UCF / XD)"), 1, [
         f(min(s7_means["ucf"]), 1), f(max(s7_means["ucf"]), 1),
         f(min(s7_means["xd"]), 1), f(max(s7_means["xd"]), 1),
     ])
-    _check_p1_nums(checks, select(t_rt, "Clip-end delay (SH-196, mean)"), 1, [
+    _check_p1_nums(checks, select(t_rt, "Clip-end delay (frame events, SH-196)"), 1, [
         f(min(s7_means["sh_reencoded"]), 1), f(max(s7_means["sh_reencoded"]), 1),
     ])
 
@@ -1816,7 +2099,10 @@ def main():
         runtimes(main_path, streaming, calibration, ledger)
         check_sensitivities(main_path, sc, ledger)
         check_inline_results(main_path, d, calibration, ablation, ledger)
+        check_sh_camera_panel(main_path, ledger)
         check_extended_manuscript(main_path, supp_path, sc, ledger)
+        if supp_path is not None and supp_path.is_file():
+            check_supplementary_intervals(main_path, supp_path, ledger)
         check_p1_manuscript(main_path, supp_path, p1_data, ledger)
     else:
         print("MANUSCRIPT SKIPPED: main.tex is outside this clone. Supply --paper-dir to check it.")

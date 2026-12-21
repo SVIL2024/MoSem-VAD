@@ -14,6 +14,7 @@ Subcommands:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import math
 from pathlib import Path
@@ -198,28 +199,66 @@ def _paired_bootstrap_metric(
     return {"a": obs_a, "b": obs_b, "delta": obs_a - obs_b, "ci95": np.percentile(deltas, [2.5, 97.5]).tolist(), "valid_draws": len(deltas)}
 
 
-def load_aligned_features(semantic_path, motion_path, layer_index):
+def _cached_layer(path, xs, metadata, layer_id, layer_index):
+    """Map a decoder layer to a cache slot, checking every available receipt."""
+    if xs.ndim not in (2, 3):
+        raise ValueError(f"{path}: expected semantic features of shape [T,D] or [T,L,D]")
+    width = xs.shape[1] if xs.ndim == 3 else 1
+    if layer_index is not None and not 0 <= layer_index < width:
+        raise ValueError(f"{path}: layer index {layer_index} outside the stored layer axis")
+    if layer_id is not None and layer_id < 0:
+        raise ValueError(f"{path}: decoder layer must be nonnegative")
+    layers = None
+    for source in (metadata, metadata.get("contract", {}), metadata.get("identity", {})):
+        if not isinstance(source, dict) or "layers" not in source:
+            continue
+        ids = source["layers"]
+        if (not isinstance(ids, list) or len(ids) != width
+                or any(type(i) is not int or i < 0 for i in ids) or len(set(ids)) != width):
+            raise ValueError(f"{path}: expected {width} distinct nonnegative integer layer IDs")
+        if layers is not None and ids != layers:
+            raise ValueError(f"{path}: conflicting layer lists in semantic metadata")
+        layers = ids
+
+    verified = layers is not None and layer_id is not None
+    if verified:
+        if layer_id not in layers:
+            raise ValueError(f"{path}: requested layer {layer_id} absent from cached layers {layers}")
+        slot = layers.index(layer_id)
+        if layer_index is not None and layer_index != slot:
+            raise ValueError(f"{path}: --layer-index {layer_index} selects layer {layers[layer_index]}, "
+                             f"but layer {layer_id} requires index {slot}")
+        layer_index = slot
+    if xs.ndim == 2:
+        return xs, None, verified
+    if layer_index is None:
+        raise ValueError(f"{path}: supply --layer-index for [T,L,D] features without a verified layer list")
+    return xs[:, layer_index, :], layer_index, verified
+
+
+def load_aligned_features(semantic_path, motion_path, layer_index=None, *, layer_id=None, return_selection=False):
     xs = np.load(semantic_path, allow_pickle=False)
     xm = np.load(motion_path, allow_pickle=False)
-    if xs.ndim == 3:
-        if not 0 <= layer_index < xs.shape[1]:
-            raise ValueError(f"{semantic_path}: layer index {layer_index} outside the stored layer axis")
-        xs = xs[:, layer_index, :]
+    sem_meta = semantic_path.with_suffix(".json")
+    a = json.loads(sem_meta.read_text(encoding="utf-8")) if sem_meta.is_file() else {}
+    if not isinstance(a, dict):
+        raise ValueError(f"{sem_meta}: expected a semantic metadata object")
+    xs, slot, verified = _cached_layer(semantic_path, xs, a, layer_id, layer_index)
     if xs.ndim != 2 or xm.ndim != 2 or not len(xs) or min(xs.shape[1], xm.shape[1]) == 0:
         raise ValueError(f"{semantic_path} and {motion_path}: expected nonempty [clips, dim] features")
     if len(xs) != len(xm):
         raise ValueError(f"{semantic_path} and {motion_path}: clip counts differ ({len(xs)} vs {len(xm)})")
     if not np.isfinite(xs).all() or not np.isfinite(xm).all():
         raise ValueError(f"{semantic_path} and {motion_path}: feature values must be finite")
-    sem_meta = semantic_path.with_suffix(".json")
     mot_meta = motion_path.with_suffix(".meta.json")
     if sem_meta.is_file() and mot_meta.is_file():
-        a = json.loads(sem_meta.read_text(encoding="utf-8"))
         b = json.loads(mot_meta.read_text(encoding="utf-8"))
         if "indices" in a and "clip_indices" in b and a["indices"] != b["clip_indices"]:
             raise ValueError(f"{semantic_path} and {motion_path}: clip indices differ")
         if a.get("source_sha256") and b.get("source_sha256") and a["source_sha256"] != b["source_sha256"]:
             raise ValueError(f"{semantic_path} and {motion_path}: source content differs")
+    if return_selection:
+        return xs, xm, slot, verified
     return xs, xm
 
 
@@ -373,8 +412,13 @@ def cmd_train(args: argparse.Namespace) -> None:
     bank_g = F.normalize(torch.as_tensor(bank, device=dev, dtype=torch.float64), dim=-1, eps=1e-12)
 
     sem, mot = [], []
+    selections = Counter()
     for vid in ids:
-        xs, xm = load_aligned_features(args.mllm_dir / f"{vid}.npy", args.motion_dir / f"{vid}.npy", args.layer_index)
+        xs, xm, slot, verified = load_aligned_features(
+            args.mllm_dir / f"{vid}.npy", args.motion_dir / f"{vid}.npy",
+            args.layer_index, layer_id=args.layer_id, return_selection=True,
+        )
+        selections[slot, verified] += 1
         if xs.shape[-1] != bank.shape[1] or (mot and xm.shape[-1] != mot[0].shape[-1]):
             raise ValueError(f"{vid}: inconsistent semantic or motion feature dimension")
         sem.append(torch.as_tensor(xs, device=dev, dtype=torch.float64))
@@ -382,6 +426,11 @@ def cmd_train(args: argparse.Namespace) -> None:
     labels = np.asarray([r["label"] for r in rows], dtype=np.int64)
     groups = [str(r.get("scene", r.get("group", r["id"]))) for r in rows]
     payload, diagnostics = fit_model(sem, mot, labels, groups, bank_g, args.layer_id, args.inner_folds, dev)
+    diagnostics["layer"] = args.layer_id
+    diagnostics["layer_selections"] = [
+        {"layer_index": slot, "layer_metadata_verified": verified, "videos": count}
+        for (slot, verified), count in selections.items()
+    ]
     diagnostics["calibration"] = "inner_head_oof"
     if args.outer_folds:
         taus, receipts = outer_calibration(
@@ -401,7 +450,9 @@ def cmd_train(args: argparse.Namespace) -> None:
 
 def cmd_infer(args: argparse.Namespace) -> None:
     model = MSAsymLASPModel.from_npz(args.ckpt, device=args.device)
-    xs, xm = load_aligned_features(args.sem_npy, args.mot_npy, args.layer_index)
+    xs, xm, slot, verified = load_aligned_features(
+        args.sem_npy, args.mot_npy, args.layer_index, layer_id=model.layer, return_selection=True,
+    )
     if (xs.shape[-1], xm.shape[-1]) != (model.mu_s.numel(), model.mu_m.numel()):
         raise ValueError("Semantic or motion feature dimension disagrees with the checkpoint.")
     probs = model.predict_online_causal(xs, xm) if args.causal else model.predict_offline(xs, xm)
@@ -409,6 +460,8 @@ def cmd_infer(args: argparse.Namespace) -> None:
     out = {
         "mode": "online_causal_O_R" if args.causal else "offline",
         "layer": model.layer,
+        "layer_index": slot,
+        "layer_metadata_verified": verified,
         "num_clips": len(xs),
         "tau99_oof": tau,
         "video_max_score": float(probs.max()),
@@ -557,7 +610,9 @@ def main() -> None:
     p_tr.add_argument("--motion-dir", type=Path, required=True)
     p_tr.add_argument("--bank-g-npy", type=Path, required=True)
     p_tr.add_argument("--layer-id", type=int, required=True)
-    p_tr.add_argument("--layer-index", type=int, default=0)
+    layer_help = ("Zero-based slot in a [T,L,D] semantic cache. Inferred from the layer list "
+                  "when available, otherwise required for 3-D features.")
+    p_tr.add_argument("--layer-index", type=int, help=layer_help)
     p_tr.add_argument("--inner-folds", type=int, default=4)
     p_tr.add_argument("--outer-folds", type=int, default=0, help="Refit every calibration model inside an outer group fold (e.g. 4).")
     p_tr.add_argument("--device", type=str, default="auto")
@@ -568,7 +623,7 @@ def main() -> None:
     p_in.add_argument("--ckpt", type=Path, required=True)
     p_in.add_argument("--sem-npy", type=Path, required=True)
     p_in.add_argument("--mot-npy", type=Path, required=True)
-    p_in.add_argument("--layer-index", type=int, default=0)
+    p_in.add_argument("--layer-index", type=int, help=layer_help)
     p_in.add_argument("--causal", action="store_true")
     p_in.add_argument("--device", type=str, default="cpu")
     p_in.add_argument("--out-json", type=Path, default=None)

@@ -29,6 +29,9 @@ from PIL import Image
 import torch
 from torch.nn import functional as F
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from mosem_vad.media import image_frames, media_hashes, media_sha256 as source_hash, sha256_file
+
 OFFICIAL_WEIGHT_SHA256 = "8141a6955e0700d11bf15928fe6d61e5cfe482606fed8cfdddb1b922c0fd88ec"
 OFFICIAL_HF_REPO = "OpenGVLab/VideoMAE2"
 OFFICIAL_HF_REVISION = "706cc172d65ebd4dedbee3f9c0183a93df9fa125"
@@ -36,25 +39,11 @@ OFFICIAL_WEIGHT_SUBPATH = "distill/vit_b_k710_dl_from_giant.pth"
 OFFICIAL_AUTHOR_CODE_SHA256 = "d132c97369f25207e380e78c59294fd00b93d2f6aa0fb5c4ded19eff26a5a3cb"
 
 
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def source_hash(path: Path) -> str:
-    if path.is_file():
-        return sha256_file(path)
-    jpgs = sorted(p for p in path.glob("*.jpg") if p.is_file())
-    h = hashlib.sha256()
-    for p in jpgs:
-        h.update(p.name.encode("utf-8"))
-        h.update(b"\0")
-        h.update(sha256_file(p).encode("ascii"))
-        h.update(b"\n")
-    return h.hexdigest()
+def clip_indices(total: int, seg_len: int, max_windows: int | None) -> list[int]:
+    n_segs = (total + seg_len - 1) // seg_len
+    if max_windows is not None and n_segs > max_windows:
+        return np.linspace(0, n_segs - 1, max_windows, dtype=int).tolist()
+    return list(range(n_segs))
 
 
 def selected_frames_16(seg_idx: int, total_frames: int, seg_len: int = 24, num_frames: int = 16) -> List[int]:
@@ -71,12 +60,12 @@ def selected_frames_16(seg_idx: int, total_frames: int, seg_len: int = 24, num_f
 def decode_clip_batches(video_path: Path, max_windows: int | None = None, seg_len: int = 24, batch_size: int = 16):
     """Return clip indices and an iterator of decoded [B, 16, H, W, 3] batches."""
     if video_path.is_dir():
-        jpgs = sorted(p for p in video_path.glob("*.jpg") if p.is_file())
-        total = len(jpgs)
+        frame_files = image_frames(video_path)
+        total = len(frame_files)
         def load_frames(frame_ids):
             frames = []
             for fi in frame_ids:
-                with Image.open(jpgs[fi]) as image:
+                with Image.open(frame_files[fi]) as image:
                     frames.append(np.asarray(image.convert("RGB"), dtype=np.uint8))
             return np.stack(frames)
     else:
@@ -89,10 +78,7 @@ def decode_clip_batches(video_path: Path, max_windows: int | None = None, seg_le
 
     if total <= 0 or batch_size <= 0:
         raise ValueError(f"{video_path}: positive frame count and batch size required")
-    n_segs = (total + seg_len - 1) // seg_len
-    indices = list(range(n_segs))
-    if max_windows is not None and n_segs > max_windows:
-        indices = np.linspace(0, n_segs - 1, max_windows, dtype=int).tolist()
+    indices = clip_indices(total, seg_len, max_windows)
 
     def batches():
         for start in range(0, len(indices), batch_size):
@@ -195,11 +181,59 @@ def extract_video_features(
     return np.concatenate(feats, axis=0)
 
 
+def motion_contract(vid_id, split, weight_sha, code_sha):
+    return {
+        "id": vid_id,
+        "split": split,
+        "max_windows": 16 if split == "train" else None,
+        "weight_sha256": weight_sha,
+        "author_code_sha256": code_sha,
+        "attention_backend": "stage4_sdpa" if code_sha else "hf_model_default",
+        "transform": "uint8_div255_bilinear_224_no_imagenet_norm",
+        "clip_size": 24,
+        "sampled_frames": 16,
+    }
+
+
+def upgrade_jpg_receipt(row, out_dir, split, hashes=None):
+    """Check both raw JPGs and extracted features before updating a legacy sidecar."""
+    source = Path(row["video_path"])
+    canonical, legacy = hashes if hashes is not None else media_hashes(source)
+    if legacy is None:
+        raise ValueError(f"{source}: upgrade requires a directory containing only JPG frames")
+    features = out_dir / f"{row['id']}.npy"
+    meta = out_dir / f"{row['id']}.meta.json"
+    cached = json.loads(meta.read_text(encoding="utf-8"))
+    expected = motion_contract(row["id"], split, OFFICIAL_WEIGHT_SHA256, OFFICIAL_AUTHOR_CODE_SHA256)
+    expected["clip_indices"] = clip_indices(len(image_frames(source)), 24, expected["max_windows"])
+    if (any(k not in cached or cached[k] != v for k, v in expected.items())
+            or cached.get("precision") not in ("cuda_autocast_fp16", "float32")
+            or not isinstance(cached.get("torch_version"), str) or not cached["torch_version"]
+            or type(cached.get("batch_size")) is not int or cached["batch_size"] < 1):
+        raise ValueError(f"{meta}: incompatible motion extraction contract or clip indices")
+    if cached.get("source_sha256") not in (canonical, legacy):
+        raise ValueError(f"{meta}: source content differs from the original JPG sequence")
+    if cached.get("feature_sha256") != sha256_file(features):
+        raise ValueError(f"{meta}: motion feature SHA-256 mismatch")
+    values = np.load(features, allow_pickle=False)
+    if (values.shape != (len(expected["clip_indices"]), 768) or values.dtype != np.float16
+            or not np.isfinite(values).all()):
+        raise ValueError(f"{meta}: invalid motion features")
+    if cached["source_sha256"] == canonical:
+        return False
+    cached["source_sha256"] = canonical
+    cached["legacy_jpg_source_sha256"] = legacy
+    partial = meta.with_suffix(".partial.json")
+    partial.write_text(json.dumps(cached, indent=2), encoding="utf-8")
+    partial.replace(meta)
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract clip-aligned Kinetics-710 distilled VideoMAEv2-Base features.")
     parser.add_argument("--manifest", type=Path, required=True, help="JSON list of {'id': ..., 'video_path': ...}.")
     parser.add_argument(
-        "--model-path", "--model-id", dest="model_path", type=str, required=True,
+        "--model-path", "--model-id", dest="model_path", type=str,
         help="Path to local vit_b_k710_dl_from_giant.pth checkpoint (or HF model directory if --allow-hf-fallback).",
     )
     parser.add_argument(
@@ -207,12 +241,26 @@ def main() -> None:
         help="Path to OpenGVLab/VideoMAEv2 models/modeling_finetune.py (commit 29eab1e8) for exact benchmark weights.",
     )
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--upgrade-jpg-receipts-only", action="store_true",
+                        help="Verify official JPG caches on CPU and update legacy source hashes without extraction.")
     parser.add_argument("--split", choices=["train", "test"], default="test")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--device", type=str, default="cuda")
     parser.add_argument("--no-verify-sha", action="store_true", help="Skip strict SHA-256 verification against official k710 distilled checkpoint.")
     parser.add_argument("--allow-hf-fallback", action="store_true", help="Allow loading a HuggingFace AutoModel when --author-model-py is omitted.")
     args = parser.parse_args()
+
+    if not args.upgrade_jpg_receipts_only and not args.model_path:
+        parser.error("--model-path is required for feature extraction")
+    raw_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    rows = raw_manifest["rows"] if isinstance(raw_manifest, dict) and "rows" in raw_manifest else raw_manifest
+    ids = [row["id"] for row in rows]
+    if len(set(ids)) != len(ids) or any(not isinstance(v, str) or not v or Path(v).name != v or "\\" in v for v in ids):
+        raise ValueError("Extraction manifest must use unique video IDs that are filename stems.")
+    if args.upgrade_jpg_receipts_only:
+        upgraded = sum(upgrade_jpg_receipt(row, args.out_dir, args.split) for row in rows)
+        print(f"Verified {len(rows)} JPG caches, upgraded {upgraded} motion receipts.")
+        return
 
     device = torch.device(args.device if (args.device != "cuda" or torch.cuda.is_available()) else "cpu")
     ckpt_p = Path(args.model_path)
@@ -232,39 +280,31 @@ def main() -> None:
             "(OpenGVLab/VideoMAEv2 modeling_finetune.py commit 29eab1e8), or explicitly pass --allow-hf-fallback."
         )
 
-    raw_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    rows = raw_manifest["rows"] if isinstance(raw_manifest, dict) and "rows" in raw_manifest else raw_manifest
     args.out_dir.mkdir(parents=True, exist_ok=True)
     max_win = 16 if args.split == "train" else None
 
-    ids = [row["id"] for row in rows]
-    if len(set(ids)) != len(ids) or any(not isinstance(v, str) or not v or Path(v).name != v or "\\" in v for v in ids):
-        raise ValueError("Extraction manifest must use unique video IDs that are filename stems.")
     for idx, row in enumerate(rows, 1):
         out_p = args.out_dir / f"{row['id']}.npy"
         meta_p = args.out_dir / f"{row['id']}.meta.json"
         vpath = Path(row["video_path"])
-        sh = source_hash(vpath)
+        sh, legacy = media_hashes(vpath)
         expected_meta = {
-            "id": row["id"],
-            "split": args.split,
-            "max_windows": max_win,
+            **motion_contract(row["id"], args.split, w_sha, code_sha),
             "source_sha256": sh,
-            "weight_sha256": w_sha,
-            "author_code_sha256": code_sha,
-            "attention_backend": "stage4_sdpa" if code_sha else "hf_model_default",
-            "transform": "uint8_div255_bilinear_224_no_imagenet_norm",
-            "clip_size": 24,
-            "sampled_frames": 16,
             "batch_size": args.batch_size,
             "precision": "cuda_autocast_fp16" if device.type == "cuda" else "float32",
             "torch_version": str(torch.__version__),
         }
         if code_sha and out_p.exists() and meta_p.exists():
             cached = json.loads(meta_p.read_text(encoding="utf-8"))
-            if (all(cached.get(k) == v for k, v in expected_meta.items())
-                    and cached.get("feature_sha256") == sha256_file(out_p)):
-                continue
+            if all(k in cached and cached[k] == v for k, v in expected_meta.items() if k != "source_sha256"):
+                if cached.get("source_sha256") == sh and cached.get("feature_sha256") == sha256_file(out_p):
+                    continue
+                if (legacy is not None and cached.get("source_sha256") == legacy
+                        and w_sha == OFFICIAL_WEIGHT_SHA256 and code_sha == OFFICIAL_AUTHOR_CODE_SHA256
+                        and cached.get("feature_sha256") == sha256_file(out_p)):
+                    upgrade_jpg_receipt(row, args.out_dir, args.split, (sh, legacy))
+                    continue
 
         indices, batches = decode_clip_batches(vpath, max_windows=max_win, batch_size=args.batch_size)
         feats = np.concatenate([extract_video_features(model, clips, device, args.batch_size) for clips in batches])

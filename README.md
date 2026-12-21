@@ -8,9 +8,30 @@ Official PyTorch implementation of **"MoSem-VAD: Asymmetric Multiple-Instance Le
 
 ## Overview
 
-MoSem-VAD couples frozen multimodal large language model (MLLM) semantic states (`Qwen2.5-VL-7B`, `InternVL3-8B`, or `InternVL2.5-8B`) with frozen 3D motion features (`VideoMAEv2-Base`) using only 4,359–4,871 trainable RGB head parameters per mode (4,490–5,002 with optional offline `VGGish` audio). It combines normal-only Asymmetric Multiple-Instance Learning (`Asym-MIL`), motion-semantic feature-guided temporal affinity propagation (`MS-FTAP`), MLLM-anchored relative motion with out-of-fold calibrated reliability-gated fusion (`OOF-CRG`), train-only $S_{\mathrm{simple}}$ layer locking, a taxonomy-free 6-primitive `Bank G` + `AsymGate` text prior, and an $O(R)$ stateful causal streaming recurrence (optimized in `float64` via L-BFGS-B for numerical stability and reproducibility). All 15 locked checkpoints (12 canonical + 3 external MSAD), generic pure-text prior bundles, cross-validation/LOSO/MSAD splits, archived experimental receipts & replay arrays (`results/`), and verification scripts are bundled directly inside this repository for out-of-the-box reproducibility (see [`docs/reproduction.md`](docs/reproduction.md) and [`configs/default.yaml`](configs/default.yaml)).
+MoSem-VAD couples frozen multimodal large language model (MLLM) semantic states (`Qwen2.5-VL-7B`, `InternVL3-8B`, or `InternVL2.5-8B`) with frozen 3D motion features (`VideoMAEv2-Base`) using only 4,359–4,871 trainable RGB head parameters per mode (4,490–5,002 with optional offline `VGGish` audio). It combines normal-only Asymmetric Multiple-Instance Learning (`Asym-MIL`), motion-semantic feature-guided temporal affinity propagation (`MS-FTAP`), MLLM-anchored relative motion with out-of-fold calibrated reliability-gated fusion (`OOF-CRG`), train-only $S_{\mathrm{simple}}$ layer locking, six groups of contrasting prompts shared across datasets (`Bank G`) with asymmetric gating (`AsymGate`), and an $O(R)$ stateful causal streaming recurrence (optimized in `float64` via L-BFGS-B for numerical stability and reproducibility). All 15 locked checkpoints (12 canonical + 3 external MSAD), generic pure-text prior bundles, cross-validation/LOSO/MSAD splits, archived experimental receipts & replay arrays (`results/`), and verification scripts are bundled directly inside this repository for out-of-the-box reproducibility (see [`docs/reproduction.md`](docs/reproduction.md) and [`configs/default.yaml`](configs/default.yaml)).
 
-> **Paper-to-Code Variant Mapping:** To keep archived checkpoints, JSON keys, and verification scripts backward-compatible, internal script identifiers map to the descriptive names used in the manuscript as follows: `MoSem-VAD (Offline)` ↔ `M4` (`M4_MS_AsymLASP_Full`), `MoSem-VAD (Causal)` ↔ `M5` (`M5_MS_AsymLASP_Causal`), `Single-MLLM` ↔ `Single_MLLM_AsymLASP` (`S-MLLM`), `+MS-FTAP` ↔ `M1`, `Joint-Concat` ↔ `M2_Joint`, `Vis-Logistic` ↔ `B2_S2`, `4M MLP` ↔ `B4 MLP` (`B4_MLP_4M`), `Equal-Avg` ↔ `SimpleAvg`, `Nonneg-Opt` ↔ `ConvexOpt`, `No-RelMot` ↔ `CRG_NoRelMot`, and `In-Sample Fusion` ↔ `CRG_InSample`.
+### Model variants in the paper and archives
+
+The first column follows Table I. The second lists the keys used in benchmark results, ablations, and earlier development runs. Some keys are specific to a single analysis. The archived checkpoints and result files retain their original names.
+
+| Name in Table I | Archived identifiers and aliases |
+| :--- | :--- |
+| 4M MLP | `B4_MLP_4M`, `B4 MLP` |
+| Logistic probe | `B2_S2` |
+| Single-MLLM | `Single_MLLM_AsymLASP`, `S-MLLM`, `B1_MLLM_AsymLASP` |
+| Motion-guided MLLM | `M1_MSFTAP_MLLM`, `M1_MSFTAP_MLLM_Only`, `M1` |
+| Motion-Only | `Single_Motion_AsymMIL`, `B2_Motion_AsymMIL` |
+| Joint concatenation | `M2_Joint_MSFTAP_FP64`, `M2_Joint` |
+| Dual-MLP | `Dual_MLP_AsymMIL`, `Dual_MLP_AsymMIL_Ens` |
+| Dual-Conv1D | `Dual_Conv1D_AsymMIL`, `Dual_Conv1D_AsymMIL_Ens` |
+| Sym-MIL | `Dual_SymMIL`, `Sym` |
+| Bag-only MIL | `BagOnly_MIL`, `BagOnly` |
+| Equal-weight fusion | `SimpleAvg` |
+| Nonnegative fusion | `ConvexOpt` |
+| Without relative motion | `CRG_NoRelMot` |
+| In-sample fusion | `CRG_InSample` |
+| MoSem-VAD (Offline) | `M4_MS_AsymLASP_Full`, `CRG_Full`, `M4_Full_MS_AsymLASP`, `M4` |
+| MoSem-VAD (Causal) | `M5_MS_AsymLASP_Causal`, `M5_Full_Causal`, `M5` |
 
 ![MoSem-VAD Overview](assets/fig2_ms_arch.png)
 
@@ -18,7 +39,7 @@ MoSem-VAD couples frozen multimodal large language model (MLLM) semantic states 
 
 - Python >= 3.10 (tested on Python 3.11.11 and 3.13)
 - PyTorch >= 2.2.0 (benchmark receipts recorded on PyTorch 2.4.0+cu121, `transformers` 4.57.3, `numpy` 2.0.1, `scipy` 1.15.3, `scikit-learn` 1.6.1)
-- CUDA >= 12.1 (optional; required only for Stage I frozen MLLM / VideoMAEv2 feature extraction and end-to-end raw-video inference, while CPU suffices for all verification, replay, feature-level inference, and unit tests)
+- CPU suffices for archived verification and replay, feature-level inference, and unit tests. Use CUDA >= 12.1 for the documented frozen feature extraction and raw-video workflows. The SH-238 LOSO MLP and streaming-head profiling scripts also require CUDA.
 - `ffmpeg` and `ffprobe` on `PATH` (optional; required only for uniform H.264 ShanghaiTech re-encoding)
 
 ## Installation
@@ -35,7 +56,9 @@ pip install -e ".[extraction]"
 
 ## Data Preparation
 
-Download the official weakly supervised VAD benchmarks — [UCF-Crime](https://www.crcv.ucf.edu/projects/real-world/) (1,316 train / 290 test), [XD-Violence](https://roc-ng.github.io/XD-Violence/) (3,953 train / 800 test + optional `vggish-features.zip`), [ShanghaiTech Campus](https://svip-lab.github.io/dataset/campus_dataset.html) (238 train / 196 content-disjoint H.264 test), and external [MSAD](https://huggingface.co/datasets/Liyun1009/MSAD) (480 train / 240 test) — from their official sources. Exact cross-validation, leave-one-scene-out, and MSAD splits are provided in [`splits/`](splits/) (see [`docs/reproduction.md`](docs/reproduction.md) for manifest JSON schema and exact per-dataset `--layers` / `--batch-size` feature-extraction contracts), and uniform H.264 ShanghaiTech re-encoding is provided via [`scripts/data/reencode_shanghaitech.py`](scripts/data/reencode_shanghaitech.py):
+For a fresh refit, obtain [UCF-Crime](https://www.crcv.ucf.edu/projects/real-world/) (1,316 train / 290 test), [XD-Violence](https://roc-ng.github.io/XD-Violence/) (3,953 train / 800 test), [ShanghaiTech Campus](https://svip-lab.github.io/dataset/campus_dataset.html) (238 train / 199 test), and external [MSAD](https://huggingface.co/datasets/Liyun1009/MSAD) (480 train / 240 test). See [the reproduction guide](docs/reproduction.md) for manifest fields, cache metadata, layer order, batch sizes and the [split files](splits/). MSAD calibration rebuilds four folds from training `group` values and ignores the legacy five-fold `fold` field.
+
+Extract both streams for all 199 ShanghaiTech test videos in both original and H.264 formats. SH-196 scoring excludes `06_011`, `08_0058` and `08_0158` after extraction. To encode all 437 training and test videos, run
 
 ```bash
 python scripts/data/reencode_shanghaitech.py \
@@ -53,7 +76,7 @@ data/
 │   ├── benchmark/
 │   │   ├── splits/                  # Training admissions & 5-fold / 13-scene LOSO splits
 │   │   └── results/                 # Generic pure-text prior tensors (Bank D & Bank G)
-│   └── vggish-features.zip          # Optional offline XD-Violence audio features
+│   └── vggish-features.zip          # Required by --phase all and --phase auxiliary
 └── features/frozen/
     ├── qwen/{ucf,xd,sh,sh_reencoded}/{train,test}/<id>.npy
     ├── internvl3/{ucf,xd,sh,sh_reencoded}/{train,test}/<id>.npy
@@ -100,11 +123,13 @@ python scripts/data/download_videomaev2.py
 
 ### Training
 
+The released priors are ready to use. Bank D is used for train-only layer selection and as a gating control. Bank G supplies the main detector's six-primitive prior. To check a fresh extraction, keep `--output-dir` separate from `checkpoints/priors/` and [compare the layer IDs and tensor hashes](docs/reproduction.md#checking-a-fresh-prior-extraction).
+
 ```bash
-# 1. Extract offline generic pure-text priors (Bank D + 6-primitive Bank G)
-python scripts/extract_generic_priors.py qwen --model-path Qwen/Qwen2.5-VL-7B-Instruct
-python scripts/extract_generic_priors.py internvl3 --model-path OpenGVLab/InternVL3-8B
-python scripts/extract_generic_priors.py internvl25 --model-path OpenGVLab/InternVL2_5-8B
+# 1. Optional independent re-extraction of the text priors
+python scripts/extract_generic_priors.py qwen --model-path Qwen/Qwen2.5-VL-7B-Instruct --output-dir outputs/reextracted_priors
+python scripts/extract_generic_priors.py internvl3 --model-path OpenGVLab/InternVL3-8B --output-dir outputs/reextracted_priors
+python scripts/extract_generic_priors.py internvl25 --model-path OpenGVLab/InternVL2_5-8B --output-dir outputs/reextracted_priors
 
 # 2. Extract frozen MLLM hidden states (Early-Stop) & clip-aligned VideoMAEv2 motion features
 python scripts/extract_features.py \
@@ -131,7 +156,8 @@ python scripts/run_ms_asymlasp.py train \
   --bank-g-npy bank_g.npy --layer-id 24 --layer-index 3 --inner-folds 4 \
   --out-ckpt outputs/qwen__ucf_custom.npz
 
-# 4. Refit all 12 benchmark panels, matched controls, and optional XD audio extension
+# 4. After extracting every split and backbone, refit all 12 panels and the XD audio extension.
+# The default phase (all) checks for the VGGish archive before fitting any RGB panel.
 python scripts/data/prepare_benchmark_inputs.py \
   --workspace data/mosem_inputs \
   --features data/features/frozen
@@ -141,21 +167,34 @@ python experiments/benchmark/refit_benchmark.py \
   --audio-zip data/mosem_inputs/vggish-features.zip
 ```
 
+For an [RGB-only refit without VGGish](docs/reproduction.md#rgb-only-refit), run the individual phases through calibration and omit `auxiliary`. The Qwen/UCF training example uses layer 24 at zero-based index 3 in `[3, 10, 17, 24]`. Keep the semantic `.json` and motion `.meta.json` next to their arrays for [layer and source verification](docs/reproduction.md#single-split-training-and-inference). For older motion caches from JPG directories, see [the CPU receipt upgrade](docs/reproduction.md#frame-directories-and-existing-receipts).
+
 ### Evaluation
 
 All commands below run directly on CPU after cloning this repository, with zero external video datasets, feature caches, or separate release downloads required. All 158 archived evaluation receipts, `float64` replay arrays, calibration bundles, and P1 MSAD/dual-stream/streaming records live directly in [`results/`](results/) (override with `MOSEM_ARTIFACTS`). Note that `results/benchmark/replay/` is the canonical corrected replay source matching the sealed `stage4_corrected` checkpoints and predictions (`results/refit/predictions/` matches 10/11 arms bitwise and differs only in `Canon4_AllLayers` by at most `4.64e-5` with identical two-decimal metrics and rankings):
 
 ```bash
-# Run CPU unit and numerical-parity tests (11/11 checks)
+# Run CPU unit and numerical-parity tests
 pytest -v
 
-# Verify released receipts, streaming parity, SH-238 LOSO B4, calibration, loss ablation, P1 MSAD/Dual-HighCap/8-vid streaming receipts & README/manuscript tables (3,821 checks in standalone clone; 8,045 with manuscript/)
+# Verify archived results, calibration, normal test-clip percentiles and README metrics.
+# A standalone checkout runs 3,830 checks. With the English paper, supplement,
+# and Chinese manuscript in the sibling manuscript/ directory it runs 8,149.
+# This includes replaying the supervision and consensus intervals in Table S-III(d,e)
+# and comparing the same recording across the two batch-matched timing runs.
 python scripts/verify/verify_paper_consistency.py
 
 # Replay benchmark metrics, single-MLLM controls, and component attributions (1,000 cluster-bootstrap draws)
 python scripts/verify/replay_benchmark.py --n-boot 1000 --out-json outputs/benchmark_replay.json
 python scripts/verify/replay_single_mllm_controls.py
 python scripts/verify/replay_attribution.py --bootstrap
+
+# Replay the post hoc MSAD sensitivity analyses in Supplementary Section S-V
+python scripts/verify/replay_msad_sensitivity.py
+
+# Replay normal-video false alarms and paired intervals for mean vFAR differences
+python scripts/verify/replay_alert_sensitivity.py
+
 python scripts/run_ms_asymlasp.py replay-sh196 --n-boot 1000
 python scripts/run_ms_asymlasp.py replay-sh196 --n-boot 1000 --cluster scene
 python scripts/run_ms_asymlasp.py replay-sh199 --n-boot 1000
@@ -164,6 +203,8 @@ python scripts/run_ms_asymlasp.py replay-sh199 --n-boot 1000
 *(Note: The manuscript operating points in Supplementary Table S-II and the `Results` table below use separately calibrated four-fold `inner_head_oof` $\tau_{99}$ thresholds for both `Single-MLLM` and `MoSem-VAD` from [`results/symmetric_tau99_calibration.json`](results/symmetric_tau99_calibration.json); by default, `replay_benchmark.py` and `replay_single_mllm_controls.py` verify and report `inner_head_oof` as the primary operating point while retaining archival `in_sample_legacy` fields for historical receipt parity. When `--fit-dir` is passed to `replay_benchmark.py`, operating points are evaluated using the thresholds stored in the supplied refit receipts, which may differ from the manuscript calibration protocol. Full benchmark refitting, LOSO controls, streaming head profiling, and raw-video inference instructions are documented in [`docs/reproduction.md`](docs/reproduction.md).)*
 
 ### Demo
+
+The synthetic semantic input below is a two-dimensional single-layer array. For a multi-layer cache, `infer` uses the checkpoint layer and the semantic JSON layer list. If the list is missing, supply the verified zero-based `--layer-index` explicitly. See [the Qwen/UCF example](docs/reproduction.md#single-split-training-and-inference).
 
 ```bash
 # Pre-extracted feature inference on CPU: offline (M4) and O(R) stateful causal (M5)
@@ -210,11 +251,11 @@ Quantitative results on retrospective locked-layer benchmarks (percentages; lock
 | InternVL2.5-8B | M4 + Audio | 5,002 | — | 86.30 / 95.81 | — | — | — |
 
 Key verified bounds and nuances:
-- **Fixed-hyperparameter external multi-scenario MSAD (`480` train / `240` test, 12 physical test scenarios in mixed videos, 97 mixed, 146,015 frames)**: Refitting all heads on MSAD train with hyperparameters locked verbatim from UCF/XD/SH and train-only $S_{\mathrm{simple}}$ locked layers (`L24/L24/L28`), `M4` attains the **highest ROC-AUC (`92.85% / 95.23% / 94.24%`**, vs. NeurIPS 2024 I3D/VideoSwin context `84.96–86.82% / 72.36–85.67%`) and **AP (`79.92% / 84.22% / 82.84%`) point estimates among all 14 arms** across all three backbones (`vFAR@tau99 = 5.00% / 2.50% / 4.17%`; `BagOnly` trails M4 AP by `0.08–0.19` pp and `Dual_SymMIL` by `0.05–0.29` pp, all six AP CIs spanning zero), beating `Single-MLLM` with wholly positive 240-video 95% CIs on 3/3 backbones for AUC and 2/3 for AP, beating `NoRel` on 3/3 backbones (240-video AUC `+0.45` to `+0.94` pp), and cutting `CRG_InSample` vFAR by `2.8–7.0x` at separately calibrated thresholds alongside lower frame recall (`90.84–96.32% -> 70.17–86.36%`, missing `22/5/8` vs. `3/0/1` of 120 events; at recall-matched post hoc 80% fRec, `M4` avoids `0/1/0` additional false-positive videos out of 120). Protocol timeline: Stage A sealed hyperparameters, layer locks, and SHA-256-hashed continuous test predictions without reading the pre-existing `anomaly_annotation.csv` (test filenames and group identifiers were excluded from detector inference, while training group identifiers were used solely to construct the four inner folds); after initial scoring revealed single-seed inner-OOF thresholds on `Dual-MLP`/`Dual-Conv1D`, only those two neural thresholds were recalibrated strictly from MSAD training-fold 3-seed OOF predictions while keeping all continuous test predictions unchanged. Because official `MSAD_normal_testing_videos` omits physical-scenario labels, full-test CIs use 240-video clusters while clustering the 97 mixed-label videos by the 12 physical scenarios in `anomaly_annotation.csv` yields positive `M4 - S-MLLM` Within-AUC point estimates (`+2.56 / +1.27 / +0.72` pp) with intervals spanning zero (`M4` beats `Motion Only` and `Dual-MLP` with 3/3 wholly positive physical-scenario CIs; `SimpleAvg` slightly edges `M4` on MSAD Within-AUC by `+0.28` to `+1.31` pp).
-- **Matched dual-stream high-capacity `Asym-MIL` neural controls (`12` cells)**: On identical frozen dual-backbone visual features, clipped whitening, `Asym-MIL` data-term form ($\tau=2.0, \eta=0.25$), and $k_9$ smoothing across 3 mini-batch FP32 AdamW seeds (`42, 234, 2026`, without explicit `Bank G` text gating) with matched 3-seed 4-fold inner-OOF $\tau_{99}$, compact full-batch FP64 `M4` (`4.4K–4.9K` params/mode) outperforms `Dual-MLP` (`2.30M–2.57M`/seed) in `11/12` primary metrics (`UCF/MSAD AUC`, `XD/SH-196 AP`; `8/12` wholly positive nominal CIs; `3/3` wholly positive on XD-267) and `12/12` Within-AUC cells, and outperforms residual dilated `Dual-Conv1D` (`0.71M–0.78M`/seed) in `11/12` primary metrics (`7/12` wholly positive; sole reversal on static-camera `Qwen/SH-196`: `78.90%` `Dual-Conv1D` and `74.16%` `Dual-MLP` vs. `73.96%` AP), while roughly halving UCF/XD vFAR@$\tau_{99}$ (with `0.45–3.90` pp lower frame recall vs. `Dual-Conv1D`) and achieving lower recall-matched post hoc `vFAR@80%fRec` in `12/12` cells vs. `Dual-MLP` (`1.33–8.67%` vs. `5.33–31.17%`) and `8/12` wins/ties (`7` wins, `1` tie) vs. `Dual-Conv1D` (`3/3` on UCF and `3/3` on MSAD).
+- **Fixed-hyperparameter external multi-scenario MSAD (`480` train / `240` test, 12 physical test scenarios in mixed videos, 97 mixed, 146,015 container-indexed frames)**: Refitting all heads on MSAD train with hyperparameters locked verbatim from UCF/XD/SH and train-only $S_{\mathrm{simple}}$ locked layers (`L24/L24/L28`), `M4` attains the **highest ROC-AUC (`92.85% / 95.23% / 94.24%`**, vs. NeurIPS 2024 I3D/VideoSwin context `84.96–86.82% / 72.36–85.67%`) and **AP (`79.92% / 84.22% / 82.84%`) point estimates among all 14 arms** across all three backbones (`vFAR@tau99 = 5.00% / 2.50% / 4.17%`; `BagOnly` trails M4 AP by `0.08–0.19` pp and `Dual_SymMIL` by `0.05–0.29` pp, all six AP CIs spanning zero), beating `Single-MLLM` with wholly positive 240-video 95% CIs on 3/3 backbones for AUC and 2/3 for AP, beating `NoRel` on 3/3 backbones (240-video AUC `+0.45` to `+0.94` pp), and reducing vFAR by a factor of `2.8–7.0` relative to `CRG_InSample` when both fusion fitting and threshold calibration switch to OOF predictions, with lower frame recall (`90.84–96.32% -> 70.17–86.36%`, missing `22/5/8` vs. `3/0/1` of 120 events; at post hoc thresholds targeting 80% frame recall, `M4` avoids `0/1/0` additional false-positive videos out of 120). Stage A locked hyperparameters, layer choices and SHA-256 hashes of continuous test predictions before the recorded scoring pass against the pre-existing `anomaly_annotation.csv`. The detector did not use test filenames or group identifiers as inputs. Training group identifiers determined the four inner folds. After initial scoring revealed single-seed inner-OOF thresholds on `Dual-MLP`/`Dual-Conv1D`, only those two neural thresholds were recalibrated strictly from MSAD training-fold 3-seed OOF predictions while keeping all continuous test predictions unchanged. Because official `MSAD_normal_testing_videos` omits physical-scenario labels, full-test CIs use 240-video clusters while clustering the 97 mixed-label videos by the 12 physical scenarios in `anomaly_annotation.csv` yields positive `M4 - S-MLLM` Within-AUC point estimates (`+2.56 / +1.27 / +0.72` pp) with intervals spanning zero (`M4` beats `Motion Only` and `Dual-MLP` with 3/3 wholly positive physical-scenario CIs; `SimpleAvg` slightly edges `M4` on MSAD Within-AUC by `+0.28` to `+1.31` pp).
+- **Matched dual-stream high-capacity `Asym-MIL` neural controls (`12` cells)**: On identical frozen dual-backbone visual features, clipped per-coordinate standardization, `Asym-MIL` data-term form ($\tau=2.0, \eta=0.25$), and $k_9$ smoothing across 3 mini-batch FP32 AdamW seeds (`42, 234, 2026`, without explicit `Bank G` text gating) with matched 3-seed 4-fold inner-OOF $\tau_{99}$, compact full-batch FP64 `M4` (`4.4K–4.9K` params/mode) outperforms `Dual-MLP` (`2.30M–2.57M`/seed) in `11/12` primary metrics (`UCF/MSAD AUC`, `XD/SH-196 AP`; `8/12` wholly positive nominal CIs; `3/3` wholly positive on XD-267) and `12/12` Within-AUC cells, and outperforms residual dilated `Dual-Conv1D` (`0.71M–0.78M`/seed) in `11/12` primary metrics (`7/12` wholly positive; sole reversal on static-camera `Qwen/SH-196`: `78.90%` `Dual-Conv1D` and `74.16%` `Dual-MLP` vs. `73.96%` AP), while roughly halving UCF/XD vFAR@$\tau_{99}$ (with `0.45–3.90` pp lower frame recall vs. `Dual-Conv1D`) and achieving lower post hoc vFAR at a target of 80% frame recall in `12/12` cells vs. `Dual-MLP` (`1.33–8.67%` vs. `5.33–31.17%`) and `8/12` wins/ties (`7` wins, `1` tie) vs. `Dual-Conv1D` (`3/3` on UCF and `3/3` on MSAD).
 - **XD-Violence fixed-feature attribution**: `Asym-MIL` raises AP by `+0.70` to `+3.36` pp and `OOF-CRG` beats `SimpleAvg` by `+0.44` to `+1.47` pp (all 3 nominal 95% cluster-bootstrap CIs > 0 on retrospective full XD-800; omitting two official shared-source test videos with 17 s and 11 s direct training overlap shifts M4 XD AP by `+0.016` to `+0.031` pp without retraining; on the 267 source-disjoint subset, 1/3 and 2/3 backbones remain wholly positive, M4 vFAR rises to `15.22–18.48%` vs. `8.67–11.00%`, and `Qwen/XD` pure `Motion Only` reaches `81.21%` vs. `M4` `81.01%`).
 - **ShanghaiTech H.264 SH-196, bootstrap sensitivity & component reversals**: Excludes exact duplicate `06_011` and label-conflicting pair `08_0058`/`08_0158`. `SimpleAvg`, `NoRel`, `CRG_InSample` (`+1.23` to `+3.78` pp), and `Bag-Only MIL` ($\eta=0$, `+0.27` to `+0.81` pp) yield higher AP point estimates than full `OOF-CRG`/`Asym-MIL` across all three backbones. On the gate factorial, `Bank D` (1+1) outperforms 24-pair `Bank G` on 6/9 Within-AUC cells overall (`3/3` UCF, `2/3` XD, `1/3` SH-196, whereas `Bank G` leads on `2/3` SH-196 backbones), and under `Bank G`, `AsymGate` raises vFAR over `OldGate` in 6/9 cells and ties in 3/9 (under `Bank D`, it lowers vFAR on Qwen/UCF and Qwen/XD; gate-factorial thresholds use in-sample normal training scores). Under a 100,000-draw Monte Carlo sensitivity audit of borderline 1,000-draw Within-AUC intervals, `Sym->Asym` `UCF/IVL3` shifts from `[+0.001, +1.24]` to `[-0.06, +1.23]` pp (leaving 2/9 wholly positive), `M4 - S-MLLM` `UCF/IVL2.5` shifts from `[+0.01, +3.76]` to `[-0.02, +3.75]` pp, and `XD/IVL2.5` shifts from `[-0.02, +1.19]` to `[+0.02, +1.20]` pp.
-- **Stateful streaming head, clip-end availability delays, controlled 8-video replay, and replicate padding**: The $O(R)$ stateful head reproduces causal batch scores within `1.6653e-15` in FP64 across all 290 UCF test videos (`46,460` clips; `<= 7.78e-16` on the first five MSAD test videos per backbone), using `1.69 MiB` incremental peak GPU head memory at `T=2,000` (`1/209` of banded batch and `1/273` of dense batch) on a cloud `RTX 4080 SUPER` (`32,760 MiB` inventory / `32,231 MiB` PyTorch runtime). Evaluating frame-level contiguous ground-truth events at **clip-end online availability** (firing only after observing the final frame of the first overlapping alerted clip, before compute latency) gives mean (median) pre-compute clip-end detection delays over detected events of `36.9–51.7 (15.5–16.0)` frames on UCF, `19.2–25.9 (16.0–17.5)` on XD, and `35.0–45.7 (19.0–32.0)` on SH-196 (adding `13.9–18.8` frames on average for clip completion atop backfilled clip-start offsets of `23.0–37.5`, `4.7–10.3`, and `19.3–26.9` frames; over SH-196's 74 frame-level events, recall is `79.73–85.14%` under clip overlap and `66.22–71.62%` requiring pre-offset clip completion). Across 8 deterministically selected H.264 SH-196 recordings spanning 8 cameras (`140` warm clips/config, stored-file processing without live queuing; continuity anchor `01_0015`, 5 abnormal videos triggering across all 3 backbones on cached features, and 2 normal videos with zero cached alerts across all 3 backbones; min threshold margin `0.091–0.251` vs. `0.004–0.030` across full SH-196), native `b=1` warm medians are `378.7 / 422.3 / 376.3 ms/clip` (Qwen / InternVL3 / InternVL2.5; `16.0 / 14.2 / 11.6 GiB` VRAM) with `24/24 (100%)` video-level binary cache alert agreement, and shape-matched `InternVL3 b=2` runs at `803.5 ms/clip` (all below the `960 ms` 25 fps clip duration), while shape-matched `InternVL2.5 b=4` runs at `1,324.8 ms/clip` (`<= 3.89e-16` parity across 8/8 videos; `b=2/4` replicates the current clip along the batch axis to match offline BF16 semantic kernel shapes rather than batching distinct future clips), with `40/40 (100%)` video-level binary cache alert agreement across all five tested configurations (including the Cam 01 IVL3 joint miss; `25/28` exact first-alert clip matches among jointly alerted pairs). Replacing zero-padded $k_5^{\mathrm{cau}}$ with left-replicate padding lifts clip-$t=0$ abnormal recall from `0.0% -> 100.0%` on UCF (`1/1` qualifying clip/backbone) and `64.9–83.8% -> 79.3–92.8%` on XD (`n=111`) without increasing overall vFAR across 9/9 cells (`1–3/150` UCF normal videos trigger on clip 0; `-0.01` to `-0.80` pp Within-AUC trade-off).
+- **Stateful streaming head, clip-end availability delays, controlled 8-video replay, and replicate padding**: On InternVL3/UCF, the maximum absolute probability difference between the $O(R)$ stateful head and causal batch scoring in FP64 was approximately `1.6653e-15` across all 290 test videos (`46,460` clips). The first five MSAD test videos per backbone yielded differences of at most `7.78e-16`. At `T=2,000` the stateful head used `1.69 MiB` of incremental peak GPU memory (`1/209` of banded batch and `1/273` of dense batch). The cloud device identified itself as an `RTX 4080 SUPER`. The archived inventory reported `32,760 MiB`, and PyTorch reported approximately `32,231 MiB` in the head benchmark. The separate raw-video benchmark recorded peak allocations, with Qwen reaching `16,416.4 MiB`. Compatibility with a retail 16-GB card remains unverified. Evaluating frame-level contiguous ground-truth events at **clip-end online availability** (firing only after observing the final frame of the first overlapping alerted clip, before compute latency) gives mean (median) pre-compute clip-end detection delays over detected events of `36.9–51.7 (15.5–16.0)` frames on UCF, `19.2–25.9 (16.0–17.5)` on XD, and `35.0–45.7 (19.0–32.0)` on SH-196 (adding `13.9–18.8` frames on average for clip completion atop backfilled clip-start offsets of `23.0–37.5`, `4.7–10.3`, and `19.3–26.9` frames; over SH-196's 74 frame-level events, recall is `79.73–85.14%` under clip overlap and `66.22–71.62%` requiring the alerted clip to finish during the event). Merging consecutive clips with anomalous frames yields 46 runs on SH-196. Of the 74 frame-level events, 14 contain no clip end under the non-overlapping 24-frame partition, even when the last valid frame of a partial clip counts as its end. Requiring completion during the event therefore caps recall at `60/74 ≈ 81.08%` before processing time. Across 8 deterministically selected H.264 SH-196 recordings spanning 8 cameras (`140` warm clips/config, stored-file processing without live queuing; continuity anchor `01_0015`, 5 abnormal videos triggering across all 3 backbones on cached features, and 2 normal videos with zero cached alerts across all 3 backbones; min threshold margin `0.091–0.251` vs. `0.004–0.030` across full SH-196), native `b=1` warm medians are `378.7 / 422.3 / 376.3 ms/clip` (Qwen / InternVL3 / InternVL2.5; `16.03 / 14.24 / 11.57 GiB` VRAM) with `24/24 (100%)` video-level binary cache alert agreement, and shape-matched `InternVL3 b=2` runs at `803.5 ms/clip` (all below the `960 ms` 25 fps clip duration), while shape-matched `InternVL2.5 b=4` runs at `1,324.8 ms/clip` (`<= 3.89e-16` parity across 8/8 videos; `b=2/4` replicates the current clip along the batch axis to match offline BF16 semantic kernel shapes rather than batching distinct future clips), with `40/40 (100%)` video-level binary cache alert agreement across all five tested configurations (including the Cam 01 IVL3 joint miss; `25/28` exact first-alert clip matches among jointly alerted pairs). Zero padding caps the first smoothed score at about `0.57035`. The three UCF thresholds and the Qwen threshold on SH-196 exceed this cap. Replacing zero-padded $k_5^{\mathrm{cau}}$ with left-replicate padding lifts clip-$t=0$ abnormal recall from `0.0% -> 100.0%` on UCF (`1/1` qualifying clip/backbone) and `64.9–83.8% -> 79.3–92.8%` on XD (`n=111`) without increasing overall vFAR across 9/9 cells (`1–3/150` UCF normal videos trigger on clip 0; `-0.01` to `-0.80` pp Within-AUC trade-off).
 - **Extended P1 verification scripts**: Portable standalone P1 scripts (`scripts/p1/`, configured via `scripts/p1/_paths.py` and environment variables documented in [`docs/reproduction.md`](docs/reproduction.md)) reproduce MSAD VideoMAEv2 extraction, Stage A/B MSAD evaluation, matched `Dual-MLP`/`Dual-Conv1D` training, causal replicate-padding ablation, and 8-video raw H.264 streaming benchmarks (archived receipts, MSAD checkpoints, and `.npz` predictions bundled directly under `results/p1_experiments_20261207/`).
 
 ## Citation

@@ -23,30 +23,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from mosem_vad.backbones import FrozenMLLMExtractor, decode_video_segments
 from mosem_vad.config import BACKBONE_REGISTRY, DEFAULT_NEUTRAL_PROMPT
+from mosem_vad.media import media_sha256, sha256_file as file_sha256
 
 
 def safe_fname(vid_id: str) -> str:
     h = hashlib.sha1(vid_id.encode("utf-8")).hexdigest()[:12]
     clean = "".join(ch if (ch.isalnum() or ch in "._-") else "_" for ch in vid_id)[:80]
     return f"{h}__{clean}"
-
-
-def file_sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def media_sha256(path: Path) -> str:
-    if path.is_file():
-        return file_sha256(path)
-    digest = hashlib.sha256()
-    for frame in sorted(path.iterdir()):
-        if frame.is_file() and frame.suffix.lower() in (".jpg", ".jpeg", ".png"):
-            digest.update(frame.name.encode("utf-8") + b"\0" + bytes.fromhex(file_sha256(frame)))
-    return digest.hexdigest()
 
 
 def model_identity(extractor) -> str:
