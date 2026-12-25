@@ -1,0 +1,1353 @@
+{
+  "categories": [
+    [
+      "B1",
+      "Fighting"
+    ],
+    [
+      "B2",
+      "Shooting"
+    ],
+    [
+      "B4",
+      "Riot"
+    ],
+    [
+      "B5",
+      "Abuse"
+    ],
+    [
+      "B6",
+      "Car Accident"
+    ],
+    [
+      "G",
+      "Explosion"
+    ]
+  ],
+  "arms": [
+    "A_mot",
+    "B_ungated",
+    "B_gated",
+    "G_ungated",
+    "G_gated",
+    "P_gated",
+    "P_ungated"
+  ],
+  "backbones": {
+    "qwen": {
+      "aggregate": {
+        "A_mot": {
+          "ap": 81.18077773855931,
+          "within_auc": 83.54538514798365,
+          "rec_1pct": 30.736693886952835,
+          "thr_1pct": 0.9831376284736352
+        },
+        "B_ungated": {
+          "ap": 81.43844364992823,
+          "within_auc": 85.7901141670871,
+          "rec_1pct": 27.499173646068453,
+          "thr_1pct": 0.9959755388874825
+        },
+        "B_gated": {
+          "ap": 78.50417362229065,
+          "within_auc": 85.63277844455986,
+          "rec_1pct": 20.78896723906049,
+          "thr_1pct": 0.9978955646545506
+        },
+        "G_ungated": {
+          "ap": 82.86984189251339,
+          "within_auc": 85.74069213186382,
+          "rec_1pct": 31.9474888728721,
+          "thr_1pct": 0.9969472217845134
+        },
+        "G_gated": {
+          "ap": 81.007569898043,
+          "within_auc": 85.65302340768862,
+          "rec_1pct": 27.247345464813012,
+          "thr_1pct": 0.9981564404846872
+        },
+        "P_gated": {
+          "ap": 80.34490111855042,
+          "within_auc": 85.5128309131327,
+          "rec_1pct": 24.739933571603718,
+          "thr_1pct": 0.9983642590020184
+        },
+        "P_ungated": {
+          "ap": 82.62055859892033,
+          "within_auc": 85.63475069626347,
+          "rec_1pct": 30.34900914690781,
+          "thr_1pct": 0.9969829855815608
+        }
+      },
+      "categories": {
+        "B1": {
+          "name": "Fighting",
+          "n_videos_any": 126,
+          "n_videos_primary": 120,
+          "n_sources_any": 85,
+          "n_pos_frames_any": 131055,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 90.4228613798428,
+              "within_auc_primary": 90.42224848621233,
+              "ap_any": 83.30044152421323,
+              "ap_primary": 84.07448775774802,
+              "rec1_global_cut": 30.524588913051772,
+              "mixed_fp1_global_cut": 1.530565364067156
+            },
+            "B_ungated": {
+              "within_auc_any": 91.92382886637456,
+              "within_auc_primary": 92.01678013344514,
+              "ap_any": 88.50607784079926,
+              "ap_primary": 89.57224871000304,
+              "rec1_global_cut": 25.112357407195454,
+              "mixed_fp1_global_cut": 0.8460114726769142
+            },
+            "B_gated": {
+              "within_auc_any": 91.92008415233377,
+              "within_auc_primary": 92.0074839260672,
+              "ap_any": 88.07048861232055,
+              "ap_primary": 89.0907036241233,
+              "rec1_global_cut": 17.15310365876922,
+              "mixed_fp1_global_cut": 0.46205746839763195
+            },
+            "G_ungated": {
+              "within_auc_any": 91.9123745256589,
+              "within_auc_primary": 91.9973141012296,
+              "ap_any": 88.60441753942371,
+              "ap_primary": 89.67381569991758,
+              "rec1_global_cut": 31.42650032429133,
+              "mixed_fp1_global_cut": 1.1485803546816136
+            },
+            "G_gated": {
+              "within_auc_any": 91.9591572476143,
+              "within_auc_primary": 92.07000989038927,
+              "ap_any": 88.36048762570185,
+              "ap_primary": 89.40520333757618,
+              "rec1_global_cut": 25.930334592346725,
+              "mixed_fp1_global_cut": 0.8827660440267259
+            },
+            "P_gated": {
+              "within_auc_any": 91.7722947183688,
+              "within_auc_primary": 91.84649488876026,
+              "ap_any": 88.41750563001341,
+              "ap_primary": 89.5946228781285,
+              "rec1_global_cut": 23.111670672618366,
+              "mixed_fp1_global_cut": 0.8026935850146362
+            },
+            "P_ungated": {
+              "within_auc_any": 91.76239154549765,
+              "within_auc_primary": 91.83966748863742,
+              "ap_any": 88.67241219838921,
+              "ap_primary": 89.88672673208588,
+              "rec1_global_cut": 30.184273778184732,
+              "mixed_fp1_global_cut": 1.1932109056063849
+            }
+          }
+        },
+        "B2": {
+          "name": "Shooting",
+          "n_videos_any": 104,
+          "n_videos_primary": 84,
+          "n_sources_any": 51,
+          "n_pos_frames_any": 51739,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 87.22374589648342,
+              "within_auc_primary": 88.19855760523515,
+              "ap_any": 71.36775114863826,
+              "ap_primary": 69.4685434405158,
+              "rec1_global_cut": 45.114903651017606,
+              "mixed_fp1_global_cut": 5.832347575034585
+            },
+            "B_ungated": {
+              "within_auc_any": 88.32115285741526,
+              "within_auc_primary": 89.5368620916307,
+              "ap_any": 74.72192103418648,
+              "ap_primary": 73.02674250434774,
+              "rec1_global_cut": 39.527242505653376,
+              "mixed_fp1_global_cut": 3.894580668444373
+            },
+            "B_gated": {
+              "within_auc_any": 88.21348699158013,
+              "within_auc_primary": 89.42197935611684,
+              "ap_any": 74.20077948937916,
+              "ap_primary": 72.60832358381302,
+              "rec1_global_cut": 28.02334795802006,
+              "mixed_fp1_global_cut": 2.1382601198949414
+            },
+            "G_ungated": {
+              "within_auc_any": 88.37530101239506,
+              "within_auc_primary": 89.59887491127944,
+              "ap_any": 74.77579800156808,
+              "ap_primary": 72.78331374720835,
+              "rec1_global_cut": 44.10599354452154,
+              "mixed_fp1_global_cut": 4.815846983579606
+            },
+            "G_gated": {
+              "within_auc_any": 88.2361561368287,
+              "within_auc_primary": 89.45770473619969,
+              "ap_any": 74.37810033367509,
+              "ap_primary": 72.44309582688642,
+              "rec1_global_cut": 38.16076847252556,
+              "mixed_fp1_global_cut": 3.7371934960001605
+            },
+            "P_gated": {
+              "within_auc_any": 88.28695755843188,
+              "within_auc_primary": 89.36118321039946,
+              "ap_any": 74.24465441190036,
+              "ap_primary": 72.60362812897706,
+              "rec1_global_cut": 36.382612729275785,
+              "mixed_fp1_global_cut": 3.336207069390701
+            },
+            "P_ungated": {
+              "within_auc_any": 88.37534239565194,
+              "within_auc_primary": 89.46210448462234,
+              "ap_any": 74.62675803702153,
+              "ap_primary": 72.87854250977279,
+              "rec1_global_cut": 43.96683352983243,
+              "mixed_fp1_global_cut": 4.960202097159011
+            }
+          }
+        },
+        "B4": {
+          "name": "Riot",
+          "n_videos_any": 101,
+          "n_videos_primary": 101,
+          "n_sources_any": 94,
+          "n_pos_frames_any": 272496,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 86.27876528483873,
+              "within_auc_primary": 86.27876528483873,
+              "ap_any": 92.28336139652214,
+              "ap_primary": 92.28336139652214,
+              "rec1_global_cut": 31.947257941400974,
+              "mixed_fp1_global_cut": 0.775528353211969
+            },
+            "B_ungated": {
+              "within_auc_any": 89.71264319617721,
+              "within_auc_primary": 89.71264319617721,
+              "ap_any": 96.82764095712322,
+              "ap_primary": 96.82764095712322,
+              "rec1_global_cut": 24.497974282191297,
+              "mixed_fp1_global_cut": 0.17263025737602009
+            },
+            "B_gated": {
+              "within_auc_any": 89.60006287341434,
+              "within_auc_primary": 89.60006287341434,
+              "ap_any": 96.69642725826778,
+              "ap_primary": 96.69642725826778,
+              "rec1_global_cut": 16.46556279725207,
+              "mixed_fp1_global_cut": 0.047080979284369114
+            },
+            "G_ungated": {
+              "within_auc_any": 89.47494350977436,
+              "within_auc_primary": 89.47494350977436,
+              "ap_any": 96.57269750947725,
+              "ap_primary": 96.57269750947725,
+              "rec1_global_cut": 29.52043332746169,
+              "mixed_fp1_global_cut": 0.2589453860640301
+            },
+            "G_gated": {
+              "within_auc_any": 89.35741560083407,
+              "within_auc_primary": 89.35741560083407,
+              "ap_any": 96.44406401616176,
+              "ap_primary": 96.44406401616176,
+              "rec1_global_cut": 23.513005695496446,
+              "mixed_fp1_global_cut": 0.16739903745553464
+            },
+            "P_gated": {
+              "within_auc_any": 89.68855844922113,
+              "within_auc_primary": 89.68855844922113,
+              "ap_any": 96.67552401504469,
+              "ap_primary": 96.67552401504469,
+              "rec1_global_cut": 20.614614526451764,
+              "mixed_fp1_global_cut": 0.17001464741577735
+            },
+            "P_ungated": {
+              "within_auc_any": 89.88388559086651,
+              "within_auc_primary": 89.88388559086651,
+              "ap_any": 96.83788612293215,
+              "ap_primary": 96.83788612293215,
+              "rec1_global_cut": 27.212876519288358,
+              "mixed_fp1_global_cut": 0.2589453860640301
+            }
+          }
+        },
+        "B5": {
+          "name": "Abuse",
+          "n_videos_any": 11,
+          "n_videos_primary": 8,
+          "n_sources_any": 10,
+          "n_pos_frames_any": 4799,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 78.51436528745393,
+              "within_auc_primary": 82.29283945293821,
+              "ap_any": 29.58086456106157,
+              "ap_primary": 14.91969921298663,
+              "rec1_global_cut": 16.29506147113982,
+              "mixed_fp1_global_cut": 0.0625
+            },
+            "B_ungated": {
+              "within_auc_any": 88.62120090295518,
+              "within_auc_primary": 93.73315629819943,
+              "ap_any": 50.255272136680354,
+              "ap_primary": 41.93287730305868,
+              "rec1_global_cut": 15.669931235674099,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "B_gated": {
+              "within_auc_any": 88.48432040809953,
+              "within_auc_primary": 93.62248699958116,
+              "ap_any": 49.639502854873776,
+              "ap_primary": 41.2609902470923,
+              "rec1_global_cut": 12.002500520941863,
+              "mixed_fp1_global_cut": 0.0
+            },
+            "G_ungated": {
+              "within_auc_any": 88.23082365940446,
+              "within_auc_primary": 93.39572718774585,
+              "ap_any": 48.960395711577384,
+              "ap_primary": 40.32930700374422,
+              "rec1_global_cut": 18.170452177536987,
+              "mixed_fp1_global_cut": 0.25
+            },
+            "G_gated": {
+              "within_auc_any": 88.21679807305826,
+              "within_auc_primary": 93.37161752782694,
+              "ap_any": 48.50431038683433,
+              "ap_primary": 39.82883812850211,
+              "rec1_global_cut": 16.003334027922484,
+              "mixed_fp1_global_cut": 0.0
+            },
+            "P_gated": {
+              "within_auc_any": 88.04412548993427,
+              "within_auc_primary": 93.41396615151211,
+              "ap_any": 50.16825554454674,
+              "ap_primary": 41.33398101502356,
+              "rec1_global_cut": 15.503229839549906,
+              "mixed_fp1_global_cut": 0.0
+            },
+            "P_ungated": {
+              "within_auc_any": 88.16950231259982,
+              "within_auc_primary": 93.56770702724995,
+              "ap_any": 50.96046569312701,
+              "ap_primary": 42.38838173891583,
+              "rec1_global_cut": 18.170452177536987,
+              "mixed_fp1_global_cut": 0.25
+            }
+          }
+        },
+        "B6": {
+          "name": "Car Accident",
+          "n_videos_any": 106,
+          "n_videos_primary": 96,
+          "n_sources_any": 62,
+          "n_pos_frames_any": 66217,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 67.48276822158857,
+              "within_auc_primary": 66.24014062415309,
+              "ap_any": 50.54909431661711,
+              "ap_primary": 47.18132771749728,
+              "rec1_global_cut": 15.54585680414395,
+              "mixed_fp1_global_cut": 3.141528868103112
+            },
+            "B_ungated": {
+              "within_auc_any": 71.13731697898776,
+              "within_auc_primary": 69.76136622075235,
+              "ap_any": 56.50621539766878,
+              "ap_primary": 54.15732801779218,
+              "rec1_global_cut": 27.273962879623056,
+              "mixed_fp1_global_cut": 5.286453983631201
+            },
+            "B_gated": {
+              "within_auc_any": 70.82832992326527,
+              "within_auc_primary": 69.47497821961075,
+              "ap_any": 54.57090202918701,
+              "ap_primary": 52.98818814474051,
+              "rec1_global_cut": 30.116133319238262,
+              "mixed_fp1_global_cut": 7.450865764712432
+            },
+            "G_ungated": {
+              "within_auc_any": 70.87575633388994,
+              "within_auc_primary": 69.51261104663286,
+              "ap_any": 57.48465741026856,
+              "ap_primary": 54.949108671720424,
+              "rec1_global_cut": 26.675929142063218,
+              "mixed_fp1_global_cut": 4.209119759478871
+            },
+            "G_gated": {
+              "within_auc_any": 70.94358307172138,
+              "within_auc_primary": 69.58532964073744,
+              "ap_any": 56.32707471225067,
+              "ap_primary": 54.24647109331598,
+              "rec1_global_cut": 29.945482277964874,
+              "mixed_fp1_global_cut": 5.8425199042369576
+            },
+            "P_gated": {
+              "within_auc_any": 70.62251151096542,
+              "within_auc_primary": 69.23072254524317,
+              "ap_any": 55.863763888285135,
+              "ap_primary": 53.846405660951156,
+              "rec1_global_cut": 29.1450835888065,
+              "mixed_fp1_global_cut": 6.127860364122265
+            },
+            "P_ungated": {
+              "within_auc_any": 70.69165802110362,
+              "within_auc_primary": 69.2784683601701,
+              "ap_any": 57.32567175095586,
+              "ap_primary": 54.696236540237905,
+              "rec1_global_cut": 26.639684673120197,
+              "mixed_fp1_global_cut": 4.359445465174545
+            }
+          }
+        },
+        "G": {
+          "name": "Explosion",
+          "n_videos_any": 103,
+          "n_videos_primary": 91,
+          "n_sources_any": 89,
+          "n_pos_frames_any": 54090,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 85.32277478365302,
+              "within_auc_primary": 85.51420228017228,
+              "ap_any": 65.74147295608257,
+              "ap_primary": 66.11405385264085,
+              "rec1_global_cut": 42.40709927897948,
+              "mixed_fp1_global_cut": 8.379301993918682
+            },
+            "B_ungated": {
+              "within_auc_any": 86.09433968480909,
+              "within_auc_primary": 85.97817232353219,
+              "ap_any": 72.54333973418544,
+              "ap_primary": 73.38195640495762,
+              "rec1_global_cut": 49.938990571270104,
+              "mixed_fp1_global_cut": 7.20071038398407
+            },
+            "B_gated": {
+              "within_auc_any": 85.80200262077362,
+              "within_auc_primary": 85.66879923015301,
+              "ap_any": 72.79459956895113,
+              "ap_primary": 74.1113935844106,
+              "rec1_global_cut": 41.501201700868926,
+              "mixed_fp1_global_cut": 5.46062840280207
+            },
+            "G_ungated": {
+              "within_auc_any": 86.28471314326411,
+              "within_auc_primary": 86.23095723924126,
+              "ap_any": 73.2882035636114,
+              "ap_primary": 74.2111917864279,
+              "rec1_global_cut": 53.51266407838787,
+              "mixed_fp1_global_cut": 7.7272197257128505
+            },
+            "G_gated": {
+              "within_auc_any": 85.94155902765482,
+              "within_auc_primary": 85.83955777735362,
+              "ap_any": 73.50785263148029,
+              "ap_primary": 74.78233364294185,
+              "rec1_global_cut": 47.84803105934554,
+              "mixed_fp1_global_cut": 6.579124397922665
+            },
+            "P_gated": {
+              "within_auc_any": 85.61654324314557,
+              "within_auc_primary": 85.45594706939326,
+              "ap_any": 73.23922407875123,
+              "ap_primary": 74.0269882821111,
+              "rec1_global_cut": 46.356073211314474,
+              "mixed_fp1_global_cut": 6.334257191292415
+            },
+            "P_ungated": {
+              "within_auc_any": 85.87823840533945,
+              "within_auc_primary": 85.7610044979684,
+              "ap_any": 72.61692402489336,
+              "ap_primary": 72.79428560302775,
+              "rec1_global_cut": 52.88223331484563,
+              "mixed_fp1_global_cut": 7.47338302433424
+            }
+          }
+        }
+      }
+    },
+    "internvl3": {
+      "aggregate": {
+        "A_mot": {
+          "ap": 81.18077773855931,
+          "within_auc": 83.54538514798365,
+          "rec_1pct": 30.736693886952835,
+          "thr_1pct": 0.9831376284736352
+        },
+        "B_ungated": {
+          "ap": 86.90363540338426,
+          "within_auc": 87.60213958128259,
+          "rec_1pct": 41.16368581003262,
+          "thr_1pct": 0.9944925204919098
+        },
+        "B_gated": {
+          "ap": 87.29712984195459,
+          "within_auc": 87.62439811453505,
+          "rec_1pct": 41.861778408542065,
+          "thr_1pct": 0.9964341186431197
+        },
+        "G_ungated": {
+          "ap": 87.12379869717269,
+          "within_auc": 87.47434665954441,
+          "rec_1pct": 42.19577800729672,
+          "thr_1pct": 0.9963774794574851
+        },
+        "G_gated": {
+          "ap": 87.52199088037983,
+          "within_auc": 87.64118440442856,
+          "rec_1pct": 42.3442673928712,
+          "thr_1pct": 0.9976406221300902
+        },
+        "P_gated": {
+          "ap": 87.99899539396282,
+          "within_auc": 87.65627145714593,
+          "rec_1pct": 44.44792541294834,
+          "thr_1pct": 0.9975997731027599
+        },
+        "P_ungated": {
+          "ap": 87.53222940021448,
+          "within_auc": 87.60464299542068,
+          "rec_1pct": 43.55035929177339,
+          "thr_1pct": 0.996167960742763
+        }
+      },
+      "categories": {
+        "B1": {
+          "name": "Fighting",
+          "n_videos_any": 126,
+          "n_videos_primary": 120,
+          "n_sources_any": 85,
+          "n_pos_frames_any": 131055,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 90.4228613798428,
+              "within_auc_primary": 90.42224848621233,
+              "ap_any": 83.30044152421323,
+              "ap_primary": 84.07448775774802,
+              "rec1_global_cut": 30.524588913051772,
+              "mixed_fp1_global_cut": 1.530565364067156
+            },
+            "B_ungated": {
+              "within_auc_any": 93.59424207745336,
+              "within_auc_primary": 93.82113032037134,
+              "ap_any": 90.60566571736652,
+              "ap_primary": 91.69943681756051,
+              "rec1_global_cut": 42.25020029758498,
+              "mixed_fp1_global_cut": 1.447211246898833
+            },
+            "B_gated": {
+              "within_auc_any": 93.35627098487957,
+              "within_auc_primary": 93.5703486566206,
+              "ap_any": 90.14956750982522,
+              "ap_primary": 91.26693286300377,
+              "rec1_global_cut": 36.132921292587085,
+              "mixed_fp1_global_cut": 1.2745960278809676
+            },
+            "G_ungated": {
+              "within_auc_any": 93.56182280382892,
+              "within_auc_primary": 93.75450619785532,
+              "ap_any": 90.59837513850414,
+              "ap_primary": 91.75678913956786,
+              "rec1_global_cut": 45.145168059211784,
+              "mixed_fp1_global_cut": 1.808193644084483
+            },
+            "G_gated": {
+              "within_auc_any": 93.43712501802845,
+              "within_auc_primary": 93.61939047796525,
+              "ap_any": 90.33460798998026,
+              "ap_primary": 91.53690641760663,
+              "rec1_global_cut": 39.76727328220976,
+              "mixed_fp1_global_cut": 1.5351596854858822
+            },
+            "P_gated": {
+              "within_auc_any": 93.39371000131422,
+              "within_auc_primary": 93.5638982188041,
+              "ap_any": 90.30489077488453,
+              "ap_primary": 91.54605701233851,
+              "rec1_global_cut": 42.894967761626795,
+              "mixed_fp1_global_cut": 1.9322403223900972
+            },
+            "P_ungated": {
+              "within_auc_any": 93.66468237522184,
+              "within_auc_primary": 93.82723204705768,
+              "ap_any": 90.56151243772989,
+              "ap_primary": 91.77600598248699,
+              "rec1_global_cut": 47.38773797260692,
+              "mixed_fp1_global_cut": 2.1002612199892363
+            }
+          }
+        },
+        "B2": {
+          "name": "Shooting",
+          "n_videos_any": 104,
+          "n_videos_primary": 84,
+          "n_sources_any": 51,
+          "n_pos_frames_any": 51739,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 87.22374589648342,
+              "within_auc_primary": 88.19855760523515,
+              "ap_any": 71.36775114863826,
+              "ap_primary": 69.4685434405158,
+              "rec1_global_cut": 45.114903651017606,
+              "mixed_fp1_global_cut": 5.832347575034585
+            },
+            "B_ungated": {
+              "within_auc_any": 89.02527745420436,
+              "within_auc_primary": 89.84881811103531,
+              "ap_any": 76.1595496165295,
+              "ap_primary": 73.86040826081108,
+              "rec1_global_cut": 48.22474342372292,
+              "mixed_fp1_global_cut": 5.302043025843576
+            },
+            "B_gated": {
+              "within_auc_any": 88.93666965192145,
+              "within_auc_primary": 89.80339735484998,
+              "ap_any": 76.08200538589207,
+              "ap_primary": 73.6460492480242,
+              "rec1_global_cut": 43.481706256402326,
+              "mixed_fp1_global_cut": 4.201335284800609
+            },
+            "G_ungated": {
+              "within_auc_any": 88.9998838424816,
+              "within_auc_primary": 90.03792228228525,
+              "ap_any": 76.34887603683798,
+              "ap_primary": 74.08517035077111,
+              "rec1_global_cut": 49.780629699066466,
+              "mixed_fp1_global_cut": 6.419792690017443
+            },
+            "G_gated": {
+              "within_auc_any": 88.99817865718812,
+              "within_auc_primary": 90.01711685763917,
+              "ap_any": 76.3683328258648,
+              "ap_primary": 74.00418809595648,
+              "rec1_global_cut": 46.83700883279538,
+              "mixed_fp1_global_cut": 5.27597890811396
+            },
+            "P_gated": {
+              "within_auc_any": 88.72894822819188,
+              "within_auc_primary": 89.56480243781773,
+              "ap_any": 75.96452830274927,
+              "ap_primary": 73.33171612450798,
+              "rec1_global_cut": 48.78718181642475,
+              "mixed_fp1_global_cut": 6.020811195541031
+            },
+            "P_ungated": {
+              "within_auc_any": 88.84155139372758,
+              "within_auc_primary": 89.6550425373812,
+              "ap_any": 75.95540911299342,
+              "ap_primary": 73.43142592454367,
+              "rec1_global_cut": 53.15912561124104,
+              "mixed_fp1_global_cut": 7.289933235759969
+            }
+          }
+        },
+        "B4": {
+          "name": "Riot",
+          "n_videos_any": 101,
+          "n_videos_primary": 101,
+          "n_sources_any": 94,
+          "n_pos_frames_any": 272496,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 86.27876528483873,
+              "within_auc_primary": 86.27876528483873,
+              "ap_any": 92.28336139652214,
+              "ap_primary": 92.28336139652214,
+              "rec1_global_cut": 31.947257941400974,
+              "mixed_fp1_global_cut": 0.775528353211969
+            },
+            "B_ungated": {
+              "within_auc_any": 91.87665221401585,
+              "within_auc_primary": 91.87665221401585,
+              "ap_any": 97.64865323331952,
+              "ap_primary": 97.64865323331952,
+              "rec1_global_cut": 42.92796958487464,
+              "mixed_fp1_global_cut": 0.689213224523959
+            },
+            "B_gated": {
+              "within_auc_any": 92.21674897054238,
+              "within_auc_primary": 92.21674897054238,
+              "ap_any": 97.68752943872555,
+              "ap_primary": 97.68752943872555,
+              "rec1_global_cut": 46.94454230520815,
+              "mixed_fp1_global_cut": 0.6565181000209249
+            },
+            "G_ungated": {
+              "within_auc_any": 91.41494826887343,
+              "within_auc_primary": 91.41494826887343,
+              "ap_any": 97.48133598054277,
+              "ap_primary": 97.48133598054277,
+              "rec1_global_cut": 43.3712788444601,
+              "mixed_fp1_global_cut": 0.7415254237288136
+            },
+            "G_gated": {
+              "within_auc_any": 91.87614015458799,
+              "within_auc_primary": 91.87614015458799,
+              "ap_any": 97.56034942425637,
+              "ap_primary": 97.56034942425637,
+              "rec1_global_cut": 46.02269391110328,
+              "mixed_fp1_global_cut": 0.7402176187486922
+            },
+            "P_gated": {
+              "within_auc_any": 92.2552652286758,
+              "within_auc_primary": 92.2552652286758,
+              "ap_any": 97.76519228885633,
+              "ap_primary": 97.76519228885633,
+              "rec1_global_cut": 48.96145264517644,
+              "mixed_fp1_global_cut": 0.9076166562042268
+            },
+            "P_ungated": {
+              "within_auc_any": 92.0182477901695,
+              "within_auc_primary": 92.0182477901695,
+              "ap_any": 97.70179342653687,
+              "ap_primary": 97.70179342653687,
+              "rec1_global_cut": 45.53681521930597,
+              "mixed_fp1_global_cut": 0.9337727558066541
+            }
+          }
+        },
+        "B5": {
+          "name": "Abuse",
+          "n_videos_any": 11,
+          "n_videos_primary": 8,
+          "n_sources_any": 10,
+          "n_pos_frames_any": 4799,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 78.51436528745393,
+              "within_auc_primary": 82.29283945293821,
+              "ap_any": 29.58086456106157,
+              "ap_primary": 14.91969921298663,
+              "rec1_global_cut": 16.29506147113982,
+              "mixed_fp1_global_cut": 0.0625
+            },
+            "B_ungated": {
+              "within_auc_any": 91.1464935836513,
+              "within_auc_primary": 94.96634988732254,
+              "ap_any": 69.2077280657785,
+              "ap_primary": 64.22231251936941,
+              "rec1_global_cut": 17.67034798916441,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "B_gated": {
+              "within_auc_any": 88.87932779773706,
+              "within_auc_primary": 92.25057632533304,
+              "ap_any": 70.64806421736066,
+              "ap_primary": 65.21416572314781,
+              "rec1_global_cut": 17.67034798916441,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "G_ungated": {
+              "within_auc_any": 90.84467943581348,
+              "within_auc_primary": 94.75810273760408,
+              "ap_any": 66.45230746243985,
+              "ap_primary": 61.023605791914314,
+              "rec1_global_cut": 17.17024380079183,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "G_gated": {
+              "within_auc_any": 88.8713550585704,
+              "within_auc_primary": 92.17005023867023,
+              "ap_any": 68.13970730578471,
+              "ap_primary": 62.71297289113903,
+              "rec1_global_cut": 18.670556365909565,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "P_gated": {
+              "within_auc_any": 90.82268365978554,
+              "within_auc_primary": 95.25259008047246,
+              "ap_any": 72.03416330262534,
+              "ap_primary": 67.1787150051667,
+              "rec1_global_cut": 21.171077307772453,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "P_ungated": {
+              "within_auc_any": 90.75876530050003,
+              "within_auc_primary": 95.20144569427256,
+              "ap_any": 70.7747281802159,
+              "ap_primary": 66.24525082933697,
+              "rec1_global_cut": 20.170868931027297,
+              "mixed_fp1_global_cut": 0.1
+            }
+          }
+        },
+        "B6": {
+          "name": "Car Accident",
+          "n_videos_any": 106,
+          "n_videos_primary": 96,
+          "n_sources_any": 62,
+          "n_pos_frames_any": 66217,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 67.48276822158857,
+              "within_auc_primary": 66.24014062415309,
+              "ap_any": 50.54909431661711,
+              "ap_primary": 47.18132771749728,
+              "rec1_global_cut": 15.54585680414395,
+              "mixed_fp1_global_cut": 3.141528868103112
+            },
+            "B_ungated": {
+              "within_auc_any": 72.58000224190985,
+              "within_auc_primary": 71.41565506363804,
+              "ap_any": 59.61112651950793,
+              "ap_primary": 56.61933866797688,
+              "rec1_global_cut": 24.795747315644018,
+              "mixed_fp1_global_cut": 3.9397862034407884
+            },
+            "B_gated": {
+              "within_auc_any": 73.1402099200025,
+              "within_auc_primary": 72.0099436412251,
+              "ap_any": 60.34400220318478,
+              "ap_primary": 57.6063463078422,
+              "rec1_global_cut": 25.2850476463748,
+              "mixed_fp1_global_cut": 3.8646233505929515
+            },
+            "G_ungated": {
+              "within_auc_any": 72.71123672765297,
+              "within_auc_primary": 71.60512991909191,
+              "ap_any": 60.0503965860205,
+              "ap_primary": 57.20384872819066,
+              "rec1_global_cut": 22.912545116812904,
+              "mixed_fp1_global_cut": 3.3043817159400923
+            },
+            "G_gated": {
+              "within_auc_any": 73.29085516435511,
+              "within_auc_primary": 72.21439181746196,
+              "ap_any": 60.7830530591967,
+              "ap_primary": 58.04318326314931,
+              "rec1_global_cut": 23.551353881933643,
+              "mixed_fp1_global_cut": 3.277239574633929
+            },
+            "P_gated": {
+              "within_auc_any": 73.27823980103008,
+              "within_auc_primary": 72.19477901378757,
+              "ap_any": 61.04522811160745,
+              "ap_primary": 58.18010184844592,
+              "rec1_global_cut": 22.773607985864658,
+              "mixed_fp1_global_cut": 3.167975057068092
+            },
+            "P_ungated": {
+              "within_auc_any": 72.78423073914924,
+              "within_auc_primary": 71.67681674298852,
+              "ap_any": 60.30281078922247,
+              "ap_primary": 57.40337981651247,
+              "rec1_global_cut": 21.426521890149054,
+              "mixed_fp1_global_cut": 3.053838873113969
+            }
+          }
+        },
+        "G": {
+          "name": "Explosion",
+          "n_videos_any": 103,
+          "n_videos_primary": 91,
+          "n_sources_any": 89,
+          "n_pos_frames_any": 54090,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 85.32277478365302,
+              "within_auc_primary": 85.51420228017228,
+              "ap_any": 65.74147295608257,
+              "ap_primary": 66.11405385264085,
+              "rec1_global_cut": 42.40709927897948,
+              "mixed_fp1_global_cut": 8.379301993918682
+            },
+            "B_ungated": {
+              "within_auc_any": 88.5960588031094,
+              "within_auc_primary": 89.01162496754208,
+              "ap_any": 75.66011270231114,
+              "ap_primary": 78.65636779317597,
+              "rec1_global_cut": 54.104270660011096,
+              "mixed_fp1_global_cut": 7.633936980329898
+            },
+            "B_gated": {
+              "within_auc_any": 88.34512743839133,
+              "within_auc_primary": 88.74089004923746,
+              "ap_any": 76.3495812008977,
+              "ap_primary": 79.08794655467855,
+              "rec1_global_cut": 56.167498613422076,
+              "mixed_fp1_global_cut": 8.225923633721713
+            },
+            "G_ungated": {
+              "within_auc_any": 88.1790634418161,
+              "within_auc_primary": 88.55362686843658,
+              "ap_any": 76.59707020323322,
+              "ap_primary": 79.44700045073762,
+              "rec1_global_cut": 56.81826585320762,
+              "mixed_fp1_global_cut": 7.694929544618752
+            },
+            "G_gated": {
+              "within_auc_any": 88.329134830776,
+              "within_auc_primary": 88.74060831667751,
+              "ap_any": 77.25207028142222,
+              "ap_primary": 80.08526122909967,
+              "rec1_global_cut": 58.10685893880569,
+              "mixed_fp1_global_cut": 8.296782642233763
+            },
+            "P_gated": {
+              "within_auc_any": 88.21408795223398,
+              "within_auc_primary": 88.64311256567191,
+              "ap_any": 77.26997964980058,
+              "ap_primary": 80.01223361460501,
+              "rec1_global_cut": 57.93492327602144,
+              "mixed_fp1_global_cut": 7.540654234946945
+            },
+            "P_ungated": {
+              "within_auc_any": 88.32516681602222,
+              "within_auc_primary": 88.7428690025845,
+              "ap_any": 75.96838863099845,
+              "ap_primary": 78.82167388626789,
+              "rec1_global_cut": 55.318912922906264,
+              "mixed_fp1_global_cut": 7.173801899738987
+            }
+          }
+        }
+      }
+    },
+    "internvl25": {
+      "aggregate": {
+        "A_mot": {
+          "ap": 81.18077773855931,
+          "within_auc": 83.54538514798365,
+          "rec_1pct": 30.736693886952835,
+          "thr_1pct": 0.9831376284736352
+        },
+        "B_ungated": {
+          "ap": 85.16284037208715,
+          "within_auc": 87.0115964599681,
+          "rec_1pct": 38.47125522919283,
+          "thr_1pct": 0.9939636739695833
+        },
+        "B_gated": {
+          "ap": 85.05552921058501,
+          "within_auc": 87.26561966323727,
+          "rec_1pct": 38.19651362376562,
+          "thr_1pct": 0.9956093125616082
+        },
+        "G_ungated": {
+          "ap": 85.65262969177152,
+          "within_auc": 86.98581236301314,
+          "rec_1pct": 39.82025694563126,
+          "thr_1pct": 0.9958653691313524
+        },
+        "G_gated": {
+          "ap": 85.64585295359923,
+          "within_auc": 87.25550609627277,
+          "rec_1pct": 39.81078309716825,
+          "thr_1pct": 0.996869943857389
+        },
+        "P_gated": {
+          "ap": 85.71725860874048,
+          "within_auc": 87.21867573996866,
+          "rec_1pct": 39.43052882650597,
+          "thr_1pct": 0.9970824897080995
+        },
+        "P_ungated": {
+          "ap": 85.7900297639608,
+          "within_auc": 86.93725683437292,
+          "rec_1pct": 39.52568792877789,
+          "thr_1pct": 0.9958746455980391
+        }
+      },
+      "categories": {
+        "B1": {
+          "name": "Fighting",
+          "n_videos_any": 126,
+          "n_videos_primary": 120,
+          "n_sources_any": 85,
+          "n_pos_frames_any": 131055,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 90.4228613798428,
+              "within_auc_primary": 90.42224848621233,
+              "ap_any": 83.30044152421323,
+              "ap_primary": 84.07448775774802,
+              "rec1_global_cut": 30.524588913051772,
+              "mixed_fp1_global_cut": 1.530565364067156
+            },
+            "B_ungated": {
+              "within_auc_any": 92.65319535270231,
+              "within_auc_primary": 92.78247727253247,
+              "ap_any": 89.22437973243646,
+              "ap_primary": 90.42461354924086,
+              "rec1_global_cut": 33.9903094120789,
+              "mixed_fp1_global_cut": 1.353355823630564
+            },
+            "B_gated": {
+              "within_auc_any": 92.8940830265549,
+              "within_auc_primary": 93.01304489878554,
+              "ap_any": 89.45382209942171,
+              "ap_primary": 90.57554761381125,
+              "rec1_global_cut": 32.79768036320629,
+              "mixed_fp1_global_cut": 1.1663013087252727
+            },
+            "G_ungated": {
+              "within_auc_any": 92.68524983554438,
+              "within_auc_primary": 92.79351732679031,
+              "ap_any": 89.17789347061358,
+              "ap_primary": 90.40057024842476,
+              "rec1_global_cut": 37.6086375949029,
+              "mixed_fp1_global_cut": 1.517438731442223
+            },
+            "G_gated": {
+              "within_auc_any": 92.83189039393433,
+              "within_auc_primary": 92.94565882926084,
+              "ap_any": 89.42394535613506,
+              "ap_primary": 90.59707789705827,
+              "rec1_global_cut": 37.18286215710961,
+              "mixed_fp1_global_cut": 1.411113007180268
+            },
+            "P_gated": {
+              "within_auc_any": 92.82416533411181,
+              "within_auc_primary": 92.90690393723278,
+              "ap_any": 89.56287035828213,
+              "ap_primary": 90.89344745782522,
+              "rec1_global_cut": 36.13063217733013,
+              "mixed_fp1_global_cut": 1.528596369173416
+            },
+            "P_ungated": {
+              "within_auc_any": 92.65384782418762,
+              "within_auc_primary": 92.75433477720695,
+              "ap_any": 89.22036404961689,
+              "ap_primary": 90.63115153046753,
+              "rec1_global_cut": 37.074510701613825,
+              "mixed_fp1_global_cut": 1.6775836494664025
+            }
+          }
+        },
+        "B2": {
+          "name": "Shooting",
+          "n_videos_any": 104,
+          "n_videos_primary": 84,
+          "n_sources_any": 51,
+          "n_pos_frames_any": 51739,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 87.22374589648342,
+              "within_auc_primary": 88.19855760523515,
+              "ap_any": 71.36775114863826,
+              "ap_primary": 69.4685434405158,
+              "rec1_global_cut": 45.114903651017606,
+              "mixed_fp1_global_cut": 5.832347575034585
+            },
+            "B_ungated": {
+              "within_auc_any": 88.39522661281828,
+              "within_auc_primary": 89.42889841828007,
+              "ap_any": 76.41224427461422,
+              "ap_primary": 74.57242694158751,
+              "rec1_global_cut": 44.46355747115329,
+              "mixed_fp1_global_cut": 4.53415401888646
+            },
+            "B_gated": {
+              "within_auc_any": 88.43084816399261,
+              "within_auc_primary": 89.39777279708538,
+              "ap_any": 76.62455952411364,
+              "ap_primary": 74.68845555343093,
+              "rec1_global_cut": 43.789017955507454,
+              "mixed_fp1_global_cut": 4.017883994626782
+            },
+            "G_ungated": {
+              "within_auc_any": 88.60516007736305,
+              "within_auc_primary": 89.60982710120238,
+              "ap_any": 76.36541675718122,
+              "ap_primary": 74.52931534829615,
+              "rec1_global_cut": 47.30087554842575,
+              "mixed_fp1_global_cut": 5.37221565050023
+            },
+            "G_gated": {
+              "within_auc_any": 88.50409454336388,
+              "within_auc_primary": 89.60264067715887,
+              "ap_any": 76.5560184769727,
+              "ap_primary": 74.63632822681694,
+              "rec1_global_cut": 47.81306171360096,
+              "mixed_fp1_global_cut": 5.0825029572748965
+            },
+            "P_gated": {
+              "within_auc_any": 88.10266586482409,
+              "within_auc_primary": 89.17550008011972,
+              "ap_any": 76.11565915622784,
+              "ap_primary": 74.2051145917848,
+              "rec1_global_cut": 46.67658826030654,
+              "mixed_fp1_global_cut": 5.262946849249153
+            },
+            "P_ungated": {
+              "within_auc_any": 88.07196458068844,
+              "within_auc_primary": 89.13736029623513,
+              "ap_any": 75.82234924104418,
+              "ap_primary": 73.9892020519749,
+              "rec1_global_cut": 47.929028392508556,
+              "mixed_fp1_global_cut": 5.623834633197666
+            }
+          }
+        },
+        "B4": {
+          "name": "Riot",
+          "n_videos_any": 101,
+          "n_videos_primary": 101,
+          "n_sources_any": 94,
+          "n_pos_frames_any": 272496,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 86.27876528483873,
+              "within_auc_primary": 86.27876528483873,
+              "ap_any": 92.28336139652214,
+              "ap_primary": 92.28336139652214,
+              "rec1_global_cut": 31.947257941400974,
+              "mixed_fp1_global_cut": 0.775528353211969
+            },
+            "B_ungated": {
+              "within_auc_any": 91.69503722425813,
+              "within_auc_primary": 91.69503722425813,
+              "ap_any": 97.08057707308744,
+              "ap_primary": 97.08057707308744,
+              "rec1_global_cut": 39.879117491632904,
+              "mixed_fp1_global_cut": 0.2864092906465788
+            },
+            "B_gated": {
+              "within_auc_any": 91.77544754082463,
+              "within_auc_primary": 91.77544754082463,
+              "ap_any": 97.00838587566105,
+              "ap_primary": 97.00838587566105,
+              "rec1_global_cut": 38.420747460513184,
+              "mixed_fp1_global_cut": 0.27333124084536514
+            },
+            "G_ungated": {
+              "within_auc_any": 91.40465510555264,
+              "within_auc_primary": 91.40465510555264,
+              "ap_any": 96.90368772241239,
+              "ap_primary": 96.90368772241239,
+              "rec1_global_cut": 40.79289237273208,
+              "mixed_fp1_global_cut": 0.5453546767106089
+            },
+            "G_gated": {
+              "within_auc_any": 91.54380328631296,
+              "within_auc_primary": 91.54380328631296,
+              "ap_any": 96.87720908421808,
+              "ap_primary": 96.87720908421808,
+              "rec1_global_cut": 39.33672420879572,
+              "mixed_fp1_global_cut": 0.3988805189370161
+            },
+            "P_gated": {
+              "within_auc_any": 91.92353477583977,
+              "within_auc_primary": 91.92353477583977,
+              "ap_any": 97.00698232492103,
+              "ap_primary": 97.00698232492103,
+              "rec1_global_cut": 39.56571839586636,
+              "mixed_fp1_global_cut": 0.43026783845992883
+            },
+            "P_ungated": {
+              "within_auc_any": 91.83363385934665,
+              "within_auc_primary": 91.83363385934665,
+              "ap_any": 97.04433689410286,
+              "ap_primary": 97.04433689410286,
+              "rec1_global_cut": 41.023354471258294,
+              "mixed_fp1_global_cut": 0.5401234567901234
+            }
+          }
+        },
+        "B5": {
+          "name": "Abuse",
+          "n_videos_any": 11,
+          "n_videos_primary": 8,
+          "n_sources_any": 10,
+          "n_pos_frames_any": 4799,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 78.51436528745393,
+              "within_auc_primary": 82.29283945293821,
+              "ap_any": 29.58086456106157,
+              "ap_primary": 14.91969921298663,
+              "rec1_global_cut": 16.29506147113982,
+              "mixed_fp1_global_cut": 0.0625
+            },
+            "B_ungated": {
+              "within_auc_any": 89.92770269056535,
+              "within_auc_primary": 93.89567469335746,
+              "ap_any": 60.22307506518799,
+              "ap_primary": 54.626018395821184,
+              "rec1_global_cut": 20.670973119399875,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "B_gated": {
+              "within_auc_any": 88.26883001127585,
+              "within_auc_primary": 92.01217187300531,
+              "ap_any": 62.69387037632328,
+              "ap_primary": 56.925163050485004,
+              "rec1_global_cut": 22.171285684517606,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "G_ungated": {
+              "within_auc_any": 89.94663958284669,
+              "within_auc_primary": 93.81720736826998,
+              "ap_any": 58.53916673193804,
+              "ap_primary": 52.63624236848102,
+              "rec1_global_cut": 21.171077307772453,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "G_gated": {
+              "within_auc_any": 88.298441731017,
+              "within_auc_primary": 91.86044891861658,
+              "ap_any": 61.3941359926227,
+              "ap_primary": 55.24755898197585,
+              "rec1_global_cut": 22.671389872890185,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "P_gated": {
+              "within_auc_any": 88.15383917914701,
+              "within_auc_primary": 92.37513562788533,
+              "ap_any": 63.752029261743026,
+              "ap_primary": 58.056834870980225,
+              "rec1_global_cut": 24.17170243800792,
+              "mixed_fp1_global_cut": 0.1
+            },
+            "P_ungated": {
+              "within_auc_any": 89.64266333673554,
+              "within_auc_primary": 94.05471534327745,
+              "ap_any": 60.58434538661851,
+              "ap_primary": 55.02854188751901,
+              "rec1_global_cut": 23.67159824963534,
+              "mixed_fp1_global_cut": 0.1
+            }
+          }
+        },
+        "B6": {
+          "name": "Car Accident",
+          "n_videos_any": 106,
+          "n_videos_primary": 96,
+          "n_sources_any": 62,
+          "n_pos_frames_any": 66217,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 67.48276822158857,
+              "within_auc_primary": 66.24014062415309,
+              "ap_any": 50.54909431661711,
+              "ap_primary": 47.18132771749728,
+              "rec1_global_cut": 15.54585680414395,
+              "mixed_fp1_global_cut": 3.141528868103112
+            },
+            "B_ungated": {
+              "within_auc_any": 72.23275698243096,
+              "within_auc_primary": 71.06238734958204,
+              "ap_any": 58.94244963212751,
+              "ap_primary": 56.16705661875615,
+              "rec1_global_cut": 25.68977754957186,
+              "mixed_fp1_global_cut": 4.062273815489116
+            },
+            "B_gated": {
+              "within_auc_any": 73.29140598835637,
+              "within_auc_primary": 72.16731733546762,
+              "ap_any": 60.57014104119954,
+              "ap_primary": 58.23823090104688,
+              "rec1_global_cut": 29.68573025053989,
+              "mixed_fp1_global_cut": 4.1416123823840545
+            },
+            "G_ungated": {
+              "within_auc_any": 72.43440253223022,
+              "within_auc_primary": 71.30533451900229,
+              "ap_any": 59.967110871300136,
+              "ap_primary": 57.272203984007874,
+              "rec1_global_cut": 24.403098902094627,
+              "mixed_fp1_global_cut": 3.3858081398585824
+            },
+            "G_gated": {
+              "within_auc_any": 73.31242312734422,
+              "within_auc_primary": 72.24898348015915,
+              "ap_any": 61.36478751778931,
+              "ap_primary": 59.012752409502426,
+              "rec1_global_cut": 28.2827672652038,
+              "mixed_fp1_global_cut": 3.3684093313289907
+            },
+            "P_gated": {
+              "within_auc_any": 73.26060226152134,
+              "within_auc_primary": 72.19046687992513,
+              "ap_any": 61.159449387145514,
+              "ap_primary": 58.762182303059596,
+              "rec1_global_cut": 26.999108990138485,
+              "mixed_fp1_global_cut": 3.3753688547408274
+            },
+            "P_ungated": {
+              "within_auc_any": 72.33319406354506,
+              "within_auc_primary": 71.20539719493706,
+              "ap_any": 59.68588890562339,
+              "ap_primary": 56.88794560584621,
+              "rec1_global_cut": 22.572753220472084,
+              "mixed_fp1_global_cut": 3.193725293691888
+            }
+          }
+        },
+        "G": {
+          "name": "Explosion",
+          "n_videos_any": 103,
+          "n_videos_primary": 91,
+          "n_sources_any": 89,
+          "n_pos_frames_any": 54090,
+          "arms": {
+            "A_mot": {
+              "within_auc_any": 85.32277478365302,
+              "within_auc_primary": 85.51420228017228,
+              "ap_any": 65.74147295608257,
+              "ap_primary": 66.11405385264085,
+              "rec1_global_cut": 42.40709927897948,
+              "mixed_fp1_global_cut": 8.379301993918682
+            },
+            "B_ungated": {
+              "within_auc_any": 87.97605719842652,
+              "within_auc_primary": 88.192529092174,
+              "ap_any": 75.64354852637216,
+              "ap_primary": 77.23625517829613,
+              "rec1_global_cut": 61.35884636716583,
+              "mixed_fp1_global_cut": 8.225923633721713
+            },
+            "B_gated": {
+              "within_auc_any": 88.03497144913555,
+              "within_auc_primary": 88.22364272524152,
+              "ap_any": 78.48842501010847,
+              "ap_primary": 80.95261940318653,
+              "rec1_global_cut": 64.09132926603809,
+              "mixed_fp1_global_cut": 8.385580640242535
+            },
+            "G_ungated": {
+              "within_auc_any": 87.74327943565412,
+              "within_auc_primary": 87.94218337757742,
+              "ap_any": 75.81900442847012,
+              "ap_primary": 77.12294776870718,
+              "rec1_global_cut": 62.4052505084119,
+              "mixed_fp1_global_cut": 8.062678829301545
+            },
+            "G_gated": {
+              "within_auc_any": 88.02968527752421,
+              "within_auc_primary": 88.25211026793318,
+              "ap_any": 78.42607112159735,
+              "ap_primary": 80.62574163797821,
+              "rec1_global_cut": 65.54446293215013,
+              "mixed_fp1_global_cut": 8.520123061467947
+            },
+            "P_gated": {
+              "within_auc_any": 87.86754118786818,
+              "within_auc_primary": 88.0901590431938,
+              "ap_any": 78.59779832473163,
+              "ap_primary": 80.76496222956152,
+              "rec1_global_cut": 65.74413015344795,
+              "mixed_fp1_global_cut": 8.509359667769914
+            },
+            "P_ungated": {
+              "within_auc_any": 87.57107547883307,
+              "within_auc_primary": 87.77161654707353,
+              "ap_any": 75.61163836609627,
+              "ap_primary": 76.92002723142058,
+              "rec1_global_cut": 61.83213163246441,
+              "mixed_fp1_global_cut": 8.297679591708599
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,20 +1,59 @@
-# MoSem-VAD: Asymmetric Multiple-Instance Learning over Frozen MLLM and Motion Streams for Weakly Supervised Video Anomaly Detection
+# MoSem-VAD
 
-Official PyTorch implementation of **"MoSem-VAD: Asymmetric Multiple-Instance Learning over Frozen MLLM and Motion Streams for Weakly Supervised Video Anomaly Detection"**.
+MoSem-VAD detects anomalous intervals in video using video-level training labels. It combines semantic features from a frozen multimodal language model with motion features from VideoMAEv2. The repository includes an offline detector (M4), a causal detector (M5), and CPU scripts for checking the results from stored predictions.
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+## Start with the scores
+
+You can check the XD-Violence results without downloading videos, encoder weights or feature caches. From a terminal with Python 3.10 or newer, run
+
+```bash
+git clone https://github.com/SVIL2024/MoSem-VAD.git
+cd MoSem-VAD
+python -m pip install "numpy>=1.24"
+python -B reproduction/paired_systems/verify.py
+python -B reproduction/p1_controls/verify.py --files-only
+python -B reproduction/ranking_scope/replay.py
+```
+
+The first two checks validate the bundled files. The third command recomputes frame rankings and the effect of changing the motion reference. It writes to `reproduction/ranking_scope/recomputed/` and compares both CSV files and the formatted values against the reference data. Keep Python assertions enabled.
+
+| To reproduce | Start here | What runs locally |
+| --- | --- | --- |
+| XD-800 system comparisons | [Paired replay](reproduction/paired_systems/) · [Scores](reproduction/paired_systems/expected/point_scores.csv) · [Intervals](reproduction/paired_systems/expected/contrasts.csv) | 50,000 paired source draws, 54 contrasts, per-video changes and 15 training-threshold evaluations |
+| Within-video and cross-video ranking | [Ranking replay](reproduction/ranking_scope/) · [Pair counts](reproduction/ranking_scope/expected/pairs.csv) | Pooled frame AUC decomposition and a fixed-parameter reference swap |
+| Attention pooling, score offsets and transfer | [Downstream fits](reproduction/p1_controls/) · [Estimates](reproduction/p1_controls/expected/points.csv) | Nine downstream fits and 5,000 paired draws per resampling family |
+| Normal supervision and aggregation | [Weight-matched controls](results/p0_weight_match_20261222/) | Per-fold weight checks and pooled versus equal-video metrics |
+| Motion guidance, centering, MSAD and alert timing | [Experiment records](results/revision_20261222/) | Matched score checks, source overlap diagnostics and timing records |
+
+For the full commands, dependencies and scope of each check, see the [reproduction guide](docs/reproduction.md#cpu-replay). For feature extraction, fitting and inference, see [Installation](#installation) and [Usage](#usage).
+
+### Reading the XD-800 results
+
+The same detector can improve pooled average precision (AP) and have a smaller effect on ranking frames within a video. The entries below are **offline Full minus Single-MLLM** in percentage points. Brackets give simultaneous 95% intervals across all 54 paired contrasts.
+
+| Semantic backbone | Pooled AP | Within-video AUC | Recall at 1% frame FPR |
+| --- | ---: | ---: | ---: |
+| **Qwen2.5-VL-7B** | +9.95 [+5.60, +14.30] | +2.00 [+0.67, +3.33] | +19.87 [+12.42, +27.32] |
+| **InternVL3-8B** | +0.24 [-0.99, +1.48] | +0.73 [-0.33, +1.79] | -0.21 [-6.46, +6.04] |
+| **InternVL2.5-8B** | +2.05 [+0.59, +3.51] | +0.62 [-0.31, +1.56] | +7.22 [+1.20, +13.24] |
+
+The analysis resamples 447 source groups from 800 videos. Within-video AUC gives equal weight to the 500 videos containing both frame classes. Recall at 1% FPR uses the test ROC. [Training-threshold rates](reproduction/paired_systems/expected/threshold_rates.csv) answer a separate operating-point question. For InternVL3, all three intervals above contain zero. These retrospective intervals condition on the fitted scores and exclude training and model-selection variation.
+
 ## Overview
 
-MoSem-VAD couples frozen multimodal large language model (MLLM) semantic states (`Qwen2.5-VL-7B`, `InternVL3-8B`, or `InternVL2.5-8B`) with frozen 3D motion features (`VideoMAEv2-Base`) using only 4,359–4,871 trainable RGB head parameters per mode (4,490–5,002 with optional offline `VGGish` audio). It combines normal-only Asymmetric Multiple-Instance Learning (`Asym-MIL`), motion-semantic feature-guided temporal affinity propagation (`MS-FTAP`), MLLM-anchored relative motion with out-of-fold calibrated reliability-gated fusion (`OOF-CRG`), train-only $S_{\mathrm{simple}}$ layer locking, six groups of contrasting prompts shared across datasets (`Bank G`) with asymmetric gating (`AsymGate`), and an $O(R)$ stateful causal streaming recurrence (optimized in `float64` via L-BFGS-B for numerical stability and reproducibility). All 15 locked checkpoints (12 canonical + 3 external MSAD), generic pure-text prior bundles, cross-validation/LOSO/MSAD splits, archived experimental receipts & replay arrays (`results/`), and verification scripts are bundled directly inside this repository for out-of-the-box reproducibility (see [`docs/reproduction.md`](docs/reproduction.md) and [`configs/default.yaml`](configs/default.yaml)).
+The RGB heads use 4,359–4,871 trainable parameters per mode. They combine a bag loss on every video with an additional clip loss on normal videos, propagate features using temporal affinities and fuse the two streams with out-of-fold calibration. The causal head maintains a rolling state. The optional offline audio variant adds VGGish features.
 
-### Model variants in the paper and archives
+The repository includes [15 detector checkpoints](checkpoints/), text priors, [split definitions](splits/), [experiment records](results/) and [configuration defaults](configs/default.yaml). Original video datasets, full visual feature caches and pretrained visual encoders must be obtained separately for raw-video workflows.
 
-The first column follows Table I. The second lists the keys used in benchmark results, ablations, and earlier development runs. Some keys are specific to a single analysis. The archived checkpoints and result files retain their original names.
+### Model names in the archives
 
-| Name in Table I | Archived identifiers and aliases |
+Use these identifiers to find matching rows in benchmark, ablation and development records. Keys can differ between experiments.
+
+| Model | Archived identifiers and aliases |
 | :--- | :--- |
 | 4M MLP | `B4_MLP_4M`, `B4 MLP` |
 | Logistic probe | `B2_S2` |
@@ -171,25 +210,20 @@ For an [RGB-only refit without VGGish](docs/reproduction.md#rgb-only-refit), run
 
 ### Evaluation
 
-All commands below run directly on CPU after cloning this repository, with zero external video datasets, feature caches, or separate release downloads required. All 158 archived evaluation receipts, `float64` replay arrays, calibration bundles, and P1 MSAD/dual-stream/streaming records live directly in [`results/`](results/) (override with `MOSEM_ARTIFACTS`). Note that `results/benchmark/replay/` is the canonical corrected replay source matching the sealed `stage4_corrected` checkpoints and predictions (`results/refit/predictions/` matches 10/11 arms bitwise and differs only in `Canon4_AllLayers` by at most `4.64e-5` with identical two-decimal metrics and rankings):
+These checks use the stored predictions and calibration records. `results/benchmark/replay/` contains the corrected benchmark scores. The historical refit archive differs slightly for `Canon4_AllLayers`. Use the corrected archive for score comparisons.
 
 ```bash
-# Run CPU unit and numerical-parity tests
-pytest -v
-
-# Verify archived results, calibration, normal test-clip percentiles and README metrics.
-# A standalone checkout runs 3,830 checks. With the English paper, supplement,
-# and Chinese manuscript in the sibling manuscript/ directory it runs 8,149.
-# This includes replaying the supervision and consensus intervals in Table S-III(d,e)
-# and comparing the same recording across the two batch-matched timing runs.
-python scripts/verify/verify_paper_consistency.py
+python -m pytest tests -q
+python -B scripts/verify/verify_paper_consistency.py
+python -B scripts/verify/verify_revision.py
+python -B experiments/benchmark/p0_weight_match/verify_weight_match.py
 
 # Replay benchmark metrics, single-MLLM controls, and component attributions (1,000 cluster-bootstrap draws)
 python scripts/verify/replay_benchmark.py --n-boot 1000 --out-json outputs/benchmark_replay.json
 python scripts/verify/replay_single_mllm_controls.py
 python scripts/verify/replay_attribution.py --bootstrap
 
-# Replay the post hoc MSAD sensitivity analyses in Supplementary Section S-V
+# Replay the post hoc MSAD sensitivity analyses
 python scripts/verify/replay_msad_sensitivity.py
 
 # Replay normal-video false alarms and paired intervals for mean vFAR differences
@@ -200,7 +234,7 @@ python scripts/run_ms_asymlasp.py replay-sh196 --n-boot 1000 --cluster scene
 python scripts/run_ms_asymlasp.py replay-sh199 --n-boot 1000
 ```
 
-*(Note: The manuscript operating points in Supplementary Table S-II and the `Results` table below use separately calibrated four-fold `inner_head_oof` $\tau_{99}$ thresholds for both `Single-MLLM` and `MoSem-VAD` from [`results/symmetric_tau99_calibration.json`](results/symmetric_tau99_calibration.json); by default, `replay_benchmark.py` and `replay_single_mllm_controls.py` verify and report `inner_head_oof` as the primary operating point while retaining archival `in_sample_legacy` fields for historical receipt parity. When `--fit-dir` is passed to `replay_benchmark.py`, operating points are evaluated using the thresholds stored in the supplied refit receipts, which may differ from the manuscript calibration protocol. Full benchmark refitting, LOSO controls, streaming head profiling, and raw-video inference instructions are documented in [`docs/reproduction.md`](docs/reproduction.md).)*
+The [Results](#results) table uses the four-fold `inner_head_oof` thresholds for Single-MLLM and MoSem-VAD from [symmetric calibration](results/symmetric_tau99_calibration.json). The default benchmark replay retains historical `in_sample_legacy` values for comparison. With `--fit-dir`, it uses the supplied refit's thresholds. See [reproduction details](docs/reproduction.md) for refitting, leave-one-scene-out controls and profiling.
 
 ### Demo
 
@@ -258,16 +292,16 @@ Key verified bounds and nuances:
 - **Stateful streaming head, clip-end availability delays, controlled 8-video replay, and replicate padding**: On InternVL3/UCF, the maximum absolute probability difference between the $O(R)$ stateful head and causal batch scoring in FP64 was approximately `1.6653e-15` across all 290 test videos (`46,460` clips). The first five MSAD test videos per backbone yielded differences of at most `7.78e-16`. At `T=2,000` the stateful head used `1.69 MiB` of incremental peak GPU memory (`1/209` of banded batch and `1/273` of dense batch). The cloud device identified itself as an `RTX 4080 SUPER`. The archived inventory reported `32,760 MiB`, and PyTorch reported approximately `32,231 MiB` in the head benchmark. The separate raw-video benchmark recorded peak allocations, with Qwen reaching `16,416.4 MiB`. Compatibility with a retail 16-GB card remains unverified. Evaluating frame-level contiguous ground-truth events at **clip-end online availability** (firing only after observing the final frame of the first overlapping alerted clip, before compute latency) gives mean (median) pre-compute clip-end detection delays over detected events of `36.9–51.7 (15.5–16.0)` frames on UCF, `19.2–25.9 (16.0–17.5)` on XD, and `35.0–45.7 (19.0–32.0)` on SH-196 (adding `13.9–18.8` frames on average for clip completion atop backfilled clip-start offsets of `23.0–37.5`, `4.7–10.3`, and `19.3–26.9` frames; over SH-196's 74 frame-level events, recall is `79.73–85.14%` under clip overlap and `66.22–71.62%` requiring the alerted clip to finish during the event). Merging consecutive clips with anomalous frames yields 46 runs on SH-196. Of the 74 frame-level events, 14 contain no clip end under the non-overlapping 24-frame partition, even when the last valid frame of a partial clip counts as its end. Requiring completion during the event therefore caps recall at `60/74 ≈ 81.08%` before processing time. Across 8 deterministically selected H.264 SH-196 recordings spanning 8 cameras (`140` warm clips/config, stored-file processing without live queuing; continuity anchor `01_0015`, 5 abnormal videos triggering across all 3 backbones on cached features, and 2 normal videos with zero cached alerts across all 3 backbones; min threshold margin `0.091–0.251` vs. `0.004–0.030` across full SH-196), native `b=1` warm medians are `378.7 / 422.3 / 376.3 ms/clip` (Qwen / InternVL3 / InternVL2.5; `16.03 / 14.24 / 11.57 GiB` VRAM) with `24/24 (100%)` video-level binary cache alert agreement, and shape-matched `InternVL3 b=2` runs at `803.5 ms/clip` (all below the `960 ms` 25 fps clip duration), while shape-matched `InternVL2.5 b=4` runs at `1,324.8 ms/clip` (`<= 3.89e-16` parity across 8/8 videos; `b=2/4` replicates the current clip along the batch axis to match offline BF16 semantic kernel shapes rather than batching distinct future clips), with `40/40 (100%)` video-level binary cache alert agreement across all five tested configurations (including the Cam 01 IVL3 joint miss; `25/28` exact first-alert clip matches among jointly alerted pairs). Zero padding caps the first smoothed score at about `0.57035`. The three UCF thresholds and the Qwen threshold on SH-196 exceed this cap. Replacing zero-padded $k_5^{\mathrm{cau}}$ with left-replicate padding lifts clip-$t=0$ abnormal recall from `0.0% -> 100.0%` on UCF (`1/1` qualifying clip/backbone) and `64.9–83.8% -> 79.3–92.8%` on XD (`n=111`) without increasing overall vFAR across 9/9 cells (`1–3/150` UCF normal videos trigger on clip 0; `-0.01` to `-0.80` pp Within-AUC trade-off).
 - **Extended P1 verification scripts**: Portable standalone P1 scripts (`scripts/p1/`, configured via `scripts/p1/_paths.py` and environment variables documented in [`docs/reproduction.md`](docs/reproduction.md)) reproduce MSAD VideoMAEv2 extraction, Stage A/B MSAD evaluation, matched `Dual-MLP`/`Dual-Conv1D` training, causal replicate-padding ablation, and 8-video raw H.264 streaming benchmarks (archived receipts, MSAD checkpoints, and `.npz` predictions bundled directly under `results/p1_experiments_20261207/`).
 
-## Citation
+## Citing the software
 
-If you find this work useful, please cite:
+For reproducible comparisons, record the Git commit returned by `git rev-parse HEAD` and the result file used.
 
 ```bibtex
 @misc{yan2026mosemvad,
-  title  = {MoSem-VAD: Asymmetric Multiple-Instance Learning over Frozen MLLM and Motion Streams for Weakly Supervised Video Anomaly Detection},
+  title  = {{MoSem-VAD} Code and Experiment Data},
   author = {Yan, Lixian and Li, Shifeng and Wang, Hejin and Wang, Jiaxin},
   year   = {2026},
-  note   = {Preprint}
+  url    = {https://github.com/SVIL2024/MoSem-VAD}
 }
 ```
 

@@ -1,0 +1,10 @@
+internvl25__sh_reencoded max |delta score| 4.1916646598139096e-08 |delta threshold| 2.0685742230242e-08
+internvl25__ucf max |delta score| 1.4027587758036475e-08 |delta threshold| 1.3580375712862747e-09
+internvl25__xd max |delta score| 2.9886973451631604e-08 |delta threshold| 1.1716396408623098e-08
+internvl3__sh_reencoded max |delta score| 1.3413206767509678e-08 |delta threshold| 8.375662385873284e-09
+internvl3__ucf max |delta score| 1.0619663337596563e-07 |delta threshold| 3.920767199794284e-08
+internvl3__xd max |delta score| 3.914922841463664e-08 |delta threshold| 5.528274393817867e-09
+qwen__sh_reencoded max |delta score| 3.270849258107944e-08 |delta threshold| 7.027705084539093e-09
+qwen__ucf max |delta score| 2.243741414886813e-09 |delta threshold| 6.487039794222937e-10
+qwen__xd max |delta score| 6.057004453552395e-08 |delta threshold| 4.339685522047887e-08
+Synthetic check passed for unguided semantic/prior propagation, fold replay and two gate policies.

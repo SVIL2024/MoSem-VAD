@@ -1,0 +1,28 @@
+{
+  "study": "Retrospective fixed-feature comparisons, 2026-12-22. No checkpoint selection, no claims of prospective confirmation.",
+  "panels": "Qwen, IVL3, IVL2.5 x UCF-290, XD-800, SH-196. XD-267 secondary only, same models and training thresholds.",
+  "prespecified_primary_metrics": {
+    "ucf": "frame ROC-AUC",
+    "xd": "frame step AP",
+    "sh_reencoded": "frame step AP"
+  },
+  "arms": {
+    "D": "full replay, motion in W + semantic center",
+    "C": "motion in W + uniform center",
+    "B": "no motion in W + semantic center",
+    "A": "no motion in W + uniform center",
+    "M": "D with 0.75B+P in both stream and fusion fits. Both dense terms zero. Do not rescale the bag term."
+  },
+  "fixed": "Same offline 4-feature fusion, standardization, four group folds, layer map, optimization settings, train thresholds per arm. No choice of winners.",
+  "contrasts": [
+    "D-M",
+    "D-B",
+    "D-C",
+    "D-C-B+A"
+  ],
+  "uncertainty": "3000 paired draws with replacement. UCF by video, XD by source, Shanghai by camera with per-video sensitivity. Marginal 95% percentile and standardized max absolute deviation intervals across four contrasts and three backbones per dataset. Exclude zero variance contrasts from the maximum. Seed 20261222. No training variability. Secondary XD-267 and ISO MSAD are post hoc.",
+  "checks": "Match frozen video IDs, clip counts and positives, full replay vs AsymNormal within 0.00001 probability and 0.005 points on all three metrics. Stop on failure. Record convergence, thresholds, gradients, source digests and per-clip probabilities.",
+  "split": "5ca3917b94d014a0cb91301ff5c8fe91f0a42ca7f55e83f62dc9c1e3b559697a",
+  "protocol": "c3346ba9e545695009a79db6ade1fd883d991b534c8e10b3bf50e939a91402ce",
+  "reference": "77a40c119cea9f2ce8bd79082ae142e2990f1cbdc8e85d200c2d8daae4f2ebef"
+}

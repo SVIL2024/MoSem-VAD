@@ -1,0 +1,6 @@
+/recomputed/
+/__pycache__/
+!/inputs/*.npz
+!/expected/sh_preds.npz
+!/expected/ucf_preds.npz
+!/expected/xd_preds.npz

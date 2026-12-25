@@ -5,3 +5,7 @@ results/** -text
 checkpoints/*.txt text eol=lf
 # The refit receipt also binds the trainer and its input-preparation scripts.
 *.py text eol=lf
+# Preserve the exact script bytes bound to the December 22 GPU receipts.
+experiments/benchmark/run_revision_controls.py -text
+# Keep replay digests valid with core.autocrlf on Windows.
+reproduction/** -text

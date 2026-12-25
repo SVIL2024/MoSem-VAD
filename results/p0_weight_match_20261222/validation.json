@@ -1,0 +1,29 @@
+{
+  "outcome": "PASS",
+  "command": "python -B experiments/benchmark/p0_weight_match/verify_weight_match.py",
+  "new": {
+    "R_weight_checks": 99,
+    "exact_control_arrays": 18,
+    "fusion_fits": 27,
+    "max_autograd_error": 4.440892098500626e-16,
+    "max_grad": 2.116228237089503e-7,
+    "max_pooled_point_error_pp": 1.2789769243681803e-12,
+    "panels": 9,
+    "stream_fits": 270
+  },
+  "numpy": "2.2.6",
+  "prior": {
+    "max_error_pp": 1.5631940186722204e-13,
+    "video_arm_pairs": 14301
+  },
+  "python": "3.13.2",
+  "secondary": {
+    "max_error_pp": 1.6563833638016945e-13,
+    "video_arm_pairs": 6129
+  },
+  "sklearn": "1.7.2",
+  "prior_regeneration": "P0_2 and P0_3 five CSVs and P0_1_ucf two CSVs exactly reproduced in memory.",
+  "weight_source": "Motion feature headers across 5507 training videos. Archived and server manifest row order, stored fields and original row digests agree.",
+  "run": "run2",
+  "job_exit": 0
+}

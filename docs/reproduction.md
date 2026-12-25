@@ -1,6 +1,6 @@
 # Reproducing MoSem-VAD
 
-Run commands from the repository root after installing the package in editable mode (`pip install -e ".[dev]"` — required so SHA-256-pinned provenance scripts resolve `mosem_vad` directly from `src/`). All 15 locked detector checkpoints (`checkpoints/ms_asymlasp/` + `checkpoints/msad/`), 3 pure-text prior bundles (`checkpoints/priors/`), dataset splits (`splits/`, including `msad_train_manifest.json` and `msad_test_manifest.json`), and all 158 archived evaluation receipts & `float64` replay bundles (`results/`, override with `MOSEM_ARTIFACTS`) are bundled directly inside this repository—no separate release download is required. `results/benchmark/replay/` is the canonical corrected replay root matching the sealed `stage4_corrected` runs; `results/refit/predictions/` matches 10/11 arms bitwise and differs only in `Canon4_AllLayers` by at most `4.64e-5` (identical two-decimal metrics and rankings).
+Run commands from the repository root after installing the package in editable mode (`pip install -e ".[dev]"` — required so SHA-256-pinned provenance scripts resolve `mosem_vad` directly from `src/`). All 15 locked detector checkpoints (`checkpoints/ms_asymlasp/` + `checkpoints/msad/`), 3 pure-text prior bundles (`checkpoints/priors/`), dataset splits (`splits/`, including `msad_train_manifest.json` and `msad_test_manifest.json`), and archived evaluation receipts & `float64` replay bundles (`results/`, override with `MOSEM_ARTIFACTS`) are bundled directly inside this repository—no separate release download is required. `results/benchmark/replay/` is the canonical corrected replay root matching the sealed `stage4_corrected` runs; `results/refit/predictions/` matches 10/11 arms bitwise and differs only in `Canon4_AllLayers` by at most `4.64e-5` (identical two-decimal metrics and rankings).
 
 ## Data Preparation and Feature Extraction
 
@@ -27,6 +27,15 @@ To match `data/mosem_inputs/feature_layout.json` (canonical 12-panel refit) and 
 | `internvl3-8b` | `ucf`, `sh`, `sh_reencoded` | `3 10 14 17 21 24` *(default)* | `2` (`sh_reencoded`) / `1` |
 | `internvl3-8b` | `xd`, `msad` | `3 10 17 24` | `1` |
 | `internvl2.5-8b` | `ucf`, `xd`, `sh`, `sh_reencoded`, `msad` | `3 11 16 18 20 24 27 28` *(default)* | `4` (`sh_reencoded`) / `1` |
+
+### Extraction layers and selection candidates
+
+The extraction table describes the saved feature layout. The selector uses zero-based blocks 3, 10, 17 and 24 for Qwen2.5-VL and InternVL3. Some caches also contain 14 and 21. Those two blocks do not compete in the locked selection. InternVL2.5 uses 3, 11, 16, 18, 20, 24, 27 and 28. The prior extraction script lists these same candidate sets.
+
+Each training video contributes all clips up to 16. For longer recordings it contributes `np.linspace(0, T_v - 1, 16, dtype=int)` on the 24-frame grid. Test videos use all clips. The semantic frame size (width by height) is 392 by 224 for Qwen and 448 by 448 for both InternVL models. Semantic backbones load in BF16. Motion extraction uses CUDA FP16 autocasting. Cached features are stored in FP16. The 4,359 or 4,871 trainable RGB parameters count the two scoring heads and fusion in one mode. Feature moments, prompt directions, whitening transforms and empirical quantiles are separate fitted statistics or fixed inputs.
+
+The generic Bank D pair is used for layer selection. The 48 Bank G phrases appear in extraction order in [extract_generic_priors.py](../scripts/extract_generic_priors.py). For the two-stage fit, only the stream-head predictions are out of fold. Fusion uses those pooled training predictions. The normal rows in this pool also set the alert threshold, so this is not independent threshold calibration.
+
 
 The decoder uses zero-based block indices. A multi-layer cache records intermediate outputs in one pass through the deepest requested block. Single-layer inference stops at the selected block. For example, Qwen on XD caches through `L24` (25 of 28 blocks) and uses `L17` (18 of 28 blocks) for single-layer inference.
 
@@ -261,19 +270,60 @@ The post hoc 80% frame-recall diagnostic sets the threshold to the 20th percenti
 
 The archived cloud inventory identified the device as an RTX 4080 SUPER with 32,760 MiB. PyTorch reported 32,230.8 MiB in the [scoring-head benchmark](../results/streaming_head_benchmark.json). The [eight-video playback log](../results/p1_experiments_20261207/streaming_p1/multi_video_raw_streaming.json) records peak allocations, including 16,416.4 MiB for Qwen, but omits total device capacity for that run. A standard 16-GB card may lack sufficient memory.
 
-## Verify Archived Paper Receipts
+## CPU replay
 
-All archived receipts and replay bundles live directly inside `results/`, so the full CPU verification suite runs immediately after cloning:
+Run these commands from the repository root. All three replay modules read compact score archives. They write to a local `recomputed/` folder under each module. The tracked `expected/` folders contain numeric reference files and SHA-256 digests for the rounded rows. The checks normalize line endings to LF for the rounded rows and verify input archives byte for byte. Use Python without `-O`.
+
+For these three modules, install NumPy and SciPy. Full statistical replay was checked with Python 3.13.2, NumPy 2.2.6 and SciPy 1.18.1. A C++11 compiler named `g++` on PATH speeds up bootstrap scans. The fallback uses NumPy. Set `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and `OMP_NUM_THREADS` to 1 if multiple processes contend for CPU cores.
+
+### 1. Ranking and fixed motion reference
+
+```bash
+python -B reproduction/ranking_scope/replay.py
+```
+
+[Ranking replay](../reproduction/ranking_scope/) reads the adjacent controls module's XD archive. It checks the AUC pair counts and the fixed-coefficient reference swap. The pooled AUC identity concerns positive-negative frame pairs. AP and recall have their own calculations.
+
+### 2. Matched system comparisons
+
+```bash
+python -B reproduction/paired_systems/verify.py
+python -B reproduction/paired_systems/msad_iso.py
+python -B reproduction/paired_systems/test_pruned.py
+python -B reproduction/paired_systems/replay.py
+python -B reproduction/paired_systems/tables.py
+python -B reproduction/paired_systems/verify.py --recomputed reproduction/paired_systems/recomputed
+```
+
+[Paired systems](../reproduction/paired_systems/) compares Full and two Pruned variants with Single-MLLM and Joint on XD-800. The replay uses the same 50,000 source draws across all 54 contrasts. Its final step checks each CSV cell and the digests of three formatted outputs. The separate MSAD calculation checks nine additional comparisons. The guided readout check uses the bundled Qwen example. Refitting the Pruned models from features requires the original caches.
+
+### 3. Downstream controls
+
+```bash
+python -B reproduction/p1_controls/verify.py --files-only
+python -B reproduction/p1_controls/fit.py
+python -B reproduction/p1_controls/evaluate.py
+python -B reproduction/p1_controls/tables.py
+python -B reproduction/p1_controls/verify.py
+```
+
+[Downstream controls](../reproduction/p1_controls/) fits nine downstream panels, then runs 5,000 paired draws per family. The final check compares fit parameters, 27 prediction and offset arrays, seven CSV files and ten rounded output digests. The scripts maintain the archived source grouping. The SHA-256 source lists document how the compact inputs were created. The original intermediate archives are only needed to rebuild those inputs.
+
+### 4. Benchmark and control records
+
+Use the project installation from the [README](../README.md#installation) for these checks. The legacy consistency checker reports that the optional external document checks were skipped on a standalone checkout. Its benchmark, calibration and README checks still run. The [crossed controls](../results/revision_20261222/) and [weight-matched experiments](../results/p0_weight_match_20261222/) have separate numerical verifiers.
 
 ```bash
 (cd checkpoints && sha256sum -c SHA256SUMS.txt SHA256SUMS.msad.txt SHA256SUMS.priors.txt)
-pytest -v
-python scripts/verify/verify_paper_consistency.py
+python -m pytest tests -q
+python -B scripts/verify/verify_paper_consistency.py
+python -B scripts/verify/verify_revision.py
+python -B experiments/benchmark/p0_weight_match/verify_weight_match.py
 python scripts/verify/replay_benchmark.py --n-boot 1000 --out-json outputs/benchmark_replay.json
 python scripts/verify/replay_single_mllm_controls.py
 python scripts/verify/replay_attribution.py --bootstrap
 
-# Replay the post hoc MSAD sensitivity analyses in Supplementary Section S-V
+# Replay the post hoc MSAD sensitivity analyses
 python scripts/verify/replay_msad_sensitivity.py
 
 # Replay normal-video false alarms and paired intervals for mean vFAR differences
@@ -285,6 +335,6 @@ python scripts/run_ms_asymlasp.py replay-sh196 --n-boot 1000 --cluster scene
 
 Both sensitivity scripts use archived predictions on the CPU without refitting any models. The [MSAD test manifest](../splits/msad_test_sensitivity.json) records video IDs, container formats, frame counts, per-clip positive-frame counts and the annotation CSV digest for post hoc evaluation only. Training and inference do not use this manifest. The MSAD replay checks ROC-AUC on the 165 ISO-BMFF recordings, changes in ROC-AUC, AP and Within-AUC after removing three excess tail frames across two recordings, and the Qwen offline versus Bag-Only ROC-AUC interval at 1,000 and 100,000 paired video resamples. The 165-video subset also changes the composition of normal videos and the prevalence of positive frames.
 
-The alert replay checks frame-level false-alarm rates within normal videos (Supplementary Section S-VI). It also computes paired intervals for differences in video-level false-alarm rate (vFAR), giving the three backbones equal weight and resampling source clusters 10,000 times.
+The alert replay checks frame-level false-alarm rates within normal videos. It also computes paired intervals for differences in video-level false-alarm rate (vFAR), giving the three backbones equal weight and resampling source clusters 10,000 times.
 
-*Threshold provenance note:* Default `replay_benchmark.py` and `replay_single_mllm_controls.py` runs evaluate operating points with the manuscript's archived four-fold `inner_head_oof` $\tau_{99}$ thresholds (`results/symmetric_tau99_calibration.json`) while retaining `in_sample_legacy` fields for historical receipt parity. When `--fit-dir` is passed to `replay_benchmark.py`, operating points are evaluated using the thresholds stored inside that refit directory's `benchmark_results.json`, which may differ from the manuscript calibration protocol.
+*Threshold provenance note:* Default `replay_benchmark.py` and `replay_single_mllm_controls.py` runs evaluate operating points with the archived four-fold `inner_head_oof` $\tau_{99}$ thresholds (`results/symmetric_tau99_calibration.json`) while retaining `in_sample_legacy` fields for historical receipt parity. When `--fit-dir` is passed to `replay_benchmark.py`, operating points are evaluated using the thresholds stored inside that refit directory's `benchmark_results.json`, which may differ from the four-fold calibration protocol.

@@ -1,0 +1,10 @@
+# Preserve checksummed inputs and reference tables across checkouts.
+inputs/* -text
+expected/* -text
+*.py text eol=lf
+*.cpp text eol=lf
+*.md text eol=lf
+*.txt -text
+SHA256SUMS text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

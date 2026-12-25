@@ -1,0 +1,5 @@
+# Fixed-score inputs included in the release.
+!inputs/xd.npz
+!inputs/msad.npz
+!inputs/guided_control.npz
+/recomputed/

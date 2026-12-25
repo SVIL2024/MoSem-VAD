@@ -1,0 +1,4 @@
+backbone,changed_mixed,changed_pure,shifted_positives,shifted_mixed_negatives,pct_of_all_positives,pct_of_mixed_negatives,median_prevalence_changed,median_prevalence_unchanged
+qwen,379,5,472494,366704,87.771305013,67.507354484,42.382271468,22.884882108
+internvl3,397,7,483976,383017,89.904221250,70.510450915,41.640770665,21.658060815
+internvl25,398,7,475026,380460,88.241653725,70.039727102,41.322128142,22.391219849

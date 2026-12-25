@@ -1,0 +1,259 @@
+{
+  "seed": 20261223,
+  "draws": 3000,
+  "method": "video bootstrap, 95% paired percentile intervals conditional on fixed scores, exploratory unadjusted",
+  "msad": {
+    "qwen": {
+      "all": {
+        "N": 240,
+        "n_frames": 146015,
+        "positive_frames": 33739,
+        "auc": {
+          "M4_MS_AsymLASP_Full": 92.85294682073929,
+          "Single_MLLM_AsymLASP": 90.08225982369996,
+          "CRG_NoRelMot": 91.9138165664129,
+          "Dual_SymMIL": 92.60299700209814,
+          "BagOnly_MIL": 92.76344071125315,
+          "Dual_Conv1D_AsymMIL": 89.2879742150026
+        },
+        "delta_full_minus_reference": {
+          "Single_MLLM_AsymLASP": [
+            2.770686997039334,
+            1.3905263590830121,
+            4.3549299280195415
+          ],
+          "CRG_NoRelMot": [
+            0.9391302543263862,
+            0.3464338577800767,
+            1.5831456232379049
+          ],
+          "Dual_SymMIL": [
+            0.24994981864115573,
+            -0.1572753754821054,
+            0.6842864627888067
+          ],
+          "BagOnly_MIL": [
+            0.08950610948613758,
+            -0.0024436894279599376,
+            0.19325649531191866
+          ],
+          "Dual_Conv1D_AsymMIL": [
+            3.564972605736685,
+            1.883837127695775,
+            5.42665531855575
+          ]
+        }
+      },
+      "iso": {
+        "N": 165,
+        "n_frames": 89905,
+        "positive_frames": 33739,
+        "auc": {
+          "M4_MS_AsymLASP_Full": 88.46830185498376,
+          "Single_MLLM_AsymLASP": 85.32868923350459,
+          "CRG_NoRelMot": 87.14699459885975,
+          "Dual_SymMIL": 88.04986306184765,
+          "BagOnly_MIL": 88.34871893533847,
+          "Dual_Conv1D_AsymMIL": 85.53210765967387
+        },
+        "delta_full_minus_reference": {
+          "Single_MLLM_AsymLASP": [
+            3.1396126214791735,
+            1.6294325460057055,
+            4.786664588355225
+          ],
+          "CRG_NoRelMot": [
+            1.3213072561240153,
+            0.5262259123075193,
+            2.239305787328824
+          ],
+          "Dual_SymMIL": [
+            0.41843879313611865,
+            -0.18600834097797259,
+            1.028545503185827
+          ],
+          "BagOnly_MIL": [
+            0.11958291964529622,
+            -0.005243791583090384,
+            0.2513371846450717
+          ],
+          "Dual_Conv1D_AsymMIL": [
+            2.936194195309895,
+            1.3340076905122864,
+            4.621100307607288
+          ]
+        }
+      }
+    },
+    "internvl3": {
+      "all": {
+        "N": 240,
+        "n_frames": 146015,
+        "positive_frames": 33739,
+        "auc": {
+          "M4_MS_AsymLASP_Full": 95.22832978137205,
+          "Single_MLLM_AsymLASP": 94.3707976461291,
+          "CRG_NoRelMot": 94.7744499223565,
+          "Dual_SymMIL": 94.91661959805451,
+          "BagOnly_MIL": 95.18977132923058,
+          "Dual_Conv1D_AsymMIL": 93.4731181535322
+        },
+        "delta_full_minus_reference": {
+          "Single_MLLM_AsymLASP": [
+            0.8575321352429484,
+            0.23617038510551788,
+            1.5398064902988766
+          ],
+          "CRG_NoRelMot": [
+            0.45387985901555794,
+            0.06833216731916991,
+            0.869144528301469
+          ],
+          "Dual_SymMIL": [
+            0.31171018331754397,
+            -0.08621506769340392,
+            0.8052081351704282
+          ],
+          "BagOnly_MIL": [
+            0.0385584521414728,
+            -0.017327621336992394,
+            0.10215075100771927
+          ],
+          "Dual_Conv1D_AsymMIL": [
+            1.7552116278398557,
+            0.6279876183521296,
+            2.9767305783938074
+          ]
+        }
+      },
+      "iso": {
+        "N": 165,
+        "n_frames": 89905,
+        "positive_frames": 33739,
+        "auc": {
+          "M4_MS_AsymLASP_Full": 91.66881291093756,
+          "Single_MLLM_AsymLASP": 90.60568441832157,
+          "CRG_NoRelMot": 90.88833208684832,
+          "Dual_SymMIL": 91.32500912775193,
+          "BagOnly_MIL": 91.61898760031872,
+          "Dual_Conv1D_AsymMIL": 89.85645007385426
+        },
+        "delta_full_minus_reference": {
+          "Single_MLLM_AsymLASP": [
+            1.0631284926159879,
+            0.2132117494584048,
+            1.99729290189314
+          ],
+          "CRG_NoRelMot": [
+            0.7804808240892385,
+            0.11745171792197519,
+            1.5571777934491615
+          ],
+          "Dual_SymMIL": [
+            0.34380378318563487,
+            -0.1509183333749121,
+            0.908237230530986
+          ],
+          "BagOnly_MIL": [
+            0.04982531061884288,
+            -0.04096985065206553,
+            0.14609636132603723
+          ],
+          "Dual_Conv1D_AsymMIL": [
+            1.812362837083299,
+            0.3602578298772582,
+            3.4449207738680596
+          ]
+        }
+      }
+    },
+    "internvl25": {
+      "all": {
+        "N": 240,
+        "n_frames": 146015,
+        "positive_frames": 33739,
+        "auc": {
+          "M4_MS_AsymLASP_Full": 94.24470645889458,
+          "Single_MLLM_AsymLASP": 92.66655938786829,
+          "CRG_NoRelMot": 93.62952543786375,
+          "Dual_SymMIL": 94.03613807926469,
+          "BagOnly_MIL": 94.16715769994765,
+          "Dual_Conv1D_AsymMIL": 92.62933551684655
+        },
+        "delta_full_minus_reference": {
+          "Single_MLLM_AsymLASP": [
+            1.5781470710262937,
+            0.7156523350326118,
+            2.5523915101023227
+          ],
+          "CRG_NoRelMot": [
+            0.6151810210308355,
+            0.15760547869830893,
+            1.1255719334448744
+          ],
+          "Dual_SymMIL": [
+            0.20856837962989516,
+            -0.24741538583155495,
+            0.6983782201389742
+          ],
+          "BagOnly_MIL": [
+            0.07754875894693214,
+            0.013685724909865726,
+            0.14756198198818107
+          ],
+          "Dual_Conv1D_AsymMIL": [
+            1.615370942048031,
+            0.7176794304211714,
+            2.5982796685266325
+          ]
+        }
+      },
+      "iso": {
+        "N": 165,
+        "n_frames": 89905,
+        "positive_frames": 33739,
+        "auc": {
+          "M4_MS_AsymLASP_Full": 90.15791625869372,
+          "Single_MLLM_AsymLASP": 87.92067225447123,
+          "CRG_NoRelMot": 89.03069131101586,
+          "Dual_SymMIL": 89.85633329190715,
+          "BagOnly_MIL": 90.03454607886712,
+          "Dual_Conv1D_AsymMIL": 88.19656456493325
+        },
+        "delta_full_minus_reference": {
+          "Single_MLLM_AsymLASP": [
+            2.2372440042224895,
+            1.083286212856749,
+            3.457682278775247
+          ],
+          "CRG_NoRelMot": [
+            1.1272249476778597,
+            0.4253683945562347,
+            1.9613267496464493
+          ],
+          "Dual_SymMIL": [
+            0.3015829667865688,
+            -0.19353723822728702,
+            0.8649148645889909
+          ],
+          "BagOnly_MIL": [
+            0.12337017982659404,
+            0.019608212680474683,
+            0.24207844917621843
+          ],
+          "Dual_Conv1D_AsymMIL": [
+            1.961351693760463,
+            0.6060777857824249,
+            3.5254262921666606
+          ]
+        }
+      }
+    }
+  },
+  "hashes": {
+    "splits/msad_test_sensitivity.json": "382ef82a557f8c0deaa5a1425366c644c0bfd2b9254c1fb8c80f4243974d015c",
+    "results/p1_experiments_20261207/msad_eval/predictions/qwen__msad_mosem_preds.npz": "576583ea01883a61877d365f63f6bc2da18b1663f7aa7775836b551d9e9635f0",
+    "results/p1_experiments_20261207/msad_eval/predictions/internvl3__msad_mosem_preds.npz": "2965ba46e876584dcf8fa9e2ea0f4c6cf2a2f4a431ce91c00fbe4260b13a54a9",
+    "results/p1_experiments_20261207/msad_eval/predictions/internvl25__msad_mosem_preds.npz": "70bffb797e4d189a1047bcd4ab93999f7a74af0f2b21e9d8a2d2fee00febbd6a"
+  }
+}

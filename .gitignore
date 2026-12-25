@@ -71,3 +71,20 @@ Thumbs.db
 
 # Local figure-plotting scripts (kept locally, excluded from public repo)
 scripts/analysis/plot_*.py
+
+# Private documents and generated replay output
+/reproduction/*/recomputed/
+/manuscript/
+/submission/
+*.tex
+*.bib
+*.pdf
+*.doc
+*.docx
+*.pptx
+*.aux
+*.bbl
+*.blg
+*.synctex.gz
+/results/p0_weight_match_20261222/*.log
+/results/revision_20261222/*.log

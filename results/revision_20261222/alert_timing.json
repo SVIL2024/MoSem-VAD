@@ -1,0 +1,173 @@
+{
+  "method": "25 frames/s, last-frame timestamps, half-open frame events, single FIFO server reset per recording, constant service scenarios, cached predictions, no startup",
+  "runs": {
+    "qwen__b1": {
+      "instant": {
+        "service_ms": 0.0,
+        "hits": 49,
+        "events": 74,
+        "reachable": 60,
+        "recall": 66.21621621621621,
+        "median_hit_delay_ms": 1480.0,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 0.0
+      },
+      "median": {
+        "service_ms": 378.7447437644005,
+        "hits": 46,
+        "events": 74,
+        "reachable": 58,
+        "recall": 62.16216216216216,
+        "median_hit_delay_ms": 1878.7447437644005,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 338.7447437644005
+      },
+      "p95": {
+        "service_ms": 458.46976786851883,
+        "hits": 46,
+        "events": 74,
+        "reachable": 56,
+        "recall": 62.16216216216216,
+        "median_hit_delay_ms": 1958.4697678685188,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 418.46976786851883
+      }
+    },
+    "internvl3__b2": {
+      "instant": {
+        "service_ms": 0.0,
+        "hits": 50,
+        "events": 74,
+        "reachable": 60,
+        "recall": 67.56756756756756,
+        "median_hit_delay_ms": 800.0,
+        "vFAR": 4.545454545454546,
+        "max_wait_ms": 0.0
+      },
+      "median": {
+        "service_ms": 803.4626264125109,
+        "hits": 45,
+        "events": 74,
+        "reachable": 54,
+        "recall": 60.810810810810814,
+        "median_hit_delay_ms": 1643.4626264125109,
+        "vFAR": 4.545454545454546,
+        "max_wait_ms": 763.4626264125109
+      },
+      "p95": {
+        "service_ms": 843.454547226429,
+        "hits": 45,
+        "events": 74,
+        "reachable": 54,
+        "recall": 60.810810810810814,
+        "median_hit_delay_ms": 1683.454547226429,
+        "vFAR": 4.545454545454546,
+        "max_wait_ms": 803.454547226429
+      }
+    },
+    "internvl3__b1": {
+      "instant": {
+        "service_ms": 0.0,
+        "hits": 50,
+        "events": 74,
+        "reachable": 60,
+        "recall": 67.56756756756756,
+        "median_hit_delay_ms": 800.0,
+        "vFAR": 4.545454545454546,
+        "max_wait_ms": 0.0
+      },
+      "median": {
+        "service_ms": 422.29117453098297,
+        "hits": 47,
+        "events": 74,
+        "reachable": 56,
+        "recall": 63.51351351351351,
+        "median_hit_delay_ms": 1222.291174530983,
+        "vFAR": 4.545454545454546,
+        "max_wait_ms": 382.29117453098297
+      },
+      "p95": {
+        "service_ms": 452.75798588991165,
+        "hits": 47,
+        "events": 74,
+        "reachable": 56,
+        "recall": 63.51351351351351,
+        "median_hit_delay_ms": 1252.7579858899117,
+        "vFAR": 4.545454545454546,
+        "max_wait_ms": 412.75798588991165
+      }
+    },
+    "internvl25__b4": {
+      "instant": {
+        "service_ms": 0.0,
+        "hits": 53,
+        "events": 74,
+        "reachable": 60,
+        "recall": 71.62162162162163,
+        "median_hit_delay_ms": 920.0,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 0.0
+      },
+      "median": {
+        "service_ms": 1324.7988615185022,
+        "hits": 24,
+        "events": 74,
+        "reachable": 34,
+        "recall": 32.432432432432435,
+        "median_hit_delay_ms": 4168.793169111013,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 28969.512336924672
+      },
+      "p95": {
+        "service_ms": 1362.4319542199373,
+        "hits": 21,
+        "events": 74,
+        "reachable": 33,
+        "recall": 28.37837837837838,
+        "median_hit_delay_ms": 4379.455633759499,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 31867.260474935174
+      }
+    },
+    "internvl25__b1": {
+      "instant": {
+        "service_ms": 0.0,
+        "hits": 53,
+        "events": 74,
+        "reachable": 60,
+        "recall": 71.62162162162163,
+        "median_hit_delay_ms": 920.0,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 0.0
+      },
+      "median": {
+        "service_ms": 376.26306153833866,
+        "hits": 49,
+        "events": 74,
+        "reachable": 58,
+        "recall": 66.21621621621621,
+        "median_hit_delay_ms": 1296.2630615383387,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 336.26306153833866
+      },
+      "p95": {
+        "service_ms": 395.29863595962524,
+        "hits": 49,
+        "events": 74,
+        "reachable": 58,
+        "recall": 66.21621621621621,
+        "median_hit_delay_ms": 1315.2986359596252,
+        "vFAR": 1.948051948051948,
+        "max_wait_ms": 355.29863595962524
+      }
+    }
+  },
+  "hashes": {
+    "p1_experiments_20261207/streaming_p1/replicate_padding_ablation.json": "30082c09b197f07b6be7a6edb6426342323232c4e536a0a8be00b0cb73e02c99",
+    "p1_experiments_20261207/streaming_p1/multi_video_raw_streaming.json": "7d6e8a5533e82ae370941942ba1f853bdad6a5293e318d321be07cd8921438a6",
+    "benchmark/sh196_h264_replay_bundle.npz": "48ccc82484bb3e2c49a70c913654a0a23b364b6ce631f4bc51ccd6cd73feeeac",
+    "benchmark/replay/qwen__sh_reencoded_preds.npz": "6866203d30944727841cdf72a94be6e245e3c309dc313148274ae1f77ae1fa9b",
+    "benchmark/replay/internvl3__sh_reencoded_preds.npz": "3015fa27594b38e854a4f8480074acf6b72b40d80970b7b9764c3eeb0042f0d2",
+    "benchmark/replay/internvl25__sh_reencoded_preds.npz": "1ff48a7794c6c247c1340bbcd12b541265776c95214c55cc91804903b00bc19d"
+  }
+}

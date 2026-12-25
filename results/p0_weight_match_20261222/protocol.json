@@ -1,0 +1,41 @@
+{
+  "study": "P0 2026-12-22. Retrospective, tests previously inspected. Freeze before R fits. No selection or promotion of a new checkpoint.",
+  "panels": [
+    "ucf",
+    "xd",
+    "sh_reencoded"
+  ],
+  "backbones": [
+    "qwen",
+    "internvl3",
+    "internvl25"
+  ],
+  "lock": "revision_20261222",
+  "reference_inputs_sha256": "035abd5874859832e909a3fe3acdbb7e72401c4d288234699cc6104425d99833",
+  "solver_sha256": "43acd00cc1425c72d9ed8f1b79af7a16fd19395e94e1334d6c1de6796a1d592a",
+  "terms": {
+    "M": "0.75 * mean_video BCE(bag, y) + P",
+    "D": "M + 0.25 * mean_normal_clip BCE(s,0)",
+    "R": "M + 0.25 * sum_normal_video L_v / sum_normal_video L_v * BCE(bag_v,0), i.e. normal-video bag loss averaged with clip-count weights. bag=log(mean(exp(2*s)))/2. Compute denominator within each fit. No clip BCE in R."
+  },
+  "controls": "Refit D,M,R with motion guidance and semantic center, both heads and all four group folds and OOF fusion, same selected layers, transforms, folds, training data, penalties, bounds, budgets, offline smoothing. Fit thresholds by arm. Never use test targets to select parameters. Record all results including adverse outcomes.",
+  "checks": "Validate R gradients versus autograd with unequal lengths, short/long bags and biases. D and M must match archived axes, folds, banks and original probabilities (max error 1e-5, rank changes <0.005 pp), no nonconvergence, every training fit and fusion counted.",
+  "P0_1": {
+    "metrics": {
+      "ucf": "frame ROC-AUC",
+      "xd": "frame step AP",
+      "sh_reencoded": "frame step AP"
+    },
+    "primary": "D-R compares granularity",
+    "secondary": "R-M compares normal bag reweighting; D-M is total; report D-M = D-R + R-M",
+    "inference": "3000 paired multinomial bootstrap draws within dataset using original UCF videos, XD sources, SH cameras. Max absolute standardized deviation simultaneous 95% over all three contrasts x three backbones per panel. XD-267 source-disjoint subset separately, exploratory. Within-AUC and macro AP contrasts as secondary.",
+    "seed": 20261222
+  },
+  "P0_2_3": {
+    "sample": "Only videos with both frame classes. UCF and XD source groups, SH cameras. Paired bootstrap 50000 draws, resample groups with replacement, keep all their mixed videos. Same draws across backbones. Different draws across datasets. Equal weight per video, ties grouped, AP is step AP.",
+    "P0_2": "D-M, Within-AUC. Max absolute standardized deviation simultaneous 95% over nine cells, matching prior audit.",
+    "P0_3": "D-C, D-M and D-B. Compare full pooled, pooled on mixed only, equal-video on exactly same mixed videos (AUC and AP). Max absolute standardized deviation over 54 equal-video comparisons. Fixed slopes uniform swap as descriptive diagnostic. Additional D-R and R-M equal-video AUC/AP over separate 36 comparisons.",
+    "seed": 20261222
+  },
+  "caution": "Intervals conditional on predictions and grouping. No correction across families, earlier exploration, training or selection. No causal attribution to ranking or transfer by aggregation differences alone. No change to manuscript."
+}

@@ -1,0 +1,9 @@
+*.npz binary
+*.py text eol=lf
+*.cpp text eol=lf
+*.md text eol=lf
+*.sha256 text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+inputs/** -text
+expected/** -text
